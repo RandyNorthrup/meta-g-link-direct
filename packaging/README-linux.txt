@@ -1,4 +1,4 @@
-Meta G Link Direct: Ray-Ban Meta (Gen 2) glasses camera and microphones in OBS
+Meta G Link Direct: Ray-Ban Meta (Gen 2; Gen 3 verified on Windows) glasses camera and microphones in OBS
 Studio on Linux
 Full guide and Wiki: https://github.com/RandyNorthrup/meta-g-link-direct/wiki
 Quick start: https://github.com/RandyNorthrup/meta-g-link-direct#readme

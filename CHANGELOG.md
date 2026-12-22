@@ -25,6 +25,7 @@ All notable changes are recorded here. The project follows [semantic versioning]
 
 ### Verified
 
+- **Ray-Ban Meta Gen 3 on Windows 11 (`v0.5.2`, OBS Studio 32.2.2):** community-verified by `@1nferious` in [#4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4) (Windows 11 Business x64 build 26300, MediaTek Bluetooth + Wi-Fi 7 MT7925) — one-time ownership setup completed in OBS, video recording including `1080 × 1920` worked well, and glasses microphone audio worked; a processor-warmth warning from the glasses was noted during extended streaming. Linux, macOS, and OBS 33 remain untested on Gen 3.
 - **Return to Meta AI phone app (Ray-Ban Meta Gen 2):** confirmed straightforward recovery back to the phone after PC ownership — fold both arms closed, hold the top capture button until the interior LED blinks blue (pairing mode), and re-add the glasses in the Meta AI app (takes a couple of minutes).
 
 ## [0.5.2] - 2026-12-21 (beta)

@@ -5,14 +5,14 @@
 | Status | Confirmed contract; public beta releases (0.3.0 adds the microphone source, the shared link, keep-connected and the setup window; 0.3.1 shows the full 30 fps in OBS; 0.3.2 fixes old sources' audio tracks and messages split inside their header; 0.4.0 passes the battery to overlays and obs-websocket, and fixes the setup window's size, focus and labels after the accessibility pass; 0.5.0 adds Linux and macOS; 0.5.1 keeps a stream running through a pause in the glasses' keepalive answers; 0.5.2 requires TLS 1.3 for Meta setup to fix proxygen-bolt HTTP 403 on `/pair`, adds redacted provisioning diagnostics and carries upstream Visor setup parity) |
 | Product owner | Randy |
 | Technical work | Coding agent under Randy's direction |
-| Created / last updated | 2026-10-15 / 2026-12-21 |
+| Created / last updated | 2026-10-15 / 2026-12-22 |
 | Decision authority | Randy for scope, acceptance, releases and support |
 
 This brief owns the product contract. [`PLAN.md`](PLAN.md) owns delivery tasks, evidence and open gates. [`README.md`](README.md) describes what is implemented and verified.
 
 ## Product
 
-A native OBS Studio source plugin for Windows, Linux and macOS that shows the camera of Ray-Ban Meta Gen 2 glasses live in OBS, directly over local wireless links: no phone, no relay, no screen mirroring and no virtual webcam. Video quality must be good and adjustable. Glasses audio is optional and off by default; users normally record audio from their own OBS audio device, and those who want the glasses' microphones can use them with or without the camera (D18).
+A native OBS Studio source plugin for Windows, Linux and macOS that shows the camera of Ray-Ban Meta (Gen 2 and Gen 3) glasses live in OBS, directly over local wireless links: no phone, no relay, no screen mirroring and no virtual webcam. Video quality must be good and adjustable. Glasses audio is optional and off by default; users normally record audio from their own OBS audio device, and those who want the glasses' microphones can use them with or without the camera (D18).
 
 Meta is contacted only during the one-time setup that makes the computer the glasses' owner. Streaming afterwards is local: Bluetooth for control, and a Wi-Fi network that the glasses host for the computer (see D15). The setup moves ownership away from the Meta AI phone app; users must be told this before it happens.
 
@@ -44,7 +44,7 @@ No 1080p, latency, battery or uptime claim is made without measurement.
 - macOS 13.3 or newer with OBS.app in `/Applications` (streamed on an Intel Mac mini with macOS 15.7.4 and OBS 33.0.1). Apple Silicon: automatic build and test checks only (D27).
 - OBS 33 is the newest generation and is tested first; OBS 32 has been tried on Windows only.
 - A Bluetooth adapter with both Bluetooth LE and Classic (the glasses pair as a dual-mode device; the session runs over Classic RFCOMM) and a Wi-Fi adapter that can join a 2.4 GHz WPA2 network.
-- Ray-Ban Meta Gen 2 glasses; their Bluetooth information reports firmware 20.3.6. Whether that is the latest firmware isn't known. Other generations are untested. Firmware downgrades are not a support strategy.
+- Ray-Ban Meta Gen 2 glasses (maintainer-tested on Windows, Linux and macOS; Bluetooth reports firmware 20.3.6; whether that is the latest firmware isn't known) and Ray-Ban Meta Gen 3 glasses (community-verified on Windows 11 build 26300 with OBS 32.2.2 and `v0.5.2` in `#4` for setup, video including 1080 × 1920, and glasses microphones; Linux, macOS, OBS 33, firmware and endurance untested on Gen 3). Other models are untested. Firmware downgrades are not a support strategy.
 - One glasses connection per OBS instance, shared by every glasses source in it (D18).
 - The Windows setup window needs Microsoft Edge WebView2, which Windows 11 includes; without it the window falls back to the browser and a paste box (D21). The Linux window does the same without WebKitGTK; the macOS window uses the system's WebKit.
 
@@ -72,7 +72,7 @@ No 1080p, latency, battery or uptime claim is made without measurement.
 | ID | Decision | State | Choice | Owner | Date |
 |---|---|---|---|---|---|
 | D01 | Product shape | Confirmed | Native OBS source plugin with a direct glasses connection | Randy | 2026-10-15 |
-| D02 | Glasses generation | Confirmed | Ray-Ban Meta Gen 2 | Randy | 2026-10-15 |
+| D02 | Glasses generation | Confirmed | Ray-Ban Meta Gen 2 (maintainer-tested); Ray-Ban Meta Gen 3 community-verified on Windows 11 / OBS 32.2.2 (`v0.5.2`, `#4`, 2026-12-22) | Randy | 2026-10-15 |
 | D03 | Audience and priorities | Revised | Randy first, other users through public beta releases; good adjustable video; glasses audio optional; endurance per D16 | Randy | 2026-10-19 |
 | D04 | Setup and credentials | Confirmed, proven | Meta authentication allowed for the one-time ownership setup; local streaming afterwards | Randy | 2026-10-15 |
 | D05 | Supported machine | Revised | Windows 11 x64, OBS 32 and newer, tracking the latest OBS release; latest stable glasses firmware, build to be recorded (extended to Linux and macOS in D26, D27) | Randy | 2026-10-19 |

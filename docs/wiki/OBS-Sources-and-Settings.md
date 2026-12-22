@@ -50,7 +50,7 @@ Choose the portrait resolution, bitrate, and frame rate requested from the glass
 | Dropdown Label | Setting Key | Resolution | Target Bitrate | Frame Rate | Notes |
 | :--- | :--- | :---: | :---: | :---: | :--- |
 | **`720 x 1280 (recommended)`** | `q720` | `720 × 1280` | `4.0 Mbps` | `30 fps` | Default; proven target profile across Windows, Linux, and macOS |
-| **`1080 x 1920 (experimental)`** | `q1080` | `1080 × 1920` | `4.0 Mbps` | `30 fps` | Verified 3 min 14 s in OBS (`29.9–30.1 fps`, faster battery drain: ~14% in 3 min) |
+| **`1080 x 1920 (experimental)`** | `q1080` | `1080 × 1920` | `4.0 Mbps` | `30 fps` | Verified on Gen 2 (3 min 14 s, `29.9–30.1 fps`, ~14% battery in 3 min) and community-verified on Gen 3 (Windows 11 / OBS 32.2.2, `#4`). Extended high-res streaming can trigger a processor-warmth warning on the glasses |
 | **`504 x 896`** | `q504` | `504 × 896` | `1.5 Mbps` | `30 fps` | Eases congestion on weaker 2.4 GHz environments |
 | **`360 x 640`** | `q360` | `360 × 640` | `600 kbps` | `24 fps` | Minimum bandwidth profile; verified 3 min at `24.0 fps` (~9% battery in 3 min) |
 

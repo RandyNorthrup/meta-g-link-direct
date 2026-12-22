@@ -176,9 +176,9 @@
     "expected_diagnostic": "OBS module metadata does not match",
     "observed_diagnostic": "OBS module metadata does not match the camera-source contract",
     "path": "src/plugin/module.c",
-    "before": "30b3ee13a5b15f9dbf4b544ab78ba38d5ed4977e6cb8fd397d8b7d737679f11a",
-    "mutated": "2c2e7680b093fd22c94c476361669c0bfabce3a5d02329d62f4b1b093c7f031a",
-    "after": "30b3ee13a5b15f9dbf4b544ab78ba38d5ed4977e6cb8fd397d8b7d737679f11a",
+    "before": "09608e09f372e94ecd2e6c03682ce34cca7c2924878149062b5043859438d806",
+    "mutated": "52de2c1ac36494a7da1fc187926b260740cbfe2c08fc9fac1d67c20bf3411daf",
+    "after": "09608e09f372e94ecd2e6c03682ce34cca7c2924878149062b5043859438d806",
     "log": "reports/red/module-metadata.txt",
     "inputs": [
       "src/plugin/module.c",
@@ -188,8 +188,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "2ac2f18f7d75ea9d30ad6193ee28eb7ffe358cb15bb789c99bbc9595d0ad13ca",
-    "recorded_at": "2026-12-22T04:52:48Z"
+    "inputs_sha256": "fef08e3a5d85a0b6de52a7df5465efc246d1a211dcb184327eb60291c2cc7154",
+    "recorded_at": "2026-12-22T15:33:44Z"
   },
   {
     "id": "probe-arguments",

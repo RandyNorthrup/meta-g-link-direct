@@ -14,7 +14,7 @@ This guide walks through every step to pair, verify, install, and set up **Meta 
 | **Bluetooth** | An adapter that supports **both Bluetooth LE and Classic** (older Classic-only dongles will not discover the glasses) |
 | **Wi-Fi** | Any adapter capable of joining a **2.4 GHz WPA2** network |
 | **Internet while streaming** | The Wi-Fi adapter used for the glasses has **no internet** while connected. Use **Ethernet** if you stream online. (A second Wi-Fi adapter can be chosen in **Wi-Fi adapter**; each adapter carried the stream in a Windows test while the other was idle, though simultaneously streaming online on the second adapter has not yet been tested.) |
-| **Glasses & account** | Ray-Ban Meta Gen 2 (charged, out of the case) and your Meta account for the one-time ownership transfer |
+| **Glasses & account** | Ray-Ban Meta Gen 2 or Gen 3 (charged, out of the case) and your Meta account for the one-time ownership transfer |
 
 > [!IMPORTANT]
 > **Read before continuing:** One-time setup makes **this PC** the glasses' owner. The glasses accept only one owner at a time, so the **Meta AI phone app** (or another computer) loses access to them until you return them to your phone. Returning Gen 2 glasses to the Meta AI phone app is verified and straightforward: turn phone Bluetooth back on, fold both arms closed, hold the capture button on top until the interior light blinks **blue**, and re-add them in the Meta AI app (takes a couple of minutes).

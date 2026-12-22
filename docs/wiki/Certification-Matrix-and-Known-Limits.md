@@ -2,7 +2,7 @@
 
 In Meta G Link Direct, **"certified"** means an explicit, per-platform, per-gate evidence table ([`reports/CERTIFICATION.md`](https://github.com/RandyNorthrup/meta-g-link-direct/blob/main/reports/CERTIFICATION.md)) where every passing gate cites concrete verification and every unverified area is stated openly as a gap. No third-party certification authority is claimed, and a pass on one platform or glasses generation never certifies another.
 
-**Current baseline:** Version **`0.5.2` (beta)**, tested with one pair of **Ray-Ban Meta Gen 2** glasses reporting firmware **`20.3.6`** over Bluetooth. **Ray-Ban Meta Gen 3** is unverified (testing open in [Issue #4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4)).
+**Current baseline:** Version **`0.5.2` (beta)**. Maintainer-tested with one pair of **Ray-Ban Meta Gen 2** glasses reporting firmware **`20.3.6`** over Bluetooth; **Ray-Ban Meta Gen 3** community-verified on **Windows 11 / OBS 32.2.2** in [Issue #4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4) (see Gen 3 table below).
 
 ---
 
@@ -21,6 +21,21 @@ In Meta G Link Direct, **"certified"** means an explicit, per-platform, per-gate
 | **Accessibility** | **Partial:** keyboard & names verified via UI Automation at 100%. **Gap:** high contrast, 150–200% scaling, Narrator by ear | **Not reviewed** | **Not reviewed** | **Not reviewed** | **Not reviewed** |
 | **Latest firmware** | Firmware `20.3.6` recorded. **Gap:** verifying whether newer firmware exists requires Meta AI phone app | Same glasses | Same glasses | Same glasses | Same glasses |
 | **Full-charge endurance** | **Not run.** Longest video run `3 min 14 s`; longest mic-only `7.5 min` | **Not run.** Longest run `~1.5 min` | **Not run.** Longest run `~1.5 min` | **Not run.** Longest video run `4 min` | **Not run** |
+
+---
+
+## Ray-Ban Meta Gen 3 (Community Verification)
+
+Confirmed by `@1nferious` on **2026-12-22** in [Issue #4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4) using the released **`v0.5.2`** Windows zip on Windows 11 Business x64 (build 26300), OBS Studio `32.2.2` (x64), MediaTek Bluetooth Adapter, MediaTek Wi-Fi 7 MT7925, and Realtek USB 2.5GbE Ethernet:
+
+| Area | Status on Gen 3 | Notes / Remaining Gaps |
+| :--- | :---: | :--- |
+| **Windows 11 + OBS 32.2.2 install & `0.5.2` setup** | **Pass** | Ownership transfer completed in OBS after the `0.5.2` TLS 1.3 fix (`0.5.1` had failed with HTTP 403) |
+| **Live video & recording (including `1080 × 1920`)** | **Pass** | Video recording and `1080 × 1920` profile confirmed working well |
+| **Glasses microphone audio** | **Pass** | Audio from the glasses' microphones confirmed working |
+| **Thermals (extended streaming)** | **Observed limit** | Glasses warned about processor warmth after streaming for some time |
+| **OBS 33, Linux (native/Flatpak), macOS** | **Not tested** | Community verification covers Windows 11 / OBS 32.2.2 only so far |
+| **Remaining checklist items** | **Not yet recorded** | Standalone mic-only source (camera off), `battery.txt` / `obs-websocket`, reconnect after power cycle, 60 s FPS/latency log stats, Gen 3 firmware build, full-charge endurance, Gen 3 return-to-phone trip |
 
 ---
 
@@ -49,4 +64,5 @@ In Meta G Link Direct, **"certified"** means an explicit, per-platform, per-gate
 5. **Simultaneous dual Wi-Fi (glasses + online stream):** Tested each adapter carrying the glasses stream with the other idle on Windows, not yet streaming online on the second Wi-Fi adapter at the same time.
 6. **OBS UI accessibility limitation:** OBS's properties view does not link labels to dropdown controls, so screen readers announce *Video quality* and *Wi-Fi adapter* using their group name (the control's tooltip description still reads aloud). High-contrast themes and `150–200%` display scaling have been code-reviewed only.
 7. **No OS binary code-signing or Apple notarization:** Release archives carry keyless Sigstore `*.sigstore.json` signatures and GitHub SLSA provenance attestations since `0.5.2`, while individual executables remain unsigned/not notarized.
-8. **Limited hardware sample size:** One pair of Gen 2 glasses, one Windows 11 PC, one Ubuntu 26.04 laptop, one Intel Mac mini. Apple Silicon Macs and Ray-Ban Meta Gen 3 remain unverified on hardware.
+8. **Processor warmth during extended streaming:** A Gen 3 tester in [Issue #4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4) observed a glasses processor-warmth warning after streaming for some time (especially at higher resolutions such as 1080p); lower quality profiles reduce load.
+9. **Limited hardware sample size:** Gen 2 is maintainer-tested on one pair of glasses across Windows 11, Ubuntu 26.04, and Intel macOS; Gen 3 is community-verified on one Windows 11 / OBS 32.2.2 system (`#4`). Apple Silicon Macs and Gen 3 on Linux, macOS, and OBS 33 remain unverified on hardware.

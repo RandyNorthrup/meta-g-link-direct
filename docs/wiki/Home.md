@@ -14,7 +14,7 @@
 
 # Meta G Link Direct Wiki
 
-**Meta G Link Direct** is a native **OBS Studio** plugin for **Windows 11**, **Linux**, and **macOS** that streams live first-person video (`720 × 1280` at `30 fps`, plus `1080 × 1920`, `504 × 896`, and `360 × 640`) and optional `48 kHz` stereo microphone audio directly from **Ray-Ban Meta (Gen 2)** glasses over a short-range 2.4 GHz Wi-Fi network created by the glasses themselves.
+**Meta G Link Direct** is a native **OBS Studio** plugin for **Windows 11**, **Linux**, and **macOS** that streams live first-person video (`720 × 1280` at `30 fps`, plus `1080 × 1920`, `504 × 896`, and `360 × 640`) and optional `48 kHz` stereo microphone audio directly from **Ray-Ban Meta (Gen 2 and Gen 3)** glasses over a short-range 2.4 GHz Wi-Fi network created by the glasses themselves.
 
 There is **no phone bridge**, **no companion mobile app**, **no virtual camera driver**, **no router or hotspot reconfiguration**, and **no hosted relay or telemetry**.
 
@@ -24,7 +24,7 @@ There is **no phone bridge**, **no companion mobile app**, **no virtual camera d
 </p>
 
 > [!WARNING]
-> **Beta status & honest scope.** Hardware streaming has been verified with one pair of **Ray-Ban Meta Gen 2** glasses (firmware `20.3.6`) on one Windows 11 PC, one Ubuntu 26.04 laptop (native + Flatpak), and one Intel Mac mini. **Apple Silicon Macs** are verified by CI builds/tests only (not tested on glasses), and **Ray-Ban Meta Gen 3** verification is still open in [Issue #4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4). One-time setup transfers glasses ownership to your computer, disconnecting the Meta AI phone app until you remove and re-add the glasses there.
+> **Beta status & honest scope.** Maintainer-tested with one pair of **Ray-Ban Meta Gen 2** glasses (firmware `20.3.6`) on one Windows 11 PC, one Ubuntu 26.04 laptop (native + Flatpak), and one Intel Mac mini. **Ray-Ban Meta Gen 3** is community-verified on **Windows 11 + OBS 32.2.2** (`v0.5.2`, [Issue #4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4) — setup, video recording including 1080p, and glasses microphones; Linux, macOS, and OBS 33 are not yet tested on Gen 3). **Apple Silicon Macs** are verified by CI builds/tests only (not tested on glasses). One-time setup transfers glasses ownership to your computer, disconnecting the Meta AI phone app until you return them to your phone.
 
 ---
 
@@ -55,7 +55,7 @@ There is **no phone bridge**, **no companion mobile app**, **no virtual camera d
 | **Linux (OBS Flatpak)** | **OBS 33.0.1** | Verified (Gen 2, 0.5.0 bundle) | Opens (GTK browser fallback); `--provision` verified | Portable across Linux distributions; keeps its own Secret portal identity |
 | **macOS (Intel x86-64)** | **OBS 33.0.1** (macOS 15.7.4) | Verified (Gen 2, 0.5.0 bundle) | Opens (WKWebView); `--provision` verified | Uses `Meta G Link Helper` (Bluetooth + Location) |
 | **macOS (Apple Silicon arm64)** | OBS 33.0.1 (CI build only) | **Not tested on glasses** | **Not tested on glasses** | Automated CI build & 6/6 unit test suites pass |
-| **Ray-Ban Meta Gen 3** | — | **Unverified** | **Testing open in [#4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4)** | `0.5.2` fixed the `/pair` TLS 1.3 HTTP 403 and added Visor parity |
+| **Ray-Ban Meta Gen 3** | **OBS 32.2.2** (Windows 11) | **Community-verified (Windows, `v0.5.2`, [#4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4))** | **Verified** (in OBS) | Setup, video incl. 1080p, and glasses mic confirmed; processor warmth warning noted during extended streaming; Linux, macOS & OBS 33 untested |
 
 For every individual gate and open gap, see [Certification Matrix & Known Limits](Certification-Matrix-and-Known-Limits.md).
 

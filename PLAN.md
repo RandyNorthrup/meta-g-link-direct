@@ -62,7 +62,7 @@ Detailed logs belong under `reports/` (indexed in `reports/README.md`). Requirem
 
 Per platform, see [`reports/CERTIFICATION.md`](reports/CERTIFICATION.md). Reconnection after walking out of range (a lost media session recovered in 21.5 s); trust-signature verification; a long-run latency percentile (single readings 0.36–0.45 s), CPU, memory and thermal measurement; long-run audio; a long stream without stray messages after the frame-boundary fix; an automated check for the audio-track repair (OBS loading only); a full-charge reading for audio only (about 1.5% a minute in short runs; with video: 14% in 3 minutes at 1080 × 1920, 9% at 360 × 640, 3–5% a minute at 720 × 1280); high contrast and 150–200% scaling on a real display, a full keyboard walk of the OBS properties and Narrator by ear (the UI Automation pass is done); a Stream Deck plugin reading the battery file; whether firmware 20.3.6 is the latest; the full-charge endurance run; and, parked (D23), the Bluetooth control link's messages and the status messages' fields for button and wear events, and the Bluetooth audio delay through the glasses' speakers. While streaming, the PC's Wi-Fi adapter has no internet (brief D15).
 
-Deferred: OS code signing (Authenticode) and Apple notarization, a published SBOM and native C/C++ advisory assessment, Windows jobs in hosted CI, and other glasses generations (Gen 3 testing open in #4). Keyless Sigstore archive signing and GitHub SLSA provenance attestations shipped via `.github/workflows/release-sign.yml` for `v0.5.2`.
+Deferred: OS code signing (Authenticode) and Apple notarization, a published SBOM and native C/C++ advisory assessment, Windows jobs in hosted CI, Ray-Ban Meta Gen 3 on Linux/macOS/OBS 33 and remaining Gen 3 checklist items (Windows 11 / OBS 32.2.2 setup, video including 1080p, and glasses mic community-verified in #4 on 2026-12-22), and other glasses models. Keyless Sigstore archive signing and GitHub SLSA provenance attestations shipped via `.github/workflows/release-sign.yml` for `v0.5.2`.
 
 ## Analysis decisions
 
@@ -80,7 +80,7 @@ Deferred: OS code signing (Authenticode) and Apple notarization, a published SBO
   "schema_version": 1,
   "work": {
     "id": "MGL-DIRECT",
-    "title": "Direct Gen 2 glasses source for OBS Studio (Windows, Linux, macOS)",
+    "title": "Direct Ray-Ban Meta (Gen 2 & Gen 3) glasses source for OBS Studio (Windows, Linux, macOS)",
     "scope_revision": 8,
     "brief": "PROJECT_BRIEF.md",
     "brief_reason": null,

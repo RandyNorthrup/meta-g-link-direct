@@ -21,8 +21,8 @@ extern void mgl_register_sources(void);
 MODULE_EXPORT const char* obs_module_name(void) { return "Meta G Link Direct"; }
 
 MODULE_EXPORT const char* obs_module_description(void) {
-    return "Direct Ray-Ban Meta Gen 2 camera source and microphone source over a local wireless "
-           "link.";
+    return "Direct Ray-Ban Meta (Gen 2 and Gen 3) camera source and microphone source over a "
+           "local wireless link.";
 }
 
 MODULE_EXPORT const char* obs_module_author(void) { return "Meta G Link Direct contributors"; }

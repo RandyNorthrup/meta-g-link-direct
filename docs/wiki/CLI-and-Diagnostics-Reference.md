@@ -102,7 +102,7 @@ Launched automatically by `Install.cmd` / `install.sh --setup` or by clicking **
 
 ## 3 · Safe Setup HTTP Tracing (`MGL_HTTP_DEBUG`)
 
-When troubleshooting Meta setup failures (for example, testing **Ray-Ban Meta Gen 3** in [Issue #4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4)), set **`MGL_HTTP_DEBUG=1`** before running `meta-g-link-probe --provision` or `meta-g-link-setup`:
+When troubleshooting Meta setup failures (for example, testing new glasses models or firmware), set **`MGL_HTTP_DEBUG=1`** before running `meta-g-link-probe --provision` or `meta-g-link-setup`:
 
 ```powershell
 # Windows PowerShell

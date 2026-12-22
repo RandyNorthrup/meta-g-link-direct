@@ -6,7 +6,7 @@ Please note that this project follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Finding Something to Work On
 
-- **Hardware and compatibility reports:** [reports/CERTIFICATION.md](reports/CERTIFICATION.md) lists every open gap across Windows, Linux (native and Flatpak), macOS (Intel and Apple Silicon), OBS versions, and glasses generations (including [Issue #4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4) for Ray-Ban Meta Gen 3). Follow [SUPPORT.md](SUPPORT.md) for what to include and what never to paste.
+- **Hardware and compatibility reports:** [reports/CERTIFICATION.md](reports/CERTIFICATION.md) lists every open gap across Windows, Linux (native and Flatpak), macOS (Intel and Apple Silicon), OBS versions, and glasses generations (Ray-Ban Meta Gen 3 is community-verified on Windows 11 / OBS 32.2.2 in [Issue #4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4); Linux, macOS, and OBS 33 reports on Gen 3 are still welcome). Follow [SUPPORT.md](SUPPORT.md) for what to include and what never to paste.
 - **Starter tasks:** Open tasks sized for new contributors are labeled [`good first issue`](https://github.com/RandyNorthrup/meta-g-link-direct/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
 ## Before You Write Code

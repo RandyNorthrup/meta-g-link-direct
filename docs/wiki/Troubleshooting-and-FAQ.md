@@ -98,7 +98,7 @@ Verified on **Ray-Ban Meta Gen 2** (takes a couple of minutes):
 4. Open the **Meta AI** phone app and add the glasses again there.
 
 ### Does Meta G Link Direct work with Ray-Ban Meta Gen 3?
-**Not verified yet.** Community testing is actively open in [**Issue #4**](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4). Version `0.5.2` resolved the `/pair` TLS 1.3 HTTP 403 and added upstream Visor parity (`secondary_cert`, `0x1042` reporting, 90 s button-press wait, safe diagnostic errors).
+**Yes, on Windows 11 with OBS Studio 32.2.2 (`v0.5.2`).** Community tester `@1nferious` confirmed in [**Issue #4**](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4) that `v0.5.2` (with the TLS 1.3 setup fix) completed ownership transfer in OBS, recorded live video (including `1080 × 1920`), and captured audio from the glasses' microphones. Note that extended video streaming can trigger a processor-warmth warning on the glasses. Linux, macOS, and OBS 33 have not yet been tested on Gen 3 — reports on those platforms are welcome!
 
 ### How do I file a helpful (and safe!) bug report?
 Open a report at [**Issues → New Issue**](https://github.com/RandyNorthrup/meta-g-link-direct/issues/new/choose) and include:

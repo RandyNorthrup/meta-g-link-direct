@@ -2,7 +2,7 @@
 
 "Certified" in this project means this table: each gate from `AGENTS.md`, per platform, with its evidence or a stated gap. No outside body certifies anything, and one platform's result says nothing about another's.
 
-Version 0.5.2, 2026-12-21. One pair of Ray-Ban Meta Gen 2 glasses (Ray-Ban Meta Gen 3 unverified; testing in progress in [#4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4)). Details: [`CROSS_PLATFORM_VERIFICATION.md`](CROSS_PLATFORM_VERIFICATION.md).
+Version 0.5.2, 2026-12-22. Maintainer-tested with one pair of Ray-Ban Meta Gen 2 glasses (firmware 20.3.6). Community-verified on **Ray-Ban Meta Gen 3** on Windows 11 / OBS 32.2.2 in [#4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4) (see the Gen 3 table below). Details: [`CROSS_PLATFORM_VERIFICATION.md`](CROSS_PLATFORM_VERIFICATION.md).
 
 | Gate | Windows 11 x64 | Ubuntu 26.04, native OBS | Linux, OBS Flatpak | macOS, Intel | macOS, Apple Silicon |
 |---|---|---|---|---|---|
@@ -18,7 +18,20 @@ Version 0.5.2, 2026-12-21. One pair of Ray-Ban Meta Gen 2 glasses (Ray-Ban Meta 
 | **Latest firmware** | Firmware 20.3.6 recorded. **Gap:** whether it is the latest needs the phone app | Same glasses | Same glasses | Same glasses | Same glasses |
 | **Full-charge endurance** | **Not run.** Longest run 3 min 14 s | **Not run.** Longest run about 1.5 min | **Not run.** Longest run about 1.5 min | **Not run.** Longest run about 4 min | **Not run** |
 
-**Released builds.** The video results above were run on 0.5.0's files from the GitHub release, downloaded and checked against their SHA-256 files; the installed plugin was compared byte for byte with the bundle's on Linux and macOS. Apple Silicon has no glasses run. The Linux microphone runs used 0.5.0. Windows and macOS have runs with 0.5.1's keepalive fix, built from the same code but not from 0.5.1's released files, which haven't yet streamed on glasses. No run has yet caught an answer pause with the fix in place, so the fix itself is unproven in the field. For 0.5.2, the Windows setup window (TLS 1.3 fix) and authenticated `--link` were verified on Gen 2 from the local build on 2026-12-21; Linux and macOS 0.5.2 builds are verified by CI build and unit tests only. Ray-Ban Meta Gen 3 has not yet completed end-to-end verification.
+**Released builds.** The Gen 2 video results above were run on 0.5.0's files from the GitHub release, downloaded and checked against their SHA-256 files; the installed plugin was compared byte for byte with the bundle's on Linux and macOS. Apple Silicon has no glasses run. The Linux microphone runs used 0.5.0. Windows and macOS have runs with 0.5.1's keepalive fix, built from the same code but not from 0.5.1's released files, which haven't yet streamed on glasses. No run has yet caught an answer pause with the fix in place, so the fix itself is unproven in the field. For 0.5.2, the Windows setup window (TLS 1.3 fix) and authenticated `--link` were verified on Gen 2 from the local build on 2026-12-21, and the released 0.5.2 Windows zip was community-verified end to end on Ray-Ban Meta Gen 3 on 2026-12-22 ([#4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4)); Linux and macOS 0.5.2 builds are verified by CI build and unit tests only.
+
+## Ray-Ban Meta Gen 3 (community verification)
+
+Reported by `@1nferious` on 2026-12-22 in [#4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4) using the released `v0.5.2` Windows zip on Windows 11 Business x64 (build 26300), OBS Studio `32.2.2` (x64), MediaTek Bluetooth Adapter, MediaTek Wi-Fi 7 MT7925, and Realtek USB 2.5GbE Ethernet.
+
+| Area | Status on Gen 3 | Notes / Remaining Gaps |
+|---|---|---|
+| **Windows 11 + OBS 32.2.2 install & setup (`0.5.2`)** | **Pass** | Ownership transfer completed in OBS after the 0.5.2 TLS 1.3 fix (0.5.1 had failed with HTTP 403) |
+| **Live video & recording (including `1080 × 1920`)** | **Pass** | Video recording and `1080 × 1920` resolution confirmed working well |
+| **Glasses microphone audio** | **Pass** | Audio from the glasses' microphones confirmed working |
+| **Thermals (extended streaming)** | **Observed limit** | Glasses warned about processor warmth after streaming for some time |
+| **OBS 33, Linux (native/Flatpak), macOS (Intel/Apple Silicon)** | **Not tested** | Community verification covers Windows 11 / OBS 32.2.2 only so far |
+| **Other checklist items** | **Not yet recorded** | Standalone microphone-only source (camera off), `battery.txt` / `obs-websocket`, reconnect after power cycle, 60 s FPS/latency log stats, Gen 3 firmware build, full-charge endurance, and Gen 3 return-to-phone trip |
 
 ## Also open, on every platform
 

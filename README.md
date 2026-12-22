@@ -17,7 +17,7 @@
   <a href="https://www.paypal.com/donate/?hosted_button_id=Q9VC7B42R7K82"><img alt="Donate with PayPal" src="https://img.shields.io/badge/donate-PayPal-0070ba"></a>
 </p>
 
-Use your **Ray-Ban Meta (Gen 2)** glasses as a first-person camera and microphone in **OBS Studio** on Windows, Linux and macOS. Video and audio come straight from the glasses over a short-range Wi-Fi network that the glasses create for your computer. No phone, no companion app, and no router or hotspot setup.
+Use your **Ray-Ban Meta (Gen 2 or Gen 3)** glasses as a first-person camera and microphone in **OBS Studio** on Windows, Linux and macOS. Video and audio come straight from the glasses over a short-range Wi-Fi network that the glasses create for your computer. No phone, no companion app, and no router or hotspot setup.
 
 > **Full documentation with screenshots, architecture diagrams, CLI reference and troubleshooting:** [**Project Wiki**](https://github.com/RandyNorthrup/meta-g-link-direct/wiki).
 
@@ -27,7 +27,7 @@ Use your **Ray-Ban Meta (Gen 2)** glasses as a first-person camera and microphon
 </p>
 
 > [!WARNING]
-> **Beta.** Tested with one pair of glasses on one Windows 11 PC, one Ubuntu 26.04 laptop and one Intel Mac mini. What has and hasn't been checked on each is in the [certification matrix](reports/CERTIFICATION.md). The one-time setup makes this computer the glasses' owner, which disconnects them from the Meta AI phone app. Read [Before you start](#before-you-start).
+> **Beta.** Maintainer-tested with one pair of **Ray-Ban Meta Gen 2** glasses on one Windows 11 PC, one Ubuntu 26.04 laptop and one Intel Mac mini. **Ray-Ban Meta Gen 3** is community-verified on Windows 11 with OBS 32.2.2 in [#4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4) (`v0.5.2`: setup, video including 1080p, and glasses microphones; Linux, macOS and OBS 33 are not yet tested on Gen 3). What has and hasn't been checked on each platform and generation is in the [certification matrix](reports/CERTIFICATION.md). The one-time setup makes this computer the glasses' owner, which disconnects them from the Meta AI phone app. Read [Before you start](#before-you-start).
 
 ## Features
 
@@ -48,7 +48,7 @@ Use your **Ray-Ban Meta (Gen 2)** glasses as a first-person camera and microphon
 |---|---|
 | **Computer** | Windows 11 x64; Linux x86-64 with BlueZ, NetworkManager and a Secret Service keyring; or macOS 13.3 or newer |
 | **OBS** | OBS Studio 32 or newer on Windows. On Linux and macOS, OBS 33 is what has been tested: native or Flatpak on Linux, `OBS.app` in `/Applications` on macOS |
-| **Glasses** | Ray-Ban Meta Gen 2, charged |
+| **Glasses** | Ray-Ban Meta Gen 2 or Gen 3, charged (Gen 3 verified on Windows 11 / OBS 32.2.2; see [matrix](reports/CERTIFICATION.md)) |
 | **Bluetooth** | An adapter that supports both Bluetooth LE and Classic |
 | **Wi-Fi** | Any adapter that can join a 2.4 GHz network |
 | **Account** | Your Meta account, for the one-time setup |
@@ -206,7 +206,8 @@ A tool can use these, for example, to warn you when the battery drops below 20%.
 - **Reconnecting**: after a lost connection, video came back about 20 s later in a test. Walking out of range and back hasn't been tested yet.
 - **Keyboard and screen readers**: every control in the properties and the setup window takes keyboard focus and has a name for screen readers. One exception comes from OBS itself: it names the **Video quality** and **Wi-Fi adapter** lists after their group (*Video*, *Glasses connection*), because OBS doesn't link a property's label to its control; each list still carries its description. High-contrast themes and 150–200% display scaling haven't been checked on a real display yet.
 - **Security**: the PC doesn't yet verify the glasses' identity signature during the handshake.
-- **Coverage**: one Windows PC, one Linux laptop, one Intel Mac and one pair of glasses, on firmware 20.3.6 as their Bluetooth information reports it. Apple Silicon has no test on glasses. The [certification matrix](reports/CERTIFICATION.md) lists every gap per platform.
+- **Thermals**: extended video streaming warms up the glasses' processor — a Gen 3 tester in [#4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4) saw a processor-warmth warning from the glasses after streaming for some time (especially at higher resolutions such as 1080 × 1920). Lower quality profiles ease the load.
+- **Coverage**: Gen 2 is maintainer-tested on one Windows 11 PC, one Ubuntu 26.04 laptop and one Intel Mac mini (firmware 20.3.6 as Bluetooth reports it); Gen 3 is community-verified on Windows 11 with OBS 32.2.2 (`v0.5.2`, [#4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4)). Apple Silicon Macs and Gen 3 on Linux/macOS/OBS 33 have no test on glasses yet. The [certification matrix](reports/CERTIFICATION.md) lists every gap per platform.
 
 ## How it works
 
@@ -287,7 +288,7 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the toolchain, build commands
 - **Full documentation**: read the [**Project Wiki**](https://github.com/RandyNorthrup/meta-g-link-direct/wiki) for step-by-step platform guides, OBS settings, battery overlays, CLI diagnostics, protocol details and troubleshooting.
 - **Questions and bugs**: [open an issue](https://github.com/RandyNorthrup/meta-g-link-direct/issues/new/choose). [SUPPORT.md](SUPPORT.md) lists what to include and what never to paste.
 - **Security and privacy**: report security problems privately through [SECURITY.md](SECURITY.md), not in a public issue. See [PRIVACY.md](PRIVACY.md), the [security assurance case](docs/security/assurance-case.md) and the [OpenSSF Best Practices ledger](docs/security/openssf-best-practices.md).
-- **Contributing and governance**: see [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Reports from other computers, Ray-Ban Meta Gen 3 ([#4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4)), Apple Silicon Macs, Linux distributions, adapters and glasses firmware are especially useful.
+- **Contributing and governance**: see [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Reports from other computers, Ray-Ban Meta Gen 3 on Linux/macOS/OBS 33 ([#4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4)), Apple Silicon Macs, Linux distributions, adapters and glasses firmware are especially useful.
 
 ## Support this project
 
