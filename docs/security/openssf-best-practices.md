@@ -15,7 +15,7 @@ Published continuously via [`.github/workflows/scorecard.yml`](../../.github/wor
 | `Binary-Artifacts` | `10/10` | Zero compiled binaries tracked in git; all binaries and platform bundles are built from source |
 | `Branch-Protection` | `8/10` | `Protect main` ruleset (`deletion`, `non_fast_forward`, pull request review + `CODEOWNERS` + dismiss stale reviews + last-push approval + conversation resolution, 10 required CI status checks, CodeQL scanning rule) + `Protect release tags` (`refs/tags/v*`) |
 | `CI-Tests` | `10/10` | Continuous CI across [`.github/workflows/quality.yml`](../../.github/workflows/quality.yml), [`.github/workflows/platforms.yml`](../../.github/workflows/platforms.yml), [`.github/workflows/fuzz.yml`](../../.github/workflows/fuzz.yml), and [`.github/workflows/coverage.yml`](../../.github/workflows/coverage.yml) |
-| `CII-Best-Practices` | `7/10` (**Silver**) | Live **Silver** badge ([project #18502](https://www.bestpractices.dev/projects/18502): Passing `100%`, Silver `100%`, Gold `83%`, `283%` tiered) linked from [`README.md`](../../README.md) |
+| `CII-Best-Practices` | `7/10` (**Silver**) | Live **Silver** badge ([project #18502](https://www.bestpractices.dev/projects/18502): Passing `100%`, Silver `100%`, Gold `87%`, `287%` tiered) linked from [`README.md`](../../README.md) |
 | `Code-Review` | `0/10` (single maintainer) | PR review workflow, [`.github/CODEOWNERS`](../../.github/CODEOWNERS), and checklist in [`CONTRIBUTING.md`](../../CONTRIBUTING.md#pull-request-and-code-review-standards); two-person review activates with a second maintainer |
 | `Dangerous-Workflow` | `10/10` | Zero findings under `actionlint` (with `shellcheck`) and `zizmor --no-progress --pedantic` in CI and local `lint:workflow` (with `workflow-security` fault-injection red drill) |
 | `Dependency-Update-Tool` | `10/10` | [`.github/dependabot.yml`](../../.github/dependabot.yml) covering `npm` and `github-actions` weekly with 7-day cooldown |
@@ -50,7 +50,7 @@ Published continuously via [`.github/workflows/scorecard.yml`](../../.github/wor
 - **Security Assurance & Dependencies:** Formal 7-boundary threat model, cryptographic inventory, and December 2026 security review record in [`docs/security/assurance-case.md`](assurance-case.md); pinned dependencies (`dependencies.lock.json`, `package-lock.json`, `THIRD_PARTY_NOTICES.md`) verified by SHA-256 and scanned by `osv-scanner` and `npm audit`.
 - **Testing & Analysis:** Continuous ASan + UBSan + `libFuzzer` on untrusted protocol/parser boundaries, LLVM line and branch coverage (`coverage.yml`), and 28 automated fault-injection red drills (`scripts/Invoke-Project.ps1`, `reports/red-drills.json`).
 
-### Gold (Live `83%` — `19 / 23` Criteria Met on [Project #18502](https://www.bestpractices.dev/projects/18502))
+### Gold (Live `87%` — `20 / 23` Criteria Met on [Project #18502](https://www.bestpractices.dev/projects/18502))
 
 | Gold Criterion | Status | Evidence / Honest Gap |
 | :--- | :---: | :--- |
@@ -70,7 +70,7 @@ Published continuously via [`.github/workflows/scorecard.yml`](../../.github/wor
 | `security_review` | **Met** | December 2026 7-boundary security review recorded in [`docs/security/assurance-case.md`](assurance-case.md#6-security-review-record-december-2026) |
 | `hardening` | **Met** | MSVC `/GS /guard:cf /DYNAMICBASE /NXCOMPAT /HIGHENTROPYVA`; GCC/Clang `-fstack-protector-strong`, hidden plugin symbol visibility, Linux `-z relro -z now -z noexecstack` |
 | `dynamic_analysis` / `dynamic_analysis_enable_assertions` | **Met** | Clang `ASan + UBSan` (`-fno-sanitize-recover=all`), MSVC `ASan` (`test:asan`), and 4 `libFuzzer` targets in [`tests/fuzz/`](../../tests/fuzz/) running in Debug/assertion-enabled builds |
-| `build_reproducible` | **Unmet** | Cross-platform builds against system OBS/FFmpeg/MSVC toolchains have not yet been verified bit-for-bit identical across independent machines |
+| `build_reproducible` | **Met** | Deterministic Linux native builds (`-ffile-prefix-map`, `-Wl,--build-id=none`, `SOURCE_DATE_EPOCH`, sorted `tar`, `gzip -n`) verified bit-for-bit identical across two independent source/build directory depths and different timestamps by [`.github/workflows/reproducible.yml`](../../.github/workflows/reproducible.yml) (run `50959506226`) |
 | `bus_factor` (`>= 2` maintainers) | **Unmet (Single Maintainer)** | Emergency continuity plan and co-maintainer onboarding path documented in [`GOVERNANCE.md`](../../GOVERNANCE.md) and [`MAINTAINERS.md`](../../MAINTAINERS.md); requires onboarding a second independent maintainer |
 | `contributors_unassociated` (`>= 2`) | **Unmet (Single Maintainer)** | Open contributor guidelines and `good first issue` tasks ready; requires a second unassociated significant contributor |
 | `two_person_review` (`>= 50%` PRs) | **Unmet (Single Maintainer)** | Policy ready in [`GOVERNANCE.md`](../../GOVERNANCE.md); activates when a second independent maintainer joins |

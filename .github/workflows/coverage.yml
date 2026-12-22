@@ -72,30 +72,43 @@ jobs:
           llvm-cov report "${binaries[@]}" \
             -instr-profile=out/coverage/merged.profdata \
             -show-branch-summary \
-            -ignore-filename-regex='^(build|tests|src/(core|linux|posix))/.*' | tee out/coverage/protocol-report.txt
+            -ignore-filename-regex='(_deps|tests/|src/(core|linux|posix)/)' | tee out/coverage/protocol-report.txt
           llvm-cov export "${binaries[@]}" \
             -instr-profile=out/coverage/merged.profdata \
             -format=lcov \
-            -ignore-filename-regex='^(build|tests|src/(linux|posix))/.*' > out/coverage/lcov.info
+            -ignore-filename-regex='(_deps|tests/|src/(linux|posix)/)' > out/coverage/lcov.info
           llvm-cov export "${binaries[@]}" \
             -instr-profile=out/coverage/merged.profdata \
-            -summary-only \
-            -ignore-filename-regex='^(build|tests|src/(core|linux|posix))/.*' > out/coverage/protocol-summary.json
+            -summary-only > out/coverage/protocol-summary.json
           python3 - <<'PY'
           import json, os, sys
           with open("out/coverage/protocol-summary.json", encoding="utf-8") as fh:
-              totals = json.load(fh)["data"][0]["totals"]
-          lines = totals["lines"]["percent"]
-          branches = totals["branches"]["percent"]
-          regions = totals["regions"]["percent"]
+              files = json.load(fh)["data"][0]["files"]
+          matched = []
+          for entry in files:
+              name = entry["filename"].replace("\\", "/")
+              if "_deps/" in name or "/tests/" in f"/{name}":
+                  continue
+              if "/src/protocol/" in f"/{name}" or "/include/mgl/" in f"/{name}":
+                  matched.append(entry)
+          if not matched:
+              print("ERROR: No protocol/header files matched in LLVM coverage summary.", file=sys.stderr)
+              sys.exit(1)
+          def ratio(metric):
+              covered = sum(e["summary"][metric]["covered"] for e in matched)
+              total = sum(e["summary"][metric]["count"] for e in matched)
+              return covered, total, (100.0 * covered / total) if total else 0.0
+          l_cov, l_tot, lines = ratio("lines")
+          b_cov, b_tot, branches = ratio("branches")
+          r_cov, r_tot, regions = ratio("regions")
           summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
           if summary_path:
               with open(summary_path, "a", encoding="utf-8") as out:
                   out.write("## Portable Protocol Coverage (`src/protocol`, `include/mgl`)\n\n")
-                  out.write(f"- **Line coverage:** {lines:.2f}%\n")
-                  out.write(f"- **Branch coverage:** {branches:.2f}%\n")
-                  out.write(f"- **Region coverage:** {regions:.2f}%\n")
-          print(f"Protocol coverage: lines={lines:.2f}% branches={branches:.2f}% regions={regions:.2f}%")
+                  out.write(f"- **Line coverage:** {lines:.2f}% ({l_cov} / {l_tot})\n")
+                  out.write(f"- **Branch coverage:** {branches:.2f}% ({b_cov} / {b_tot})\n")
+                  out.write(f"- **Region coverage:** {regions:.2f}% ({r_cov} / {r_tot})\n")
+          print(f"Protocol coverage ({len(matched)} files): lines={lines:.2f}% ({l_cov}/{l_tot}) branches={branches:.2f}% ({b_cov}/{b_tot}) regions={regions:.2f}% ({r_cov}/{r_tot})")
           if lines < 90.0 or branches < 80.0:
               print("ERROR: Portable protocol coverage dropped below 90% lines / 80% branches.", file=sys.stderr)
               sys.exit(1)

@@ -1,6 +1,6 @@
 BASELINE EXIT 0
-[1/75] Scanning C:\Users\Randy\Coding\meta_g_link_direct\src\protocol\sdu.cpp for CXX dependencies
-[2/75] Scanning C:\Users\Randy\Coding\meta_g_link_direct\src\protocol\buffered_transport.cpp for CXX dependencies
+[1/75] Scanning C:\Users\Randy\Coding\meta_g_link_direct\src\protocol\buffered_transport.cpp for CXX dependencies
+[2/75] Scanning C:\Users\Randy\Coding\meta_g_link_direct\src\protocol\sdu.cpp for CXX dependencies
 [3/75] Generating CXX dyndep file CMakeFiles\mgl_protocol.dir\CXX.dd
 [4/66] Scanning C:\Users\Randy\Coding\meta_g_link_direct\src\core\session.cpp for CXX dependencies
 [5/66] Scanning C:\Users\Randy\Coding\meta_g_link_direct\src\core\provision.cpp for CXX dependencies
@@ -17,8 +17,8 @@ BASELINE EXIT 0
 [16/53] Scanning C:\Users\Randy\Coding\meta_g_link_direct\tests\sdu_tests.cpp for CXX dependencies
 [17/53] Scanning C:\Users\Randy\Coding\meta_g_link_direct\tests\protocol_tests.cpp for CXX dependencies
 [18/53] Scanning C:\Users\Randy\Coding\meta_g_link_direct\tests\transport_tests.cpp for CXX dependencies
-[19/53] Building CXX object CMakeFiles\mgl_protocol.dir\src\protocol\buffered_transport.cpp.obj
-[20/53] Scanning C:\Users\Randy\Coding\meta_g_link_direct\tests\setup_tests.cpp for CXX dependencies
+[19/53] Scanning C:\Users\Randy\Coding\meta_g_link_direct\tests\setup_tests.cpp for CXX dependencies
+[20/53] Building CXX object CMakeFiles\mgl_protocol.dir\src\protocol\buffered_transport.cpp.obj
 [21/53] Linking CXX static library mgl_protocol.lib
 [22/53] Building CXX object CMakeFiles\mgl_link.dir\src\core\session.cpp.obj
 [23/53] Building CXX object CMakeFiles\mgl_link.dir\src\core\provision.cpp.obj
@@ -42,12 +42,12 @@ BASELINE EXIT 0
 [41/51] Building CXX object CMakeFiles\mgl-transport-tests.dir\tests\transport_tests.cpp.obj
 [42/51] Linking CXX executable meta-g-link-probe.exe
 [43/51] Building CXX object CMakeFiles\mgl-setup-tests.dir\tests\setup_tests.cpp.obj
-[44/51] Linking CXX shared module meta-g-link-direct.dll
-[45/51] Linking CXX executable meta-g-link-setup.exe
+[44/51] Linking CXX executable meta-g-link-setup.exe
+[45/51] Linking CXX shared module meta-g-link-direct.dll
 [46/51] Linking CXX executable mgl-sdu-tests.exe
 [47/51] Linking CXX executable mgl-address-tests.exe
-[48/51] Linking CXX executable mgl-transport-tests.exe
-[49/51] Linking CXX executable mgl-protocol-tests.exe
+[48/51] Linking CXX executable mgl-protocol-tests.exe
+[49/51] Linking CXX executable mgl-transport-tests.exe
 [50/51] Linking CXX executable mgl-crypto-tests.exe
 [51/51] Linking CXX executable mgl-setup-tests.exe
 
@@ -56,11 +56,11 @@ MUTATED EXIT 1
 [2/23] Generating CXX dyndep file CMakeFiles\mgl_protocol.dir\CXX.dd
 [3/13] Building CXX object CMakeFiles\mgl_protocol.dir\src\protocol\sdu.cpp.obj
 FAILED: CMakeFiles/mgl_protocol.dir/src/protocol/sdu.cpp.obj 
-"C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cl.exe"  /nologo /TP  -IC:\Users\Randy\Coding\meta_g_link_direct\include /DWIN32 /D_WINDOWS /EHsc /O2 /Ob1 /DNDEBUG -std:c++20 -MD -Zi /W4 /WX /utf-8 /permissive- /showIncludes @CMakeFiles\mgl_protocol.dir\src\protocol\sdu.cpp.obj.modmap /FoCMakeFiles\mgl_protocol.dir\src\protocol\sdu.cpp.obj /FdCMakeFiles\mgl_protocol.dir\mgl_protocol.pdb /FS -c C:\Users\Randy\Coding\meta_g_link_direct\src\protocol\sdu.cpp
-C:\Users\Randy\Coding\meta_g_link_direct\src\protocol\sdu.cpp(82): error C2440: 'initializing': cannot convert from 'const char [16]' to 'const int'
-C:\Users\Randy\Coding\meta_g_link_direct\src\protocol\sdu.cpp(82): note: There is no context in which this conversion is possible
-C:\Users\Randy\Coding\meta_g_link_direct\src\protocol\sdu.cpp(82): error C2131: expression did not evaluate to a constant
-C:\Users\Randy\Coding\meta_g_link_direct\src\protocol\sdu.cpp(82): note: a non-constant (sub-)expression was encountered
+"C:\Program Files\Microsoft Visual Studio\2022\Community\VC\Tools\MSVC\14.44.35207\bin\Hostx64\x64\cl.exe"  /nologo /TP  -IC:\Users\Randy\Coding\meta_g_link_direct\include /DWIN32 /D_WINDOWS /EHsc /O2 /Ob1 /DNDEBUG -std:c++20 -MD -Zi /W4 /WX /utf-8 /GS /permissive- /guard:cf /showIncludes @CMakeFiles\mgl_protocol.dir\src\protocol\sdu.cpp.obj.modmap /FoCMakeFiles\mgl_protocol.dir\src\protocol\sdu.cpp.obj /FdCMakeFiles\mgl_protocol.dir\mgl_protocol.pdb /FS -c C:\Users\Randy\Coding\meta_g_link_direct\src\protocol\sdu.cpp
+C:\Users\Randy\Coding\meta_g_link_direct\src\protocol\sdu.cpp(84): error C2440: 'initializing': cannot convert from 'const char [16]' to 'const int'
+C:\Users\Randy\Coding\meta_g_link_direct\src\protocol\sdu.cpp(84): note: There is no context in which this conversion is possible
+C:\Users\Randy\Coding\meta_g_link_direct\src\protocol\sdu.cpp(84): error C2131: expression did not evaluate to a constant
+C:\Users\Randy\Coding\meta_g_link_direct\src\protocol\sdu.cpp(84): note: a non-constant (sub-)expression was encountered
 ninja: build stopped: subcommand failed.
 Write-Error: Native command failed (1): cmake
 
@@ -79,4 +79,4 @@ RESTORED EXIT 0
 [12/13] Linking CXX executable mgl-crypto-tests.exe
 [13/13] Linking CXX executable mgl-setup-tests.exe
 
-RESTORATION SHA256 53d659868e94a518e5fb184fdc191d4906d230a224e9639d3704f0c7468ebf47
+RESTORATION SHA256 f76e0765909906490d0ffcb94ed9b3efe9489e71ab5ea87bfebe6db605ca704c

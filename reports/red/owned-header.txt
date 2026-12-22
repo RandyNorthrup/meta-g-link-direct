@@ -152,46 +152,46 @@ Use -header-filter=.* or leave it as default to display errors from all non-syst
 Suppressed 5030 warnings (5029 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 5224 warnings generated.
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   38 | inline int red_drill_global = 7;
+      |            ^
 Suppressed 5223 warnings (5223 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 1 warning treated as error
-   37 | inline int red_drill_global = 7;
-      |            ^
 5188 warnings generated.
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
-   37 | inline int red_drill_global = 7;
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   38 | inline int red_drill_global = 7;
       |            ^
 Suppressed 5188 warnings (5187 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 1 warning treated as error
 5187 warnings and 1 error generated.
 Error while processing C:\Users\Randy\Coding\meta_g_link_direct\src\core\session.cpp.
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: redefinition of 'red_drill_global' [clang-diagnostic-error]
-   37 | inline int red_drill_global = 7;
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: error: redefinition of 'red_drill_global' [clang-diagnostic-error]
+   38 | inline int red_drill_global = 7;
       |            ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/transport.hpp:8:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
-    8 | #include "mgl/sdu.hpp"
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/transport.hpp:9:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
+    9 | #include "mgl/sdu.hpp"
       |          ^
-C:\Users\Randy\Coding\meta_g_link_direct\src\core\session.cpp:10:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
-   10 | #include "mgl/sdu.hpp"
+C:\Users\Randy\Coding\meta_g_link_direct\src\core\session.cpp:12:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
+   12 | #include "mgl/sdu.hpp"
       |          ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: note: unguarded header; consider using #ifdef guards or #pragma once
-   37 | inline int red_drill_global = 7;
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: note: unguarded header; consider using #ifdef guards or #pragma once
+   38 | inline int red_drill_global = 7;
       |            ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   38 | inline int red_drill_global = 7;
+      |            ^
 Suppressed 5185 warnings (5185 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 1 warning treated as error
-   37 | inline int red_drill_global = 7;
-      |            ^
 5222 warnings generated.
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
-   37 | inline int red_drill_global = 7;
-      |            ^
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
 Suppressed 5221 warnings (5221 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 1 warning treated as error
+   38 | inline int red_drill_global = 7;
+      |            ^
 5185 warnings generated.
 Suppressed 5185 warnings (5185 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
@@ -211,8 +211,8 @@ Use -header-filter=.* or leave it as default to display errors from all non-syst
 Suppressed 5221 warnings (5221 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 5220 warnings generated.
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
-   37 | inline int red_drill_global = 7;
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   38 | inline int red_drill_global = 7;
       |            ^
 Suppressed 5219 warnings (5219 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
@@ -234,24 +234,24 @@ Suppressed 5210 warnings (5210 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 5188 warnings and 2 errors generated.
 Error while processing C:\Users\Randy\Coding\meta_g_link_direct\src\protocol\buffered_transport.cpp.
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: redefinition of 'red_drill_global' [clang-diagnostic-error]
-   37 | inline int red_drill_global = 7;
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: error: redefinition of 'red_drill_global' [clang-diagnostic-error]
+   38 | inline int red_drill_global = 7;
       |            ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/buffered_transport.hpp:9:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/buffered_transport.hpp:10:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
+   10 | #include "mgl/sdu.hpp"
+      |          ^
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/transport.hpp:9:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
     9 | #include "mgl/sdu.hpp"
       |          ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/transport.hpp:8:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
-    8 | #include "mgl/sdu.hpp"
-      |          ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: note: unguarded header; consider using #ifdef guards or #pragma once
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: note: unguarded header; consider using #ifdef guards or #pragma once
+   38 | inline int red_drill_global = 7;
+      |            ^
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   38 | inline int red_drill_global = 7;
+      |            ^
 Suppressed 5185 warnings (5185 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 1 warning treated as error
-   37 | inline int red_drill_global = 7;
-      |            ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
-   37 | inline int red_drill_global = 7;
-      |            ^
 5012 warnings generated.
 Suppressed 5012 warnings (5012 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
@@ -271,8 +271,8 @@ Use -header-filter=.* or leave it as default to display errors from all non-syst
 Suppressed 4999 warnings (4999 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 4740 warnings generated.
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
-   37 | inline int red_drill_global = 7;
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   38 | inline int red_drill_global = 7;
       |            ^
 Suppressed 4739 warnings (4739 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
@@ -281,8 +281,8 @@ Use -header-filter=.* or leave it as default to display errors from all non-syst
 Suppressed 5029 warnings (5029 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 47123 warnings generated.
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
-   37 | inline int red_drill_global = 7;
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   38 | inline int red_drill_global = 7;
       |            ^
 Suppressed 47140 warnings (47122 in non-user code, 18 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
@@ -310,67 +310,67 @@ Suppressed 38899 warnings (38898 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 40275 warnings and 1 error generated.
 Error while processing C:\Users\Randy\Coding\meta_g_link_direct\src\windows\rfcomm_transport.cpp.
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: redefinition of 'red_drill_global' [clang-diagnostic-error]
-   37 | inline int red_drill_global = 7;
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: error: redefinition of 'red_drill_global' [clang-diagnostic-error]
+   38 | inline int red_drill_global = 7;
       |            ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/transport.hpp:8:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
-    8 | #include "mgl/sdu.hpp"
-      |          ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/buffered_transport.hpp:9:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/transport.hpp:9:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
     9 | #include "mgl/sdu.hpp"
       |          ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: note: unguarded header; consider using #ifdef guards or #pragma once
-   37 | inline int red_drill_global = 7;
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/buffered_transport.hpp:10:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
+   10 | #include "mgl/sdu.hpp"
+      |          ^
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: note: unguarded header; consider using #ifdef guards or #pragma once
+   38 | inline int red_drill_global = 7;
       |            ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
-   37 | inline int red_drill_global = 7;
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   38 | inline int red_drill_global = 7;
       |            ^
 Suppressed 40280 warnings (40273 in non-user code, 7 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 1 warning treated as error
 39146 warnings generated.
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
-   37 | inline int red_drill_global = 7;
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   38 | inline int red_drill_global = 7;
       |            ^
 Suppressed 39146 warnings (39145 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 1 warning treated as error
 38975 warnings and 1 error generated.
 Error while processing C:\Users\Randy\Coding\meta_g_link_direct\src\windows\sdu_socket.cpp.
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: redefinition of 'red_drill_global' [clang-diagnostic-error]
-   37 | inline int red_drill_global = 7;
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: error: redefinition of 'red_drill_global' [clang-diagnostic-error]
+   38 | inline int red_drill_global = 7;
       |            ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/buffered_transport.hpp:9:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/buffered_transport.hpp:10:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
+   10 | #include "mgl/sdu.hpp"
+      |          ^
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/transport.hpp:9:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
     9 | #include "mgl/sdu.hpp"
       |          ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/transport.hpp:8:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
-    8 | #include "mgl/sdu.hpp"
-      |          ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: note: unguarded header; consider using #ifdef guards or #pragma once
-   37 | inline int red_drill_global = 7;
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: note: unguarded header; consider using #ifdef guards or #pragma once
+   38 | inline int red_drill_global = 7;
       |            ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
-   37 | inline int red_drill_global = 7;
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   38 | inline int red_drill_global = 7;
       |            ^
 Suppressed 38975 warnings (38973 in non-user code, 2 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 1 warning treated as error
 39385 warnings and 1 error generated.
 Error while processing C:\Users\Randy\Coding\meta_g_link_direct\src\windows\tcp_transport.cpp.
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: redefinition of 'red_drill_global' [clang-diagnostic-error]
-   37 | inline int red_drill_global = 7;
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: error: redefinition of 'red_drill_global' [clang-diagnostic-error]
+   38 | inline int red_drill_global = 7;
       |            ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/transport.hpp:8:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
-    8 | #include "mgl/sdu.hpp"
-      |          ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/buffered_transport.hpp:9:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/transport.hpp:9:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
     9 | #include "mgl/sdu.hpp"
       |          ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: note: unguarded header; consider using #ifdef guards or #pragma once
-   37 | inline int red_drill_global = 7;
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/buffered_transport.hpp:10:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
+   10 | #include "mgl/sdu.hpp"
+      |          ^
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: note: unguarded header; consider using #ifdef guards or #pragma once
+   38 | inline int red_drill_global = 7;
       |            ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
-   37 | inline int red_drill_global = 7;
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   38 | inline int red_drill_global = 7;
       |            ^
 Suppressed 39385 warnings (39383 in non-user code, 2 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
@@ -391,42 +391,42 @@ Use -header-filter=.* or leave it as default to display errors from all non-syst
 Suppressed 37848 warnings (37845 in non-user code, 3 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 5208 warnings generated.
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
-   37 | inline int red_drill_global = 7;
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   38 | inline int red_drill_global = 7;
       |            ^
 Suppressed 5207 warnings (5207 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 1 warning treated as error
 5168 warnings generated.
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
-   37 | inline int red_drill_global = 7;
-      |            ^
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
 Suppressed 5167 warnings (5167 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+   38 | inline int red_drill_global = 7;
+      |            ^
 1 warning treated as error
 5220 warnings generated.
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
-   37 | inline int red_drill_global = 7;
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   38 | inline int red_drill_global = 7;
       |            ^
 Suppressed 5219 warnings (5219 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 1 warning treated as error
 5188 warnings and 2 errors generated.
 Error while processing C:\Users\Randy\Coding\meta_g_link_direct\tests\transport_tests.cpp.
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: redefinition of 'red_drill_global' [clang-diagnostic-error]
-   37 | inline int red_drill_global = 7;
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: error: redefinition of 'red_drill_global' [clang-diagnostic-error]
+   38 | inline int red_drill_global = 7;
       |            ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/buffered_transport.hpp:9:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/buffered_transport.hpp:10:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
+   10 | #include "mgl/sdu.hpp"
+      |          ^
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/transport.hpp:9:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
     9 | #include "mgl/sdu.hpp"
       |          ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/transport.hpp:8:10: note: 'C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp' included multiple times, additional include site here
-    8 | #include "mgl/sdu.hpp"
-      |          ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: note: unguarded header; consider using #ifdef guards or #pragma once
-   37 | inline int red_drill_global = 7;
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: note: unguarded header; consider using #ifdef guards or #pragma once
+   38 | inline int red_drill_global = 7;
       |            ^
-C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
-   37 | inline int red_drill_global = 7;
+C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:38:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
+   38 | inline int red_drill_global = 7;
       |            ^
 Suppressed 5185 warnings (5185 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
@@ -579,4 +579,4 @@ Use -header-filter=.* or leave it as default to display errors from all non-syst
 Suppressed 5185 warnings (5185 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 
-RESTORATION SHA256 9bdb26c9759c187f0e554c50602904a13c62ebbde8a92bb5df3e6b6ceb8d636f
+RESTORATION SHA256 493c8745ce30e1a018d1704b41a7bfcab178e631ecf10ffc54f0c361c8357553

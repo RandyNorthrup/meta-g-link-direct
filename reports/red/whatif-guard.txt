@@ -2,31 +2,31 @@ BASELINE EXIT 0
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 5 tests in 154ms.
+Discovery found 5 tests in 149ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1'
 Describing Project task runner
-  [+] does not modify files with WhatIf 506ms (478ms|27ms)
-  [+] formats a disposable source when effects are requested 547ms (545ms|2ms)
-  [+] propagates native formatter errors 543ms (542ms|1ms)
+  [+] does not modify files with WhatIf 425ms (400ms|25ms)
+  [+] formats a disposable source when effects are requested 412ms (410ms|2ms)
+  [+] propagates native formatter errors 505ms (504ms|1ms)
 
 Describing Red-drill reuse
-  [+] changes the fingerprint when an input file or folder changes 97ms (94ms|2ms)
-  [+] reuses only a passing result recorded with the same inputs 24ms (24ms|1ms)
-Tests completed in 2.28s
+  [+] changes the fingerprint when an input file or folder changes 84ms (82ms|2ms)
+  [+] reuses only a passing result recorded with the same inputs 22ms (21ms|1ms)
+Tests completed in 1.96s
 Tests Passed: 5, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
 
 MUTATED EXIT 1
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 5 tests in 182ms.
+Discovery found 5 tests in 128ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1'
 Describing Project task runner
-  [-] does not modify files with WhatIf 763ms (729ms|34ms)
+  [-] does not modify files with WhatIf 550ms (525ms|25ms)
    Expected strings to be the same, but they were different.
    Expected length: 23
    Actual length:   25
@@ -34,15 +34,15 @@ Describing Project task runner
    Expected: 'int main( ){return 0;}\n'
    But was:  'int main() { return 0; }\n'
               ---------^
-   at [IO.File]::ReadAllText($samplePath) | Should -BeExactly $originalSample, C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1:26
-   at <ScriptBlock>, C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1:26
-  [+] formats a disposable source when effects are requested 513ms (511ms|2ms)
-  [+] propagates native formatter errors 590ms (589ms|1ms)
+   at [IO.File]::ReadAllText($samplePath) | Should -BeExactly $originalSample, C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1:28
+   at <ScriptBlock>, C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1:28
+  [+] formats a disposable source when effects are requested 407ms (406ms|1ms)
+  [+] propagates native formatter errors 451ms (441ms|10ms)
 
 Describing Red-drill reuse
-  [+] changes the fingerprint when an input file or folder changes 76ms (73ms|3ms)
-  [+] reuses only a passing result recorded with the same inputs 25ms (24ms|1ms)
-Tests completed in 2.65s
+  [+] changes the fingerprint when an input file or folder changes 77ms (75ms|2ms)
+  [+] reuses only a passing result recorded with the same inputs 19ms (18ms|1ms)
+Tests completed in 2.03s
 Tests Passed: 4, Failed: 1, Skipped: 0, Inconclusive: 0, NotRun: 0
 Write-Error: Pester runner tests failed or discovery count changed
 
@@ -50,19 +50,19 @@ RESTORED EXIT 0
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 5 tests in 156ms.
+Discovery found 5 tests in 138ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1'
 Describing Project task runner
-  [+] does not modify files with WhatIf 468ms (440ms|28ms)
-  [+] formats a disposable source when effects are requested 477ms (476ms|2ms)
-  [+] propagates native formatter errors 603ms (602ms|1ms)
+  [+] does not modify files with WhatIf 443ms (416ms|27ms)
+  [+] formats a disposable source when effects are requested 407ms (406ms|2ms)
+  [+] propagates native formatter errors 565ms (564ms|1ms)
 
 Describing Red-drill reuse
-  [+] changes the fingerprint when an input file or folder changes 118ms (115ms|2ms)
-  [+] reuses only a passing result recorded with the same inputs 31ms (30ms|1ms)
-Tests completed in 2.26s
+  [+] changes the fingerprint when an input file or folder changes 83ms (81ms|2ms)
+  [+] reuses only a passing result recorded with the same inputs 20ms (19ms|1ms)
+Tests completed in 1.99s
 Tests Passed: 5, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
 
-RESTORATION SHA256 70d1424d137e62095cea9422216292582778859b8f2acdb64089dc7b075f5b4b
+RESTORATION SHA256 a394fd82b9ea65606766bb4a8d74fc26b1d8bcbba5b14af677c1289262b0ead1

@@ -8,9 +8,9 @@
     "expected_diagnostic": "DataX empty has 4 bytes",
     "observed_diagnostic": "DataX empty has 4 bytes: unexpected prefix status or frame length",
     "path": "src/protocol/sdu.cpp",
-    "before": "53d659868e94a518e5fb184fdc191d4906d230a224e9639d3704f0c7468ebf47",
-    "mutated": "6add9116d2c253ff412e9645783fe8772325bb2284be3580a7b5daa23b0416ed",
-    "after": "53d659868e94a518e5fb184fdc191d4906d230a224e9639d3704f0c7468ebf47",
+    "before": "f76e0765909906490d0ffcb94ed9b3efe9489e71ab5ea87bfebe6db605ca704c",
+    "mutated": "1d2249ff5e4d3d9310d2525773563195ed9542e98262559951c4bddcbbf3c164",
+    "after": "f76e0765909906490d0ffcb94ed9b3efe9489e71ab5ea87bfebe6db605ca704c",
     "log": "reports/red/parser-length.txt",
     "inputs": [
       "src/protocol/sdu.cpp",
@@ -20,8 +20,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "e25b50f32eeae9100f94821d32f8bebe8dfa89eeecf7949511b3bfbc7a18e725",
-    "recorded_at": "2026-12-22T00:56:35Z"
+    "inputs_sha256": "1989b3239ac8a3be2aa3a3745c80628656e9b430e73542ef31ac6d6d974b292d",
+    "recorded_at": "2026-12-22T02:55:09Z"
   },
   {
     "id": "playout-cadence",
@@ -32,9 +32,9 @@
     "expected_diagnostic": "burst presentations follow the capture cadence",
     "observed_diagnostic": "burst presentations follow the capture cadence: failed",
     "path": "src/protocol/playout.cpp",
-    "before": "03034f67c7e58029809f940149bfa3ff30c91704cdc602e6f47f68b66b446e57",
-    "mutated": "4970efd38fe8158b365e1d8580222c0095bd89dd31db61e873cf0558bde02c14",
-    "after": "03034f67c7e58029809f940149bfa3ff30c91704cdc602e6f47f68b66b446e57",
+    "before": "dcc8218631d4316d6ea93b4d9d4d7ff42a0d7c99d6857bf443d6b8cb3582b7e7",
+    "mutated": "fd67d4888cc4bf597e59fdbeeba38c6f75798638f5fac7a6fa008d9a40a6221c",
+    "after": "dcc8218631d4316d6ea93b4d9d4d7ff42a0d7c99d6857bf443d6b8cb3582b7e7",
     "log": "reports/red/playout-cadence.txt",
     "inputs": [
       "src/protocol/playout.cpp",
@@ -44,8 +44,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "6128cf1a16c749a1512aa7979da5a5cc0d0f56cfe9e7363c6da61f325c021abe",
-    "recorded_at": "2026-12-22T00:57:22Z"
+    "inputs_sha256": "315c2cc747c6227ddec9ff66f0838d3f7b58da15c2cd8b97a0f00487dda64e13",
+    "recorded_at": "2026-12-22T02:55:51Z"
   },
   {
     "id": "datax-frame-boundary",
@@ -56,9 +56,9 @@
     "expected_diagnostic": "messages split at any byte across frames decode intact",
     "observed_diagnostic": "messages split at any byte across frames decode intact: failed",
     "path": "src/protocol/datax.cpp",
-    "before": "b777d951af6259a02ff599fbfdeb7f6588b1a04dbe28dc54a60741102fa84347",
-    "mutated": "f9a14b7b379ff4dae5e51d9c18958bb4dd33394bbe691bfdf4ec07d909c99c42",
-    "after": "b777d951af6259a02ff599fbfdeb7f6588b1a04dbe28dc54a60741102fa84347",
+    "before": "d12a0b0dec8e9379acbc818157b4d7fd9ab398f2f198be68c78bfa3d052b5daa",
+    "mutated": "b6049f70caa945fd3fd352078b395a14d909deb1c7142be88b3357259b749882",
+    "after": "d12a0b0dec8e9379acbc818157b4d7fd9ab398f2f198be68c78bfa3d052b5daa",
     "log": "reports/red/datax-frame-boundary.txt",
     "inputs": [
       "src/protocol/datax.cpp",
@@ -68,8 +68,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "9bb5e012b3473ad362685dc99491381a48e34143c7f49c96bcbb4dcf3d073399",
-    "recorded_at": "2026-12-22T00:58:08Z"
+    "inputs_sha256": "71b4f80e2cba0db2df34c0e9af1458661db4229843ca153868b839eb202f667b",
+    "recorded_at": "2026-12-22T02:56:34Z"
   },
   {
     "id": "battery-change",
@@ -80,9 +80,9 @@
     "expected_diagnostic": "each change of the battery is published once, in order",
     "observed_diagnostic": "each change of the battery is published once, in order: failed",
     "path": "src/protocol/battery.cpp",
-    "before": "b0513c4c8ea259b07105d08bc59bc2ca13eb0235aaf59fbe0ffcfc6fefff77ae",
-    "mutated": "8b217b3ef70dc8901b90989abdde40a86496b6af62b8194e9e7c98e59ba92533",
-    "after": "b0513c4c8ea259b07105d08bc59bc2ca13eb0235aaf59fbe0ffcfc6fefff77ae",
+    "before": "f86eca6782e6904dffa0fd99d9521b3d05db1d83f02693678f63413de9b86a07",
+    "mutated": "7320fbe0580d2039228302734e27a2e4edfe0592566053d2d24a3ce3beda88e7",
+    "after": "f86eca6782e6904dffa0fd99d9521b3d05db1d83f02693678f63413de9b86a07",
     "log": "reports/red/battery-change.txt",
     "inputs": [
       "src/protocol/battery.cpp",
@@ -92,8 +92,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "b12498cd0af2da73ae7c09d5bdbb4e89c9e10e7e94cfc297c502e476329d2f49",
-    "recorded_at": "2026-12-22T00:59:13Z"
+    "inputs_sha256": "130ca2381c9102cc03247e554e755edf09596b4223bccafec24730506ce6d254",
+    "recorded_at": "2026-12-22T02:57:18Z"
   },
   {
     "id": "buffered-partial-read",
@@ -104,9 +104,9 @@
     "expected_diagnostic": "a split frame arrives",
     "observed_diagnostic": "a split frame arrives: failed",
     "path": "src/protocol/buffered_transport.cpp",
-    "before": "3d54c3dc2979318b55fdcf3c3ddf5fb0441fd821852a074db812a032dd8ff8a7",
-    "mutated": "172345da37066193d08098960593cfd1ab6f2e08311dac9b66ea8a293dfc369f",
-    "after": "3d54c3dc2979318b55fdcf3c3ddf5fb0441fd821852a074db812a032dd8ff8a7",
+    "before": "0cb552c501307618543659cb1598bbdc802c8f8c42368f0268a23cd68234a3f3",
+    "mutated": "77bd6044b35581bac3d7d4817b665fca62069fa214ae595e2b004b838a316303",
+    "after": "0cb552c501307618543659cb1598bbdc802c8f8c42368f0268a23cd68234a3f3",
     "log": "reports/red/buffered-partial-read.txt",
     "inputs": [
       "src/protocol/buffered_transport.cpp",
@@ -116,8 +116,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "28d6378f6b91cc35acd28407e60f465732bf18f70a13a2804516b187bc9faff0",
-    "recorded_at": "2026-12-22T01:00:20Z"
+    "inputs_sha256": "ffe10f6e6ccf33f1edb89c3216cc5f0e10328d035815ec1463f5b8998873b032",
+    "recorded_at": "2026-12-22T02:58:02Z"
   },
   {
     "id": "login-state",
@@ -128,9 +128,9 @@
     "expected_diagnostic": "another login.s address gives no code",
     "observed_diagnostic": "another login's address gives no code: failed",
     "path": "src/core/setup.cpp",
-    "before": "190ef1b9e70fb19593e59933b916884da86a771dd4e132d27edba97b84976297",
-    "mutated": "d8fa362b32811e78c0dc2d80450bc44d0f6e3efe75a0a897cf0fd50187f3911e",
-    "after": "190ef1b9e70fb19593e59933b916884da86a771dd4e132d27edba97b84976297",
+    "before": "7e66c549d11576c87c6afd82b658146da959b9fc09a1d46a2841452d001cbab7",
+    "mutated": "041ab9b524566117dbc5a0f685cbdf3951b83991cf27f3ddec39dc0e04651575",
+    "after": "7e66c549d11576c87c6afd82b658146da959b9fc09a1d46a2841452d001cbab7",
     "log": "reports/red/login-state.txt",
     "inputs": [
       "src/core/setup.cpp",
@@ -140,8 +140,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "c6a3c8196a84a95559cfda153ca20b110b8c8d7315eef9e59ed47520a935d593",
-    "recorded_at": "2026-12-22T01:01:07Z"
+    "inputs_sha256": "e4829991b077b5e92ac590b2f76b3c326b98fbe222f092fc7b5599c31ec738b8",
+    "recorded_at": "2026-12-22T02:58:54Z"
   },
   {
     "id": "hardware-reply-redaction",
@@ -152,9 +152,9 @@
     "expected_diagnostic": "non-JSON 403 strips Proxy-Status and Content-Type parameters",
     "observed_diagnostic": "non-JSON 403 strips Proxy-Status and Content-Type parameters: failed",
     "path": "src/core/provision.cpp",
-    "before": "378424041d4e6571bd2aada2adf7b92f65c076f927e5458d2c135517cdbe33ba",
-    "mutated": "43d46e982ba9527803e8bcaa2e50f36f77ba8141ae969762374c6bcb77e49a1c",
-    "after": "378424041d4e6571bd2aada2adf7b92f65c076f927e5458d2c135517cdbe33ba",
+    "before": "335c50e512ba5b39fedbc2d17dfeb1650874a2839784ac079cc2c1e82df3184d",
+    "mutated": "e1e6ff34f1a65186c3ec8e74c666d4b482d899aa17f0197e1c0cf2ecb6130f60",
+    "after": "335c50e512ba5b39fedbc2d17dfeb1650874a2839784ac079cc2c1e82df3184d",
     "log": "reports/red/hardware-reply-redaction.txt",
     "inputs": [
       "src/core/provision.cpp",
@@ -164,8 +164,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "23158c2890e0f639c8e756a5968ca74451976e22cf82b707de78afbad8b8a675",
-    "recorded_at": "2026-12-22T01:01:54Z"
+    "inputs_sha256": "a3f19a25797ebf9f929ce301f2fb4c9055be6cc0a937ee62e4ddd5d896e58b37",
+    "recorded_at": "2026-12-22T02:59:41Z"
   },
   {
     "id": "module-metadata",
@@ -176,9 +176,9 @@
     "expected_diagnostic": "OBS module metadata does not match",
     "observed_diagnostic": "OBS module metadata does not match the camera-source contract",
     "path": "src/plugin/module.c",
-    "before": "3c848647107aa81a608c37012c488ce412f14e497403a4cef4f571867141de43",
-    "mutated": "0120808510b92849a64db81039f947f486348c42bcc0c5c3fd7c8d5895847f51",
-    "after": "3c848647107aa81a608c37012c488ce412f14e497403a4cef4f571867141de43",
+    "before": "30b3ee13a5b15f9dbf4b544ab78ba38d5ed4977e6cb8fd397d8b7d737679f11a",
+    "mutated": "2c2e7680b093fd22c94c476361669c0bfabce3a5d02329d62f4b1b093c7f031a",
+    "after": "30b3ee13a5b15f9dbf4b544ab78ba38d5ed4977e6cb8fd397d8b7d737679f11a",
     "log": "reports/red/module-metadata.txt",
     "inputs": [
       "src/plugin/module.c",
@@ -188,8 +188,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "2b7b5e3147df39aa1f9551a206ac26ebf82a0b07c457302cc4848aa916633abe",
-    "recorded_at": "2026-12-22T01:02:35Z"
+    "inputs_sha256": "a46bceb8436d81046e0b6f65dd1aa14ddbc09fa23a7cb8bc0bd7c7e624d93fff",
+    "recorded_at": "2026-12-22T03:00:24Z"
   },
   {
     "id": "probe-arguments",
@@ -200,9 +200,9 @@
     "expected_diagnostic": "invalid probe arguments must fail",
     "observed_diagnostic": "Expected 5, because invalid probe arguments must fail, but got 0.",
     "path": "src/probe/main.cpp",
-    "before": "1cbd066fa95bb3f5bb491ccd19900ac70d8206175da2a3ac4311f73091a03fb9",
-    "mutated": "f906276738d6c060a091156f5ac344537564837d7804ec04ce86b82cd9918b59",
-    "after": "1cbd066fa95bb3f5bb491ccd19900ac70d8206175da2a3ac4311f73091a03fb9",
+    "before": "0450b7748b6e6f9b11246324ee26faef577b87ce57be8419e5fae912d96bdd80",
+    "mutated": "b7ca1bfa8402323de9d329f90a544675fdffe653bc7306904ad8a7afb35f7375",
+    "after": "0450b7748b6e6f9b11246324ee26faef577b87ce57be8419e5fae912d96bdd80",
     "log": "reports/red/probe-arguments.txt",
     "inputs": [
       "src/probe/main.cpp",
@@ -212,8 +212,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "857d9937c45412547b6a2cb00448744d4573d606cd3c9ad155e667a2c19deba1",
-    "recorded_at": "2026-12-22T01:03:46Z"
+    "inputs_sha256": "c7ac5d635277a39acd094dbb4186f14b9c963a1daa913964385dfec1be0bcccc",
+    "recorded_at": "2026-12-22T03:01:39Z"
   },
   {
     "id": "classic-connection-claim",
@@ -224,9 +224,9 @@
     "expected_diagnostic": "Classic discovery must not claim an RFCOMM connection",
     "observed_diagnostic": "Expected $false, because Classic discovery must not claim an RFCOMM connection, but got $true.",
     "path": "src/windows/classic.cpp",
-    "before": "7696e4215bb4eae7049f5513449c9d22414050f1448831c7eb7ce84d2033ade1",
-    "mutated": "e8d4217a0e979f64e4711650aa6c248ca1c735ce4ab6d0cc0d79b511cf2ba51c",
-    "after": "7696e4215bb4eae7049f5513449c9d22414050f1448831c7eb7ce84d2033ade1",
+    "before": "90ee51fa6b9a614621793b2ee1afe79d7c12fc3e29741ad6891a9ac606fe1d73",
+    "mutated": "1d20e0ae1d15e2538f7240d32009ff288f4a0d78d732d5a66e7bd57a382ce3fe",
+    "after": "90ee51fa6b9a614621793b2ee1afe79d7c12fc3e29741ad6891a9ac606fe1d73",
     "log": "reports/red/classic-connection-claim.txt",
     "inputs": [
       "src/windows/classic.cpp",
@@ -236,8 +236,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "196fa0034196088ec73032083a7e4a1e1be72daa689fdcc50e613d5d7e95b825",
-    "recorded_at": "2026-12-22T01:05:02Z"
+    "inputs_sha256": "91adb68fec3a0ffc13a2397c63c9f9565648df31324e85515e493f0d847ea812",
+    "recorded_at": "2026-12-22T03:02:52Z"
   },
   {
     "id": "private-address-validation",
@@ -248,9 +248,9 @@
     "expected_diagnostic": "Malformed/reserved Bluetooth address accepted",
     "observed_diagnostic": "Malformed/reserved Bluetooth address accepted",
     "path": "src/protocol/address.cpp",
-    "before": "c3004bc33bb615eee1e285a7666fb28bff020a22f412f366381be8aa065d5eaf",
-    "mutated": "5a034e94fa76c3213a1d534cba9143cb20e59c5d2311a11ba869b102946ad25f",
-    "after": "c3004bc33bb615eee1e285a7666fb28bff020a22f412f366381be8aa065d5eaf",
+    "before": "58d4c3084929cec009a3f5e4d6f8097fac28490e69865a5261109ed0424f8f33",
+    "mutated": "975dbe4c62eed60a09f601dc40ea263976b88c2d800df29275304002cc1ff130",
+    "after": "58d4c3084929cec009a3f5e4d6f8097fac28490e69865a5261109ed0424f8f33",
     "log": "reports/red/private-address-validation.txt",
     "inputs": [
       "src/protocol/address.cpp",
@@ -260,8 +260,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "cbd4fc0ee5d3da42a0020435f6b5956adef202f101b2570ea89f081fc6f568aa",
-    "recorded_at": "2026-12-22T01:05:07Z"
+    "inputs_sha256": "277e67262fbe38e0e7e866c9ddbc9b2779b4ac5297f54c9877353f1da3045e3f",
+    "recorded_at": "2026-12-22T03:02:57Z"
   },
   {
     "id": "uncached-query-loop",
@@ -272,9 +272,9 @@
     "expected_diagnostic": "Live discovery must query available Classic peers",
     "observed_diagnostic": "Expected the actual value to be greater than 0, because Live discovery must query available Classic peers, but got 0.",
     "path": "src/windows/classic.cpp",
-    "before": "7696e4215bb4eae7049f5513449c9d22414050f1448831c7eb7ce84d2033ade1",
-    "mutated": "b2437a5075456d674a0cbd39c5b34185cadd6196cab7570d73f897e463851462",
-    "after": "7696e4215bb4eae7049f5513449c9d22414050f1448831c7eb7ce84d2033ade1",
+    "before": "90ee51fa6b9a614621793b2ee1afe79d7c12fc3e29741ad6891a9ac606fe1d73",
+    "mutated": "c08056417d3eacbef8406bd864cac55cfc85bd17c9a61381706951177e22386a",
+    "after": "90ee51fa6b9a614621793b2ee1afe79d7c12fc3e29741ad6891a9ac606fe1d73",
     "log": "reports/red/uncached-query-loop.txt",
     "inputs": [
       "src/windows/classic.cpp",
@@ -284,8 +284,8 @@
       "dependencies.lock.json",
       "tests/live.Tests.ps1"
     ],
-    "inputs_sha256": "970590427e8f89d5ac36aa7a5b317f9394bd740f2287ea7832d373ed9cd6695e",
-    "recorded_at": "2026-12-22T01:06:58Z"
+    "inputs_sha256": "7c7617ec433be77d495e6d4183b2eeb095854edc2be2a616d2c97cf4e483fdfd",
+    "recorded_at": "2026-12-22T03:04:39Z"
   },
   {
     "id": "format",
@@ -294,19 +294,19 @@
     "mutated_exit": 1,
     "restored_exit": 0,
     "expected_diagnostic": "clang-format-violations",
-    "observed_diagnostic": "C:\\Users\\Randy\\Coding\\meta_g_link_direct\\src\\protocol\\sdu.cpp:82:22: error: code should be clang-formatted [-Wclang-format-violations]",
+    "observed_diagnostic": "C:\\Users\\Randy\\Coding\\meta_g_link_direct\\src\\protocol\\sdu.cpp:84:22: error: code should be clang-formatted [-Wclang-format-violations]",
     "path": "src/protocol/sdu.cpp",
-    "before": "53d659868e94a518e5fb184fdc191d4906d230a224e9639d3704f0c7468ebf47",
-    "mutated": "63567127733ebe96adb795961c569eb16a04df7dfdda44d11c376a7c3a6131b1",
-    "after": "53d659868e94a518e5fb184fdc191d4906d230a224e9639d3704f0c7468ebf47",
+    "before": "f76e0765909906490d0ffcb94ed9b3efe9489e71ab5ea87bfebe6db605ca704c",
+    "mutated": "bd5f64a464d8d926f40cb34dbeac4a11af7dc8298cea79f70541a1f9d10c5086",
+    "after": "f76e0765909906490d0ffcb94ed9b3efe9489e71ab5ea87bfebe6db605ca704c",
     "log": "reports/red/format.txt",
     "inputs": [
       "src/protocol/sdu.cpp",
       "scripts/Invoke-Project.ps1",
       ".clang-format"
     ],
-    "inputs_sha256": "2b3aee28b0d0cff39df81b7b2697c1f95400076a36219835735411ae34d614dd",
-    "recorded_at": "2026-12-22T01:07:03Z"
+    "inputs_sha256": "63b372b06aff6207d606606628563df2939fef66a716b30b566c180953858b30",
+    "recorded_at": "2026-12-22T03:04:44Z"
   },
   {
     "id": "owned-header",
@@ -315,11 +315,11 @@
     "mutated_exit": 1,
     "restored_exit": 0,
     "expected_diagnostic": "cppcoreguidelines-avoid-non-const-global-variables",
-    "observed_diagnostic": "C:\\Users\\Randy\\Coding\\meta_g_link_direct\\include\\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]",
+    "observed_diagnostic": "C:\\Users\\Randy\\Coding\\meta_g_link_direct\\include\\mgl/sdu.hpp:38:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]",
     "path": "include/mgl/sdu.hpp",
-    "before": "9bdb26c9759c187f0e554c50602904a13c62ebbde8a92bb5df3e6b6ceb8d636f",
-    "mutated": "b2e62fb5448f6e22f11d6d015fd9aa3c1d7fe58bc935531f14d5311a81bcc037",
-    "after": "9bdb26c9759c187f0e554c50602904a13c62ebbde8a92bb5df3e6b6ceb8d636f",
+    "before": "493c8745ce30e1a018d1704b41a7bfcab178e631ecf10ffc54f0c361c8357553",
+    "mutated": "9b75f87643802e2bf9bf9d480d0c94bff4275d915402a50a41d6ab5c4f004698",
+    "after": "493c8745ce30e1a018d1704b41a7bfcab178e631ecf10ffc54f0c361c8357553",
     "log": "reports/red/owned-header.txt",
     "inputs": [
       "include/mgl/sdu.hpp",
@@ -329,8 +329,8 @@
       "dependencies.lock.json",
       ".clang-tidy"
     ],
-    "inputs_sha256": "e4fcbc7f4c7d745e307853043e99a457964a2d03168f8adec9508160b6a56dfa",
-    "recorded_at": "2026-12-22T01:21:22Z"
+    "inputs_sha256": "7c535eecb3ead9b2ee473f9fc3a8ec1f6d346407db691541865bb8929d8d6b4a",
+    "recorded_at": "2026-12-22T03:20:42Z"
   },
   {
     "id": "compiler-types",
@@ -339,11 +339,11 @@
     "mutated_exit": 1,
     "restored_exit": 0,
     "expected_diagnostic": "cannot initialize|cannot convert|incompatible",
-    "observed_diagnostic": "C:\\Users\\Randy\\Coding\\meta_g_link_direct\\src\\protocol\\sdu.cpp(82): error C2440: 'initializing': cannot convert from 'const char [16]' to 'const int'",
+    "observed_diagnostic": "C:\\Users\\Randy\\Coding\\meta_g_link_direct\\src\\protocol\\sdu.cpp(84): error C2440: 'initializing': cannot convert from 'const char [16]' to 'const int'",
     "path": "src/protocol/sdu.cpp",
-    "before": "53d659868e94a518e5fb184fdc191d4906d230a224e9639d3704f0c7468ebf47",
-    "mutated": "33953481b167b3271cc75131df4c2e4027bf1e4d0fb021caf7bcfb551b6f37da",
-    "after": "53d659868e94a518e5fb184fdc191d4906d230a224e9639d3704f0c7468ebf47",
+    "before": "f76e0765909906490d0ffcb94ed9b3efe9489e71ab5ea87bfebe6db605ca704c",
+    "mutated": "dfd750e2e6008176a6624544c260f187329938b3b5dbb0405128082de9f11eec",
+    "after": "f76e0765909906490d0ffcb94ed9b3efe9489e71ab5ea87bfebe6db605ca704c",
     "log": "reports/red/compiler-types.txt",
     "inputs": [
       "src/protocol/sdu.cpp",
@@ -352,8 +352,8 @@
       "CMakePresets.json",
       "dependencies.lock.json"
     ],
-    "inputs_sha256": "7a4cbb67cb6d657c97b650db21e02309acafc118f0619aa12abca3ddb696e3aa",
-    "recorded_at": "2026-12-22T01:21:44Z"
+    "inputs_sha256": "83bd62942672342bee794bd6e81049e48ef4ad0f36af2ce846469afeae2669cb",
+    "recorded_at": "2026-12-22T03:21:20Z"
   },
   {
     "id": "unused-code",
@@ -362,11 +362,11 @@
     "mutated_exit": 1,
     "restored_exit": 0,
     "expected_diagnostic": "unusedFunction",
-    "observed_diagnostic": "C:\\Users\\Randy\\Coding\\meta_g_link_direct\\src\\protocol\\sdu.cpp:82:5: style: The function 'red_drill_unused_function' is never used. [unusedFunction]",
+    "observed_diagnostic": "C:\\Users\\Randy\\Coding\\meta_g_link_direct\\src\\protocol\\sdu.cpp:84:5: style: The function 'red_drill_unused_function' is never used. [unusedFunction]",
     "path": "src/protocol/sdu.cpp",
-    "before": "53d659868e94a518e5fb184fdc191d4906d230a224e9639d3704f0c7468ebf47",
-    "mutated": "c8f5722bf426cb859cb6fa7ac05e1ed7fe92b6777e121ce88e17a2ba173a5f2b",
-    "after": "53d659868e94a518e5fb184fdc191d4906d230a224e9639d3704f0c7468ebf47",
+    "before": "f76e0765909906490d0ffcb94ed9b3efe9489e71ab5ea87bfebe6db605ca704c",
+    "mutated": "c96e77c66f6b934fa97ca33f70bb11bc3db75dd5465824b80969b6abf178686d",
+    "after": "f76e0765909906490d0ffcb94ed9b3efe9489e71ab5ea87bfebe6db605ca704c",
     "log": "reports/red/unused-code.txt",
     "inputs": [
       "src/protocol/sdu.cpp",
@@ -376,8 +376,8 @@
       "dependencies.lock.json",
       ".cppcheck-obs.cfg"
     ],
-    "inputs_sha256": "962714c7e529320ff1991093f44c1b085f2f193bed63794cc1d14cd593e23d09",
-    "recorded_at": "2026-12-22T01:22:14Z"
+    "inputs_sha256": "f48b781f5803a41702b7e3edcc366098ea676a4a602625cf3a92466d2085a407",
+    "recorded_at": "2026-12-22T03:21:51Z"
   },
   {
     "id": "script-analysis",
@@ -386,230 +386,18 @@
     "mutated_exit": 1,
     "restored_exit": 0,
     "expected_diagnostic": "PSUseApprovedVerbs",
-    "observed_diagnostic": "PSUseApprovedVerbs Warning  Invoke-Project.ps1 754  The cmdlet 'Badverb-RedDrill' uses an unapproved verb.",
+    "observed_diagnostic": "PSUseApprovedVerbs Warning  Invoke-Project.ps1 756  The cmdlet 'Badverb-RedDrill' uses an unapproved verb.",
     "path": "scripts/Invoke-Project.ps1",
-    "before": "70d1424d137e62095cea9422216292582778859b8f2acdb64089dc7b075f5b4b",
-    "mutated": "8c5bcd25f23f15803dc98605dc9e61507956191bb49f40a3d39ec2be1505fafc",
-    "after": "70d1424d137e62095cea9422216292582778859b8f2acdb64089dc7b075f5b4b",
+    "before": "a394fd82b9ea65606766bb4a8d74fc26b1d8bcbba5b14af677c1289262b0ead1",
+    "mutated": "27a7e3379305b1d02200630354da8a8b0d8ff3e3eb03317b9007827aca510ab6",
+    "after": "a394fd82b9ea65606766bb4a8d74fc26b1d8bcbba5b14af677c1289262b0ead1",
     "log": "reports/red/script-analysis.txt",
     "inputs": [
       "scripts/Invoke-Project.ps1",
       "PSScriptAnalyzerSettings.psd1"
     ],
-    "inputs_sha256": "c344fcf674fe128149c536f8f16f4e7bec9bbec7f398bd672feb98d665e25904",
-    "recorded_at": "2026-12-22T01:22:33Z"
-  },
-  {
-    "id": "secret-scanner",
-    "gate": "security:secrets",
-    "baseline_exit": 0,
-    "mutated_exit": 1,
-    "restored_exit": 0,
-    "expected_diagnostic": "leaks found",
-    "observed_diagnostic": "5:22PM WRN leaks found: 1",
-    "path": "src/protocol/sdu.cpp",
-    "before": "53d659868e94a518e5fb184fdc191d4906d230a224e9639d3704f0c7468ebf47",
-    "mutated": "d58865ca69cb95d8ca6368471257a81ba77c49c233822de8fdafea9b02885b4b",
-    "after": "53d659868e94a518e5fb184fdc191d4906d230a224e9639d3704f0c7468ebf47",
-    "log": "reports/red/secret-scanner.txt",
-    "inputs": [
-      "src/protocol/sdu.cpp",
-      "scripts/Invoke-Project.ps1",
-      ".gitleaks.toml"
-    ],
-    "inputs_sha256": "beb5b7171d6a61453cc22382aff0a2a71e9bc59d57a6531c30ec8587c7bf9d39",
-    "recorded_at": "2026-12-22T01:22:40Z"
-  },
-  {
-    "id": "unsafe-copy",
-    "gate": "security:sast",
-    "baseline_exit": 0,
-    "mutated_exit": 1,
-    "restored_exit": 0,
-    "expected_diagnostic": "mgl-unsafe-string-copy",
-    "observed_diagnostic": "❯❯❱ mgl-unsafe-string-copy",
-    "path": "src/protocol/sdu.cpp",
-    "before": "53d659868e94a518e5fb184fdc191d4906d230a224e9639d3704f0c7468ebf47",
-    "mutated": "3e88e64820c4c1bcea4f15314ab3db40dbd8b88edcac049a3ab6557078c1e976",
-    "after": "53d659868e94a518e5fb184fdc191d4906d230a224e9639d3704f0c7468ebf47",
-    "log": "reports/red/unsafe-copy.txt",
-    "inputs": [
-      "src/protocol/sdu.cpp",
-      "scripts/Invoke-Project.ps1",
-      ".semgrep.yml"
-    ],
-    "inputs_sha256": "96026d8eec45725b3e0c31e28a29f3dcff7d095419add7fd101a4395796b045b",
-    "recorded_at": "2026-12-22T01:23:04Z"
-  },
-  {
-    "id": "duplicated-code",
-    "gate": "deadcode:copies",
-    "baseline_exit": 0,
-    "mutated_exit": 1,
-    "restored_exit": 0,
-    "expected_diagnostic": "Found [1-9][0-9]* clones|threshold",
-    "observed_diagnostic": "\u001b[90mFound 1 clones.\u001b[39m",
-    "path": "src/protocol/sdu.cpp",
-    "before": "53d659868e94a518e5fb184fdc191d4906d230a224e9639d3704f0c7468ebf47",
-    "mutated": "fac062c151323155d85fd14cdcef7bde788279d1e70dedbb86a5452cac55fad8",
-    "after": "53d659868e94a518e5fb184fdc191d4906d230a224e9639d3704f0c7468ebf47",
-    "log": "reports/red/duplicated-code.txt",
-    "inputs": [
-      "src/protocol/sdu.cpp",
-      "scripts/Invoke-Project.ps1",
-      "package.json",
-      "package-lock.json",
-      ".jscpd.json"
-    ],
-    "inputs_sha256": "3c0d1e8d764482087496cab840b4f360e63fb43498223fca9f86ce03abae5df6",
-    "recorded_at": "2026-12-22T01:23:08Z"
-  },
-  {
-    "id": "address-sanitizer",
-    "gate": "test:asan",
-    "baseline_exit": 0,
-    "mutated_exit": 1,
-    "restored_exit": 0,
-    "expected_diagnostic": "AddressSanitizer: heap-buffer-overflow",
-    "observed_diagnostic": "==21304==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x11d3efca0034 at pc 0x7ff6e92553de bp 0x0037d091f8e0 sp 0x0037d091f8e8",
-    "path": "tests/sdu_tests.cpp",
-    "before": "ecebacb95369954308e0431df4fd8fbfed85275b09e7b1b0be13556494df32fd",
-    "mutated": "f0b8a6f71a8f96f071d86024029c536756dd654d9beaea73b9a22d9535147d2e",
-    "after": "ecebacb95369954308e0431df4fd8fbfed85275b09e7b1b0be13556494df32fd",
-    "log": "reports/red/address-sanitizer.txt",
-    "inputs": [
-      "tests/sdu_tests.cpp",
-      "scripts/Invoke-Project.ps1",
-      "CMakeLists.txt",
-      "CMakePresets.json",
-      "dependencies.lock.json",
-      "tests"
-    ],
-    "inputs_sha256": "d8e3c64edfc1ef171a96005b30bc13e1015aa68686bc2116d7d1550df822009a",
-    "recorded_at": "2026-12-22T01:23:44Z"
-  },
-  {
-    "id": "dependency-npm",
-    "gate": "security:npm",
-    "baseline_exit": 0,
-    "mutated_exit": 1,
-    "restored_exit": 0,
-    "expected_diagnostic": "GHSA-35jh-r3h4-6jhm",
-    "observed_diagnostic": "Command Injection in lodash - https://github.com/advisories/GHSA-35jh-r3h4-6jhm",
-    "path": "package-lock.json",
-    "before": "4deb7e5248da52fcdb7385dc9c96f915f841e3509466222990bd7a751770dd16",
-    "mutated": "cffc443780f81a017c9ba63e30aa60c4f7b683a5847ead10586558815c1c7d48",
-    "after": "4deb7e5248da52fcdb7385dc9c96f915f841e3509466222990bd7a751770dd16",
-    "log": "reports/red/dependency-npm.txt",
-    "inputs": [
-      "package-lock.json",
-      "scripts/Invoke-Project.ps1",
-      "package.json"
-    ],
-    "inputs_sha256": "22d112ecf99f0e1e00d8e6373a5224f8cac2eba7f0d9f7838c61d81f02943a7f",
-    "recorded_at": "2026-12-22T01:23:48Z"
-  },
-  {
-    "id": "dependency-osv",
-    "gate": "security:osv",
-    "baseline_exit": 0,
-    "mutated_exit": 1,
-    "restored_exit": 0,
-    "expected_diagnostic": "GHSA-35jh-r3h4-6jhm",
-    "observed_diagnostic": "| https://osv.dev/GHSA-35jh-r3h4-6jhm | 7.2  | npm       | lodash (dev) | 4.17.20 | 4.17.21       | package-lock.json |",
-    "path": "package-lock.json",
-    "before": "4deb7e5248da52fcdb7385dc9c96f915f841e3509466222990bd7a751770dd16",
-    "mutated": "cffc443780f81a017c9ba63e30aa60c4f7b683a5847ead10586558815c1c7d48",
-    "after": "4deb7e5248da52fcdb7385dc9c96f915f841e3509466222990bd7a751770dd16",
-    "log": "reports/red/dependency-osv.txt",
-    "inputs": [
-      "package-lock.json",
-      "scripts/Invoke-Project.ps1",
-      "package.json"
-    ],
-    "inputs_sha256": "22d112ecf99f0e1e00d8e6373a5224f8cac2eba7f0d9f7838c61d81f02943a7f",
-    "recorded_at": "2026-12-22T01:23:52Z"
-  },
-  {
-    "id": "whatif-guard",
-    "gate": "test:runner",
-    "baseline_exit": 0,
-    "mutated_exit": 1,
-    "restored_exit": 0,
-    "expected_diagnostic": "Expected strings to be the same",
-    "observed_diagnostic": "Expected strings to be the same, but they were different.",
-    "path": "scripts/Invoke-Project.ps1",
-    "before": "70d1424d137e62095cea9422216292582778859b8f2acdb64089dc7b075f5b4b",
-    "mutated": "a5e366ecd685bf8eb653b94a4f67957da6fa80cb53ac160666f73bdc6b5f3661",
-    "after": "70d1424d137e62095cea9422216292582778859b8f2acdb64089dc7b075f5b4b",
-    "log": "reports/red/whatif-guard.txt",
-    "inputs": [
-      "scripts/Invoke-Project.ps1",
-      "tests/runner.Tests.ps1"
-    ],
-    "inputs_sha256": "c7df6e3e542bcaaedcac240406d6fe3284ec602741218fe96ec4886b1b0bd01d",
-    "recorded_at": "2026-12-22T01:24:03Z"
-  },
-  {
-    "id": "native-exit-propagation",
-    "gate": "test:runner",
-    "baseline_exit": 0,
-    "mutated_exit": 1,
-    "restored_exit": 0,
-    "expected_diagnostic": "Expected 0 to be different from the actual value",
-    "observed_diagnostic": "Expected 0 to be different from the actual value, but got the same value.",
-    "path": "scripts/Invoke-Project.ps1",
-    "before": "70d1424d137e62095cea9422216292582778859b8f2acdb64089dc7b075f5b4b",
-    "mutated": "d5a36ce6b33d4e9677670854f53a51e627ef7af0991c93e3429517fe45d1518b",
-    "after": "70d1424d137e62095cea9422216292582778859b8f2acdb64089dc7b075f5b4b",
-    "log": "reports/red/native-exit-propagation.txt",
-    "inputs": [
-      "scripts/Invoke-Project.ps1",
-      "tests/runner.Tests.ps1"
-    ],
-    "inputs_sha256": "c7df6e3e542bcaaedcac240406d6fe3284ec602741218fe96ec4886b1b0bd01d",
-    "recorded_at": "2026-12-22T01:24:14Z"
-  },
-  {
-    "id": "installer-drive-letter",
-    "gate": "test:installer",
-    "baseline_exit": 0,
-    "mutated_exit": 1,
-    "restored_exit": 0,
-    "expected_diagnostic": "because the installer must not assume a drive letter",
-    "observed_diagnostic": "Expected $null or empty, because the installer must not assume a drive letter, but got ''C:\\ProgramData''.",
-    "path": "scripts/Install-MetaGLinkDirect.ps1",
-    "before": "cf4be3d407cbfc15aa006f10444f7b97047021877354abc51a320db9521e8357",
-    "mutated": "6b35823e5b7e11b41a765a6be34d068d4ac8eeb50e3391af27dadcc17d237b62",
-    "after": "cf4be3d407cbfc15aa006f10444f7b97047021877354abc51a320db9521e8357",
-    "log": "reports/red/installer-drive-letter.txt",
-    "inputs": [
-      "scripts/Install-MetaGLinkDirect.ps1",
-      "scripts/Invoke-Project.ps1",
-      "tests/installer.Tests.ps1"
-    ],
-    "inputs_sha256": "f58d2803a053253ed763ef1947727695b7bfb34930e4878d7d53f7a146975f34",
-    "recorded_at": "2026-12-22T01:24:21Z"
-  },
-  {
-    "id": "drill-reuse",
-    "gate": "test:runner",
-    "baseline_exit": 0,
-    "mutated_exit": 1,
-    "restored_exit": 0,
-    "expected_diagnostic": "because a drill whose inputs changed must run again",
-    "observed_diagnostic": "Expected $null or empty, because a drill whose inputs changed must run again, but got @{id=passing; baseline_exit=0; mutated_exit=1; restored_exit=0; inputs_sha256=abc}.",
-    "path": "scripts/Invoke-Project.ps1",
-    "before": "70d1424d137e62095cea9422216292582778859b8f2acdb64089dc7b075f5b4b",
-    "mutated": "9c5847eb9ce6c23db353fcc106346671fd54ae5804564f68769a6077c543cf26",
-    "after": "70d1424d137e62095cea9422216292582778859b8f2acdb64089dc7b075f5b4b",
-    "log": "reports/red/drill-reuse.txt",
-    "inputs": [
-      "scripts/Invoke-Project.ps1",
-      "tests/runner.Tests.ps1"
-    ],
-    "inputs_sha256": "c7df6e3e542bcaaedcac240406d6fe3284ec602741218fe96ec4886b1b0bd01d",
-    "recorded_at": "2026-12-22T01:24:33Z"
+    "inputs_sha256": "24f84e0f73dae5007cfc50ebe9b0a8718b1b7d16741910e657f933a309b4923f",
+    "recorded_at": "2026-12-22T03:22:06Z"
   },
   {
     "id": "workflow-security",
@@ -629,7 +417,219 @@
       "scripts/Invoke-Project.ps1",
       ".github/workflows"
     ],
-    "inputs_sha256": "c51ac697ec0784543e54e42b32cee78c079203c8e2e710add4b57ed37b2e6cac",
-    "recorded_at": "2026-12-22T01:42:57Z"
+    "inputs_sha256": "9bea9290368e33b1cd7ae4392cb02c8234d0c45588195ebd6b7d2169dde62dae",
+    "recorded_at": "2026-12-22T03:31:50Z"
+  },
+  {
+    "id": "secret-scanner",
+    "gate": "security:secrets",
+    "baseline_exit": 0,
+    "mutated_exit": 1,
+    "restored_exit": 0,
+    "expected_diagnostic": "leaks found",
+    "observed_diagnostic": "7:22PM WRN leaks found: 1",
+    "path": "src/protocol/sdu.cpp",
+    "before": "f76e0765909906490d0ffcb94ed9b3efe9489e71ab5ea87bfebe6db605ca704c",
+    "mutated": "239950b8a373c1e54732b41dd4fce8411e18779953933c10746f8a5c331b08f2",
+    "after": "f76e0765909906490d0ffcb94ed9b3efe9489e71ab5ea87bfebe6db605ca704c",
+    "log": "reports/red/secret-scanner.txt",
+    "inputs": [
+      "src/protocol/sdu.cpp",
+      "scripts/Invoke-Project.ps1",
+      ".gitleaks.toml"
+    ],
+    "inputs_sha256": "6644718565e6179ec4a2619e31dcfc9e311da7e201095a475b22f35cd1e3e047",
+    "recorded_at": "2026-12-22T03:22:13Z"
+  },
+  {
+    "id": "unsafe-copy",
+    "gate": "security:sast",
+    "baseline_exit": 0,
+    "mutated_exit": 1,
+    "restored_exit": 0,
+    "expected_diagnostic": "mgl-unsafe-string-copy",
+    "observed_diagnostic": "❯❯❱ mgl-unsafe-string-copy",
+    "path": "src/protocol/sdu.cpp",
+    "before": "f76e0765909906490d0ffcb94ed9b3efe9489e71ab5ea87bfebe6db605ca704c",
+    "mutated": "fcb3cd14d1f1eff03ff42d50614406a0ddf5e66a92036bcdb4082ae58c1ef5ea",
+    "after": "f76e0765909906490d0ffcb94ed9b3efe9489e71ab5ea87bfebe6db605ca704c",
+    "log": "reports/red/unsafe-copy.txt",
+    "inputs": [
+      "src/protocol/sdu.cpp",
+      "scripts/Invoke-Project.ps1",
+      ".semgrep.yml"
+    ],
+    "inputs_sha256": "2d6365e8c13a95ed9bd429bb56d057d226b4095f33bf74172c535f97d6cba00f",
+    "recorded_at": "2026-12-22T03:22:36Z"
+  },
+  {
+    "id": "duplicated-code",
+    "gate": "deadcode:copies",
+    "baseline_exit": 0,
+    "mutated_exit": 1,
+    "restored_exit": 0,
+    "expected_diagnostic": "Found [1-9][0-9]* clones|threshold",
+    "observed_diagnostic": "\u001b[90mFound 1 clones.\u001b[39m",
+    "path": "src/protocol/sdu.cpp",
+    "before": "f76e0765909906490d0ffcb94ed9b3efe9489e71ab5ea87bfebe6db605ca704c",
+    "mutated": "784e7eeb7038681a482be0bcc3347f881d9626adeb0b06c3f38caf8bf863628c",
+    "after": "f76e0765909906490d0ffcb94ed9b3efe9489e71ab5ea87bfebe6db605ca704c",
+    "log": "reports/red/duplicated-code.txt",
+    "inputs": [
+      "src/protocol/sdu.cpp",
+      "scripts/Invoke-Project.ps1",
+      "package.json",
+      "package-lock.json",
+      ".jscpd.json"
+    ],
+    "inputs_sha256": "cf7ac69472440134cf53c11a0e71354a0d8398d00266a4c9a8531706408d4977",
+    "recorded_at": "2026-12-22T03:22:40Z"
+  },
+  {
+    "id": "address-sanitizer",
+    "gate": "test:asan",
+    "baseline_exit": 0,
+    "mutated_exit": 1,
+    "restored_exit": 0,
+    "expected_diagnostic": "AddressSanitizer: heap-buffer-overflow",
+    "observed_diagnostic": "==30336==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x1134a47a0034 at pc 0x7ff7936a53de bp 0x0029215ff8c0 sp 0x0029215ff8c8",
+    "path": "tests/sdu_tests.cpp",
+    "before": "12740d46ba8fa9b2f77bdb51cc703d31b2735f1e6092b7bb12223451afaa6e43",
+    "mutated": "15431647416ac67a36c679e5c245c4bf46d76e0c04a1351beda0cc010d381c75",
+    "after": "12740d46ba8fa9b2f77bdb51cc703d31b2735f1e6092b7bb12223451afaa6e43",
+    "log": "reports/red/address-sanitizer.txt",
+    "inputs": [
+      "tests/sdu_tests.cpp",
+      "scripts/Invoke-Project.ps1",
+      "CMakeLists.txt",
+      "CMakePresets.json",
+      "dependencies.lock.json",
+      "tests"
+    ],
+    "inputs_sha256": "dbf94fe74866ee7b8233a41e1350d9d40ae673b8b00b410732554b9c5c478c0b",
+    "recorded_at": "2026-12-22T03:31:57Z"
+  },
+  {
+    "id": "dependency-npm",
+    "gate": "security:npm",
+    "baseline_exit": 0,
+    "mutated_exit": 1,
+    "restored_exit": 0,
+    "expected_diagnostic": "GHSA-35jh-r3h4-6jhm",
+    "observed_diagnostic": "Command Injection in lodash - https://github.com/advisories/GHSA-35jh-r3h4-6jhm",
+    "path": "package-lock.json",
+    "before": "4deb7e5248da52fcdb7385dc9c96f915f841e3509466222990bd7a751770dd16",
+    "mutated": "3e5f3de8fb8759cdcf9d640fba58d08f078124af2b66f7bbe1ef35c5c490be4c",
+    "after": "4deb7e5248da52fcdb7385dc9c96f915f841e3509466222990bd7a751770dd16",
+    "log": "reports/red/dependency-npm.txt",
+    "inputs": [
+      "package-lock.json",
+      "scripts/Invoke-Project.ps1",
+      "package.json"
+    ],
+    "inputs_sha256": "efaea67678d4fb05a3920a59e4ba2bff5c8b056f0f107cdc9200297ad4095ea3",
+    "recorded_at": "2026-12-22T03:32:00Z"
+  },
+  {
+    "id": "dependency-osv",
+    "gate": "security:osv",
+    "baseline_exit": 0,
+    "mutated_exit": 1,
+    "restored_exit": 0,
+    "expected_diagnostic": "GHSA-35jh-r3h4-6jhm",
+    "observed_diagnostic": "| https://osv.dev/GHSA-35jh-r3h4-6jhm | 7.2  | npm       | lodash (dev) | 4.17.20 | 4.17.21       | package-lock.json |",
+    "path": "package-lock.json",
+    "before": "4deb7e5248da52fcdb7385dc9c96f915f841e3509466222990bd7a751770dd16",
+    "mutated": "3e5f3de8fb8759cdcf9d640fba58d08f078124af2b66f7bbe1ef35c5c490be4c",
+    "after": "4deb7e5248da52fcdb7385dc9c96f915f841e3509466222990bd7a751770dd16",
+    "log": "reports/red/dependency-osv.txt",
+    "inputs": [
+      "package-lock.json",
+      "scripts/Invoke-Project.ps1",
+      "package.json"
+    ],
+    "inputs_sha256": "efaea67678d4fb05a3920a59e4ba2bff5c8b056f0f107cdc9200297ad4095ea3",
+    "recorded_at": "2026-12-22T03:32:03Z"
+  },
+  {
+    "id": "whatif-guard",
+    "gate": "test:runner",
+    "baseline_exit": 0,
+    "mutated_exit": 1,
+    "restored_exit": 0,
+    "expected_diagnostic": "Expected strings to be the same",
+    "observed_diagnostic": "Expected strings to be the same, but they were different.",
+    "path": "scripts/Invoke-Project.ps1",
+    "before": "a394fd82b9ea65606766bb4a8d74fc26b1d8bcbba5b14af677c1289262b0ead1",
+    "mutated": "a574762c235367bb9db4d040059e580d5d5d88cfd36eb509ebe9ea2296644ea1",
+    "after": "a394fd82b9ea65606766bb4a8d74fc26b1d8bcbba5b14af677c1289262b0ead1",
+    "log": "reports/red/whatif-guard.txt",
+    "inputs": [
+      "scripts/Invoke-Project.ps1",
+      "tests/runner.Tests.ps1"
+    ],
+    "inputs_sha256": "beb6d8e297f12fed5c176dfd215d51207f4166448355c0f04863e6343f96a7e4",
+    "recorded_at": "2026-12-22T03:32:12Z"
+  },
+  {
+    "id": "native-exit-propagation",
+    "gate": "test:runner",
+    "baseline_exit": 0,
+    "mutated_exit": 1,
+    "restored_exit": 0,
+    "expected_diagnostic": "Expected 0 to be different from the actual value",
+    "observed_diagnostic": "Expected 0 to be different from the actual value, but got the same value.",
+    "path": "scripts/Invoke-Project.ps1",
+    "before": "a394fd82b9ea65606766bb4a8d74fc26b1d8bcbba5b14af677c1289262b0ead1",
+    "mutated": "a55b3313c9a292440d8c6c111e10b043d3e1f41a99104cb35730b144ca95d6dc",
+    "after": "a394fd82b9ea65606766bb4a8d74fc26b1d8bcbba5b14af677c1289262b0ead1",
+    "log": "reports/red/native-exit-propagation.txt",
+    "inputs": [
+      "scripts/Invoke-Project.ps1",
+      "tests/runner.Tests.ps1"
+    ],
+    "inputs_sha256": "beb6d8e297f12fed5c176dfd215d51207f4166448355c0f04863e6343f96a7e4",
+    "recorded_at": "2026-12-22T03:32:23Z"
+  },
+  {
+    "id": "installer-drive-letter",
+    "gate": "test:installer",
+    "baseline_exit": 0,
+    "mutated_exit": 1,
+    "restored_exit": 0,
+    "expected_diagnostic": "because the installer must not assume a drive letter",
+    "observed_diagnostic": "Expected $null or empty, because the installer must not assume a drive letter, but got ''C:\\ProgramData''.",
+    "path": "scripts/Install-MetaGLinkDirect.ps1",
+    "before": "b782979e52c5b321dcb355ca5eb4c69056dc6d5f2622c1254b11da29c914e436",
+    "mutated": "5c29c8852ef208e7c3506864a646cef858f4e8781b6741cf4962186df98f5b5d",
+    "after": "b782979e52c5b321dcb355ca5eb4c69056dc6d5f2622c1254b11da29c914e436",
+    "log": "reports/red/installer-drive-letter.txt",
+    "inputs": [
+      "scripts/Install-MetaGLinkDirect.ps1",
+      "scripts/Invoke-Project.ps1",
+      "tests/installer.Tests.ps1"
+    ],
+    "inputs_sha256": "27b31b4cb98f0cbd02e5a0894bc45fad50876a219f166ba61af4105b4987e2c6",
+    "recorded_at": "2026-12-22T03:32:29Z"
+  },
+  {
+    "id": "drill-reuse",
+    "gate": "test:runner",
+    "baseline_exit": 0,
+    "mutated_exit": 1,
+    "restored_exit": 0,
+    "expected_diagnostic": "because a drill whose inputs changed must run again",
+    "observed_diagnostic": "Expected $null or empty, because a drill whose inputs changed must run again, but got @{id=passing; baseline_exit=0; mutated_exit=1; restored_exit=0; inputs_sha256=abc}.",
+    "path": "scripts/Invoke-Project.ps1",
+    "before": "a394fd82b9ea65606766bb4a8d74fc26b1d8bcbba5b14af677c1289262b0ead1",
+    "mutated": "e3996ed94ff2fd254a4e10d29c64c3140121009e97c3ed751ad71d649e8e9f01",
+    "after": "a394fd82b9ea65606766bb4a8d74fc26b1d8bcbba5b14af677c1289262b0ead1",
+    "log": "reports/red/drill-reuse.txt",
+    "inputs": [
+      "scripts/Invoke-Project.ps1",
+      "tests/runner.Tests.ps1"
+    ],
+    "inputs_sha256": "beb6d8e297f12fed5c176dfd215d51207f4166448355c0f04863e6343f96a7e4",
+    "recorded_at": "2026-12-22T03:32:39Z"
   }
 ]

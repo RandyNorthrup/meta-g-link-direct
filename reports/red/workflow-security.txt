@@ -5,6 +5,8 @@ BASELINE EXIT 0
  INFO audit: zizmor: 🌈 completed C:\Users\Randy\Coding\meta_g_link_direct\.github\workflows\fuzz.yml
  INFO audit: zizmor: 🌈 completed C:\Users\Randy\Coding\meta_g_link_direct\.github\workflows\platforms.yml
  INFO audit: zizmor: 🌈 completed C:\Users\Randy\Coding\meta_g_link_direct\.github\workflows\quality.yml
+ INFO audit: zizmor: 🌈 completed C:\Users\Randy\Coding\meta_g_link_direct\.github\workflows\release-sign.yml
+ INFO audit: zizmor: 🌈 completed C:\Users\Randy\Coding\meta_g_link_direct\.github\workflows\reproducible.yml
  INFO audit: zizmor: 🌈 completed C:\Users\Randy\Coding\meta_g_link_direct\.github\workflows\scorecard.yml
 No findings to report. Good job!
 
@@ -15,6 +17,8 @@ MUTATED EXIT 1
  INFO audit: zizmor: 🌈 completed C:\Users\Randy\Coding\meta_g_link_direct\.github\workflows\fuzz.yml
  INFO audit: zizmor: 🌈 completed C:\Users\Randy\Coding\meta_g_link_direct\.github\workflows\platforms.yml
  INFO audit: zizmor: 🌈 completed C:\Users\Randy\Coding\meta_g_link_direct\.github\workflows\quality.yml
+ INFO audit: zizmor: 🌈 completed C:\Users\Randy\Coding\meta_g_link_direct\.github\workflows\release-sign.yml
+ INFO audit: zizmor: 🌈 completed C:\Users\Randy\Coding\meta_g_link_direct\.github\workflows\reproducible.yml
  INFO audit: zizmor: 🌈 completed C:\Users\Randy\Coding\meta_g_link_direct\.github\workflows\scorecard.yml
 error[unpinned-uses]: unpinned action reference
   --> C:\Users\Randy\Coding\meta_g_link_direct\.github\workflows\quality.yml:23:15
@@ -44,6 +48,8 @@ RESTORED EXIT 0
  INFO audit: zizmor: 🌈 completed C:\Users\Randy\Coding\meta_g_link_direct\.github\workflows\fuzz.yml
  INFO audit: zizmor: 🌈 completed C:\Users\Randy\Coding\meta_g_link_direct\.github\workflows\platforms.yml
  INFO audit: zizmor: 🌈 completed C:\Users\Randy\Coding\meta_g_link_direct\.github\workflows\quality.yml
+ INFO audit: zizmor: 🌈 completed C:\Users\Randy\Coding\meta_g_link_direct\.github\workflows\release-sign.yml
+ INFO audit: zizmor: 🌈 completed C:\Users\Randy\Coding\meta_g_link_direct\.github\workflows\reproducible.yml
  INFO audit: zizmor: 🌈 completed C:\Users\Randy\Coding\meta_g_link_direct\.github\workflows\scorecard.yml
 No findings to report. Good job!
 

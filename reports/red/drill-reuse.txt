@@ -2,41 +2,41 @@ BASELINE EXIT 0
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 5 tests in 192ms.
+Discovery found 5 tests in 158ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1'
 Describing Project task runner
-  [+] does not modify files with WhatIf 532ms (497ms|34ms)
-  [+] formats a disposable source when effects are requested 506ms (505ms|2ms)
-  [+] propagates native formatter errors 625ms (624ms|2ms)
+  [+] does not modify files with WhatIf 563ms (528ms|35ms)
+  [+] formats a disposable source when effects are requested 541ms (539ms|2ms)
+  [+] propagates native formatter errors 529ms (528ms|1ms)
 
 Describing Red-drill reuse
-  [+] changes the fingerprint when an input file or folder changes 115ms (112ms|3ms)
-  [+] reuses only a passing result recorded with the same inputs 24ms (23ms|1ms)
-Tests completed in 2.42s
+  [+] changes the fingerprint when an input file or folder changes 97ms (95ms|2ms)
+  [+] reuses only a passing result recorded with the same inputs 25ms (24ms|1ms)
+Tests completed in 2.41s
 Tests Passed: 5, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
 
 MUTATED EXIT 1
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 5 tests in 171ms.
+Discovery found 5 tests in 147ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1'
 Describing Project task runner
-  [+] does not modify files with WhatIf 603ms (574ms|28ms)
-  [+] formats a disposable source when effects are requested 578ms (576ms|2ms)
-  [+] propagates native formatter errors 622ms (621ms|1ms)
+  [+] does not modify files with WhatIf 508ms (480ms|28ms)
+  [+] formats a disposable source when effects are requested 489ms (487ms|2ms)
+  [+] propagates native formatter errors 525ms (524ms|1ms)
 
 Describing Red-drill reuse
-  [+] changes the fingerprint when an input file or folder changes 109ms (104ms|5ms)
-  [-] reuses only a passing result recorded with the same inputs 52ms (51ms|2ms)
+  [+] changes the fingerprint when an input file or folder changes 92ms (89ms|3ms)
+  [-] reuses only a passing result recorded with the same inputs 51ms (50ms|1ms)
    Expected $null or empty, because a drill whose inputs changed must run again, but got @{id=passing; baseline_exit=0; mutated_exit=1; restored_exit=0; inputs_sha256=abc}.
-   at Should -BeNullOrEmpty -Because 'a drill whose inputs changed must run again', C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1:92
-   at <ScriptBlock>, C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1:91
-Tests completed in 2.64s
+   at Should -BeNullOrEmpty -Because 'a drill whose inputs changed must run again', C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1:94
+   at <ScriptBlock>, C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1:93
+Tests completed in 2.25s
 Tests Passed: 4, Failed: 1, Skipped: 0, Inconclusive: 0, NotRun: 0
 Write-Error: Pester runner tests failed or discovery count changed
 
@@ -44,19 +44,19 @@ RESTORED EXIT 0
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 5 tests in 221ms.
+Discovery found 5 tests in 133ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1'
 Describing Project task runner
-  [+] does not modify files with WhatIf 735ms (692ms|43ms)
-  [+] formats a disposable source when effects are requested 563ms (561ms|2ms)
-  [+] propagates native formatter errors 551ms (550ms|1ms)
+  [+] does not modify files with WhatIf 480ms (455ms|26ms)
+  [+] formats a disposable source when effects are requested 521ms (519ms|2ms)
+  [+] propagates native formatter errors 577ms (575ms|2ms)
 
 Describing Red-drill reuse
-  [+] changes the fingerprint when an input file or folder changes 94ms (91ms|2ms)
-  [+] reuses only a passing result recorded with the same inputs 26ms (25ms|1ms)
-Tests completed in 2.64s
+  [+] changes the fingerprint when an input file or folder changes 88ms (85ms|3ms)
+  [+] reuses only a passing result recorded with the same inputs 25ms (24ms|1ms)
+Tests completed in 2.25s
 Tests Passed: 5, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
 
-RESTORATION SHA256 70d1424d137e62095cea9422216292582778859b8f2acdb64089dc7b075f5b4b
+RESTORATION SHA256 a394fd82b9ea65606766bb4a8d74fc26b1d8bcbba5b14af677c1289262b0ead1

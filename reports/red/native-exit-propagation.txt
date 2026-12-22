@@ -2,41 +2,41 @@ BASELINE EXIT 0
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 5 tests in 194ms.
+Discovery found 5 tests in 179ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1'
 Describing Project task runner
-  [+] does not modify files with WhatIf 761ms (707ms|54ms)
-  [+] formats a disposable source when effects are requested 654ms (652ms|2ms)
-  [+] propagates native formatter errors 639ms (638ms|1ms)
+  [+] does not modify files with WhatIf 558ms (522ms|36ms)
+  [+] formats a disposable source when effects are requested 618ms (614ms|4ms)
+  [+] propagates native formatter errors 577ms (576ms|1ms)
 
 Describing Red-drill reuse
-  [+] changes the fingerprint when an input file or folder changes 105ms (101ms|3ms)
-  [+] reuses only a passing result recorded with the same inputs 28ms (27ms|2ms)
-Tests completed in 2.86s
+  [+] changes the fingerprint when an input file or folder changes 95ms (92ms|3ms)
+  [+] reuses only a passing result recorded with the same inputs 28ms (27ms|1ms)
+Tests completed in 2.49s
 Tests Passed: 5, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
 
 MUTATED EXIT 1
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 5 tests in 168ms.
+Discovery found 5 tests in 141ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1'
 Describing Project task runner
-  [+] does not modify files with WhatIf 468ms (442ms|26ms)
-  [+] formats a disposable source when effects are requested 552ms (549ms|2ms)
-  [-] propagates native formatter errors 523ms (522ms|1ms)
+  [+] does not modify files with WhatIf 476ms (449ms|27ms)
+  [+] formats a disposable source when effects are requested 446ms (444ms|2ms)
+  [-] propagates native formatter errors 468ms (467ms|1ms)
    Expected 0 to be different from the actual value, but got the same value.
-   at $LASTEXITCODE | Should -Not -Be 0, C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1:41
-   at <ScriptBlock>, C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1:41
+   at $LASTEXITCODE | Should -Not -Be 0, C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1:43
+   at <ScriptBlock>, C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1:43
 
 Describing Red-drill reuse
-  [+] changes the fingerprint when an input file or folder changes 96ms (94ms|2ms)
-  [+] reuses only a passing result recorded with the same inputs 29ms (28ms|1ms)
-Tests completed in 2.27s
+  [+] changes the fingerprint when an input file or folder changes 92ms (90ms|3ms)
+  [+] reuses only a passing result recorded with the same inputs 22ms (21ms|1ms)
+Tests completed in 2.09s
 Tests Passed: 4, Failed: 1, Skipped: 0, Inconclusive: 0, NotRun: 0
 Write-Error: Pester runner tests failed or discovery count changed
 
@@ -44,19 +44,19 @@ RESTORED EXIT 0
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 5 tests in 162ms.
+Discovery found 5 tests in 153ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1'
 Describing Project task runner
-  [+] does not modify files with WhatIf 501ms (474ms|27ms)
-  [+] formats a disposable source when effects are requested 464ms (462ms|2ms)
-  [+] propagates native formatter errors 550ms (550ms|1ms)
+  [+] does not modify files with WhatIf 483ms (452ms|31ms)
+  [+] formats a disposable source when effects are requested 501ms (499ms|2ms)
+  [+] propagates native formatter errors 493ms (492ms|1ms)
 
 Describing Red-drill reuse
-  [+] changes the fingerprint when an input file or folder changes 91ms (88ms|3ms)
-  [+] reuses only a passing result recorded with the same inputs 28ms (26ms|1ms)
-Tests completed in 2.2s
+  [+] changes the fingerprint when an input file or folder changes 94ms (91ms|3ms)
+  [+] reuses only a passing result recorded with the same inputs 24ms (23ms|1ms)
+Tests completed in 2.16s
 Tests Passed: 5, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
 
-RESTORATION SHA256 70d1424d137e62095cea9422216292582778859b8f2acdb64089dc7b075f5b4b
+RESTORATION SHA256 a394fd82b9ea65606766bb4a8d74fc26b1d8bcbba5b14af677c1289262b0ead1
