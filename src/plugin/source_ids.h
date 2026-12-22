@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The OBS ids of this plugin's sources. They are stored in users' scene collections, so they never
 // change.

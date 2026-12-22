@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // Sealed storage on macOS: the user's login keychain. The setup tool writes the items and OBS's
 // plugin reads them, so the item lists both as trusted when OBS is where macOS installs it; another

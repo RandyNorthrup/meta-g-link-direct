@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // BufferedTransport cuts whatever a socket delivers into whole frames, on every platform's byte
 // stream. A scripted fill stands in for the socket.

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The Wi-Fi role of Meta G Link Helper. macOS gives a network's name only to an app the user
 // allowed Location, and CoreWLAN cannot join a network without its name. OBS declares no such use,

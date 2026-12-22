@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // Where a platform keeps the sealed identity and token blobs: Windows DPAPI files, the Secret
 // Service on Linux, the login keychain on macOS. Every implementation ties a blob to the current

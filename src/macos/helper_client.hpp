@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The caller's side of Meta G Link Helper (helper_protocol.hpp): starts it for one role and reads
 // its answer.

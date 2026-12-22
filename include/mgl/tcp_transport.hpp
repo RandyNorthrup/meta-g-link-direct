@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // A TCP transport to the glasses over the Wi-Fi group. The glasses carry the same SDUs as on
 // RFCOMM, with no length prefix.

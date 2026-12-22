@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The one-time setup that makes this PC the glasses' owner, from the auth code of a Meta login:
 // Meta authentication, the Bluetooth handshake, the svc36 change of owner, and sealing the new

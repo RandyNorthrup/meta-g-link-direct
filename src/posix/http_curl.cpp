@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // libcurl implementation of mgl/http.hpp, for the Meta setup calls.
 #include "mgl/bytes.hpp"

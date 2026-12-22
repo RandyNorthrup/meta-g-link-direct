@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+# SPDX-License-Identifier: AGPL-3.0-only
 # Installs the release bundle this script came in, for the current user, on Linux or macOS. It never
 # closes or restarts OBS and copies only this plugin's files.
 #

@@ -1,19 +1,25 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+# SPDX-License-Identifier: AGPL-3.0-only
 name: Platform builds
 on:
   push:
   pull_request:
   workflow_dispatch:
-permissions:
-  contents: read
+
+permissions: {}
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+
 jobs:
   linux-native:
     name: Linux, native OBS (Ubuntu 26.04)
     runs-on: ubuntu-24.04
     container: ubuntu:26.04@sha256:6a06111c3b0a8600feadb270aec771dc239bf407b25625f93f44ab00e11f4d3c
     timeout-minutes: 30
+    permissions:
+      contents: read
     steps:
       - name: Install the build tools and OBS from its project's archive
         run: |
@@ -47,6 +53,8 @@ jobs:
     name: Linux, newest OBS Flatpak
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -88,6 +96,8 @@ jobs:
             sha256: 745257d65e06eb0f784af229659223a863ad50d036464bb2b52f8a2d9278c2b1
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 45
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

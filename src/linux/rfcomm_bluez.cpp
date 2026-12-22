@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+// SPDX-FileCopyrightText: Copyright (c) Visor contributors (macedonga/visor)
 // SPDX-License-Identifier: AGPL-3.0-only
 // The RFCOMM transport on Linux: BlueZ names the paired device that offers the Meta service, its
 // SDP record gives the channel, and an AF_BLUETOOTH socket carries the SDUs. The service UUID is

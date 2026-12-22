@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // Whether a network interface holds an address next to the glasses.
 #ifndef MGL_POSIX_INTERFACE_ADDRESS_HPP

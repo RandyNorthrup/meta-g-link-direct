@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+// SPDX-FileCopyrightText: Copyright (c) Visor contributors (macedonga/visor)
 // SPDX-License-Identifier: AGPL-3.0-only
 // Port of Visor core/identity token/WebLogin.kt, token/Frla.kt and provision/Provision.kt at
 // e7077b4051b1e3e605c667aa2a010fbe41f346a0. See THIRD_PARTY_NOTICES.md.

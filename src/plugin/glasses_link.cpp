@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The glasses link core behind glasses_link.h: one MediaSession for the process, driven by what
 // the registered OBS sources show, with each medium decoded once and handed to every live source

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // Cryptographic primitives the glasses protocol needs. Windows uses CNG and the other platforms the
 // pinned mbedTLS; failures of the provider throw CryptoError rather than producing partial output.

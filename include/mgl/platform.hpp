@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The small things the portable core asks of the operating system, one implementation per platform.
 #ifndef MGL_PLATFORM_HPP

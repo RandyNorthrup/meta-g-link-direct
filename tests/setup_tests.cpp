@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The check every setup window makes on the address a login ended on, and how setup reads Meta's
 // answer to the login code.

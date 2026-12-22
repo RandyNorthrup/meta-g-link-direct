@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The parts of mgl/crypto.hpp that are the same over any provider.
 #include "mgl/bytes.hpp"

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The live glasses link as a reusable, self-driving session: it owns a worker thread that
 // authenticates over Bluetooth, asks the glasses to host their own 2.4 GHz access point, joins it

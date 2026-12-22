@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+// SPDX-FileCopyrightText: Copyright (c) Visor contributors (macedonga/visor)
 // SPDX-License-Identifier: AGPL-3.0-only
 // Port of Visor core/media Hevc.kt (annexBUnits, hevcNalType, parseHevcSps) at the revision in
 // THIRD_PARTY_NOTICES.md. Scope limited to frame/keyframe detection and the SPS picture size.

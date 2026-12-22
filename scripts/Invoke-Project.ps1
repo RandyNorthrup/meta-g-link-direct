@@ -1,4 +1,6 @@
 #requires -Version 7.0
+# SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+# SPDX-License-Identifier: AGPL-3.0-only
 [CmdletBinding(SupportsShouldProcess)]
 param(
     [Parameter(Position = 0)]

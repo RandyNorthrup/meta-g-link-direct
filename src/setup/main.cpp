@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // meta-g-link-setup.exe, the glasses setup window. It explains the change of owner, shows the Meta
 // login inside the window (Microsoft Edge WebView2 in private mode, with a browser profile deleted

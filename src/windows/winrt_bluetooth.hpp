@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // C++/WinRT names shared by the Classic diagnostics and the RFCOMM transport. LLVM cannot map
 // these SDK projection declarations back to the included public headers, so each is declared once

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // Known answers for mgl/crypto.hpp, run against each platform's provider (Windows CNG, mbedTLS) so
 // a provider cannot quietly differ. The vectors are public: FIPS 180-4 SHA-256, RFC 4231 HMAC, NIST

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+// SPDX-FileCopyrightText: Copyright (c) Visor contributors (macedonga/visor)
 // SPDX-License-Identifier: AGPL-3.0-only
 // AirShield link encryption and link-setup messages. Ported from Visor core/protocol Kdf.kt,
 // Cipher.kt, Messages.kt, Binding.kt and core/identity Trust.kt at the revision in

@@ -1,0 +1,9 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+# SPDX-License-Identifier: AGPL-3.0-only
+name: "Meta G Link Direct CodeQL configuration"
+paths-ignore:
+  - out/**
+  - .deps/**
+  - .tools/**
+  - dist/**
+  - node_modules/**

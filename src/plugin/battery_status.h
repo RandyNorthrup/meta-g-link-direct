@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The glasses' battery outside the source properties, for overlays and stream controllers:
 // - battery.txt in this plugin's OBS config folder holds "87%", "87% charging", or nothing while

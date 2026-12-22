@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+// SPDX-FileCopyrightText: Copyright (c) Visor contributors (macedonga/visor)
 // SPDX-License-Identifier: AGPL-3.0-only
 // The glasses' Wi-Fi link (svc10) and media streaming control (svc51350) messages. Media streaming
 // is ported in behaviour from Visor core/media StreamProto.kt at the revision in

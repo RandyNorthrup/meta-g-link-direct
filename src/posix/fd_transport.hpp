@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The POSIX whole-SDU transport: owns a connected socket; BufferedTransport cuts its byte stream
 // into SDUs. RFCOMM (on Linux) and TCP both use it.

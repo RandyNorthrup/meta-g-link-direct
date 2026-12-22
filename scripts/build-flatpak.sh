@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+# SPDX-License-Identifier: AGPL-3.0-only
 # Builds and tests the plugin for the OBS Flatpak, inside that Flatpak's own runtime and SDK, so it
 # links the FFmpeg and libobs that OBS runs on. Run it through the OBS Flatpak, from the repository:
 #   flatpak run --devel --share=network --filesystem="$PWD" --command=bash \

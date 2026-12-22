@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // Owning handles for the GLib objects the Linux D-Bus calls use, and the system bus connection.
 #ifndef MGL_LINUX_GIO_HANDLES_HPP

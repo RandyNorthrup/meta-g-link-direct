@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The user's region on macOS, for mgl/platform.hpp.
 #include "mgl/platform.hpp"

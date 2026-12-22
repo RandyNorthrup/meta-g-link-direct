@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+# SPDX-License-Identifier: AGPL-3.0-only
 # Fetches what a macOS build reads and checks each download against dependencies.lock.json: OBS's
 # pinned sources (libobs, its frontend API and obs-websocket's header) and OBS's prebuilt dependencies
 # (FFmpeg's headers). The build links against the OBS.app installed on the machine.

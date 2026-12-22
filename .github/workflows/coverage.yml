@@ -1,0 +1,110 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+# SPDX-License-Identifier: AGPL-3.0-only
+# Clang/LLVM source-based line and branch coverage for portable protocol and core logic.
+name: Coverage
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "11 5 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: coverage-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  llvm-coverage:
+    name: LLVM line and branch coverage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install build and LLVM coverage tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends \
+            cmake ninja-build clang llvm pkg-config \
+            libbluetooth-dev libcurl4-openssl-dev libglib2.0-dev \
+            libgtk-3-dev libsecret-1-dev libwebkit2gtk-4.1-dev
+
+      - name: Build instrumented protocol, core, and test executables
+        env:
+          CC: clang
+          CXX: clang++
+        run: |
+          cmake -S . -B out/coverage -G Ninja \
+            -DCMAKE_BUILD_TYPE=Debug \
+            -DMGL_BUILD_LINK=ON \
+            -DMGL_BUILD_OBS_PLUGIN=OFF \
+            -DCMAKE_CXX_FLAGS="-fprofile-instr-generate -fcoverage-mapping" \
+            -DCMAKE_C_FLAGS="-fprofile-instr-generate -fcoverage-mapping" \
+            -DCMAKE_EXE_LINKER_FLAGS="-fprofile-instr-generate"
+          cmake --build out/coverage --target \
+            mgl-sdu-tests mgl-address-tests mgl-protocol-tests \
+            mgl-transport-tests mgl-crypto-tests mgl-setup-tests
+
+      - name: Run unit tests and generate LLVM line and branch coverage report
+        env:
+          LLVM_PROFILE_FILE: out/coverage/profiles/%p-%m.profraw
+        run: |
+          mkdir -p out/coverage/profiles
+          ctest --test-dir out/coverage --output-on-failure
+          llvm-profdata merge -sparse out/coverage/profiles/*.profraw -o out/coverage/merged.profdata
+          binaries=(
+            out/coverage/mgl-sdu-tests
+            -object out/coverage/mgl-address-tests
+            -object out/coverage/mgl-protocol-tests
+            -object out/coverage/mgl-transport-tests
+            -object out/coverage/mgl-crypto-tests
+            -object out/coverage/mgl-setup-tests
+          )
+          echo "=== Portable protocol coverage (src/protocol, include/mgl) ==="
+          llvm-cov report "${binaries[@]}" \
+            -instr-profile=out/coverage/merged.profdata \
+            -show-branch-summary \
+            src/protocol include/mgl | tee out/coverage/protocol-report.txt
+          llvm-cov export "${binaries[@]}" \
+            -instr-profile=out/coverage/merged.profdata \
+            -format=lcov \
+            src/protocol src/core include/mgl > out/coverage/lcov.info
+          llvm-cov export "${binaries[@]}" \
+            -instr-profile=out/coverage/merged.profdata \
+            -summary-only \
+            src/protocol include/mgl > out/coverage/protocol-summary.json
+          python3 - <<'PY'
+          import json, os, sys
+          with open("out/coverage/protocol-summary.json", encoding="utf-8") as fh:
+              totals = json.load(fh)["data"][0]["totals"]
+          lines = totals["lines"]["percent"]
+          branches = totals["branches"]["percent"]
+          regions = totals["regions"]["percent"]
+          summary_path = os.environ.get("GITHUB_STEP_SUMMARY")
+          if summary_path:
+              with open(summary_path, "a", encoding="utf-8") as out:
+                  out.write("## Portable Protocol Coverage (`src/protocol`, `include/mgl`)\n\n")
+                  out.write(f"- **Line coverage:** {lines:.2f}%\n")
+                  out.write(f"- **Branch coverage:** {branches:.2f}%\n")
+                  out.write(f"- **Region coverage:** {regions:.2f}%\n")
+          print(f"Protocol coverage: lines={lines:.2f}% branches={branches:.2f}% regions={regions:.2f}%")
+          PY
+
+      - name: Upload coverage artifacts
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: llvm-coverage
+          path: |
+            out/coverage/protocol-report.txt
+            out/coverage/protocol-summary.json
+            out/coverage/lcov.info
+          retention-days: 14

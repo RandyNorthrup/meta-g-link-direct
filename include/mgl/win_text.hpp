@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // UTF-8 to and from the UTF-16 that Windows wide-character APIs take. Invalid input converts as
 // Windows converts it (replacement characters); an empty input gives an empty result.

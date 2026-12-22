@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // Starts the installed setup window and waits for it to close.
 #ifndef MGL_PLUGIN_SETUP_PROCESS_HPP

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // AAC decoder over FFmpeg's libavcodec, turning the glasses' raw AAC access units into 32-bit
 // float planar samples for OBS.

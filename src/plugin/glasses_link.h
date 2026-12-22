@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The C boundary between the OBS glue (C17: module.c, source.c, link_settings.c) and the glasses
 // link core (glasses_link.cpp, C++20). OBS headers stay on the C side: they use the MSVC _udiv128

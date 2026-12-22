@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // Native Wi-Fi station connect to the glasses' hosted access point. See mgl/wifi_station.hpp.
 #include "mgl/wifi_station.hpp"

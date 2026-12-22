@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // Sealed storage on Windows: DPAPI (current-user scope) files under %LOCALAPPDATA%\MetaGLinkDirect.
 #include "mgl/identity.hpp"

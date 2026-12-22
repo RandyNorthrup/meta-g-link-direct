@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+// SPDX-FileCopyrightText: Copyright (c) Visor contributors (macedonga/visor)
 // SPDX-License-Identifier: AGPL-3.0-only
 // Synchronous RFCOMM transport. Service resolution follows Visor BluetoothRfcommTransport.kt at
 // the revision in THIRD_PARTY_NOTICES.md; the socket I/O is Winsock AF_BTH via SduSocket.

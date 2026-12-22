@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // Joins the glasses' network through NetworkManager over D-Bus. The connection is volatile (it
 // never reaches disk, so the random credentials are not stored) and bound to this program's bus

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // Local, user-scoped protected storage for the glasses owner identity and the Meta client tokens:
 // Windows DPAPI files, the Secret Service on Linux, the login keychain on macOS. Nothing here is

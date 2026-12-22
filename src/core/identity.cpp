@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The owner identity and token store over a platform's sealed storage (identity_store.hpp).
 #include "mgl/identity.hpp"

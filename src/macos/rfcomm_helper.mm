@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // Meta G Link Helper: the app that holds what macOS gives only to an app the user allowed, and that
 // declares it in its own Info.plist. OBS declares neither Bluetooth nor Location, and a plugin

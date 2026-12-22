@@ -4,6 +4,21 @@ All notable changes are recorded here. The project follows [semantic versioning]
 
 ## [Unreleased]
 
+### Added
+
+- **CI/CD security, fuzzing, and coverage workflows on `main`**:
+  - Explicit pinned **CodeQL** workflow (`.github/workflows/codeql.yml`) scanning `actions` and `c-cpp` with `security-extended` queries.
+  - **OpenSSF Scorecard** workflow (`.github/workflows/scorecard.yml`) publishing supply-chain posture to GitHub Code Scanning and `scorecard.dev`.
+  - **Continuous libFuzzer + ASan + UBSan** workflow (`.github/workflows/fuzz.yml`) exercising 4 harnesses in `tests/fuzz/` across SDU framing, DataX, `BufferedTransport`, protobuf, stream control, HEVC, JSON, encoding, Bluetooth addresses, `PlayoutClock`, and `battery::Publisher`.
+  - **LLVM line and branch coverage** workflow (`.github/workflows/coverage.yml`) measuring `src/protocol` and `include/mgl` with `llvm-cov --show-branch-summary`.
+  - Expanded `.github/workflows/quality.yml` with pinned `actionlint`, `zizmor --pedantic`, `osv-scanner`, SPDX header enforcement, and `clang-format --dry-run --Werror`.
+- **Governance, security, and OpenSSF Best Practices documentation**: `CODE_OF_CONDUCT.md`, `GOVERNANCE.md`, `MAINTAINERS.md`, `PRIVACY.md`, `.github/CODEOWNERS`, `docs/security/assurance-case.md`, `docs/security/openssf-best-practices.md`, expanded `SECURITY.md` (with 48h/7d/30–90d SLAs) and `CONTRIBUTING.md` (with DCO 1.1 and PR review checklist), and per-file `SPDX-FileCopyrightText` and `SPDX-License-Identifier` headers across all owned source, script, and workflow files.
+
+### Changed
+
+- **Compiler and linker hardening**: added `/GS`, `/guard:cf`, `/DYNAMICBASE`, `/NXCOMPAT`, and `/HIGHENTROPYVA` on Windows non-ASan targets, and `-fstack-protector-strong` plus Linux ELF `-z relro -z now -z noexecstack` on POSIX targets.
+- Tightened top-level `permissions: {}` with minimal documented per-job permissions across every GitHub Actions workflow.
+
 ## [0.5.2] - 2026-12-21 (beta)
 
 ### Fixed

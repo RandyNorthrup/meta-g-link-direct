@@ -1,4 +1,6 @@
 #requires -Version 5.1
+# SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+# SPDX-License-Identifier: AGPL-3.0-only
 <#
 .SYNOPSIS
 Installs the Meta G Link Direct OBS plugin and its setup tool from an unpacked bundle.

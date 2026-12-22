@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+// SPDX-FileCopyrightText: Copyright (c) Visor contributors (macedonga/visor)
 // SPDX-License-Identifier: AGPL-3.0-only
 // Media streaming messages ported from Visor core/media StreamProto.kt at the revision in
 // THIRD_PARTY_NOTICES.md. The glasses-hosted access point messages (svc10 CreateSoftApNetwork and

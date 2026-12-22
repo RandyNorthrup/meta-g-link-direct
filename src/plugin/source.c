@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The OBS sources for the glasses: the camera (video, optionally with the glasses' microphones) and
 // the microphone on its own. This file holds only the OBS callbacks, the properties and the media

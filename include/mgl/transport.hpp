@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // A byte-stream link to the glasses, cut into whole SDUs. The interface is portable; the
 // implementations are platform transports (Bluetooth RFCOMM now, Wi-Fi TCP later).

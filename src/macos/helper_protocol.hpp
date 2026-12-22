@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // How Meta G Link Helper and its caller talk over a Unix socket. The helper is started with one
 // role flag and the socket's path, and answers with one status line: a word and a number, ending in

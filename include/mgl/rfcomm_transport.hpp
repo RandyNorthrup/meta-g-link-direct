@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // A synchronous Bluetooth RFCOMM transport to the bonded glasses. Resolves the Meta service on
 // the paired device, connects an authenticated/encrypted socket, and delivers whole SDUs.

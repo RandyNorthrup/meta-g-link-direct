@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The probe's Windows radio diagnostics; see windows_diagnostics.hpp.
 #include "windows_diagnostics.hpp"

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+# SPDX-License-Identifier: AGPL-3.0-only
 BeforeAll {
     $projectRoot = Split-Path -Parent $PSScriptRoot
     $script:ProbeExecutable = Join-Path $projectRoot 'out/windows/meta-g-link-probe.exe'

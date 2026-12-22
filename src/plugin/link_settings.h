@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The settings every glasses source shares: the Wi-Fi adapter and whether the link stays ready.
 // They live once, in this plugin's OBS config folder (link.json), and every glasses source shows

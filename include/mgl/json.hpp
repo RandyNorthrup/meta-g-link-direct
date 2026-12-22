@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+// SPDX-FileCopyrightText: Copyright (c) Visor contributors (macedonga/visor)
 // SPDX-License-Identifier: AGPL-3.0-only
 // A tiny order-preserving JSON model. Only what the Meta setup calls need: parse a response, read
 // string fields, and re-serialise an object exactly as Python's json.dumps does, because a Meta

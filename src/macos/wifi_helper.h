@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The Wi-Fi role of Meta G Link Helper; see wifi_helper.mm.
 #ifndef MGL_MACOS_WIFI_HELPER_H

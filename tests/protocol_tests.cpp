@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // Independent vectors for the portable DataX/protobuf/SDU/encoding layers.
 #include "mgl/battery.hpp"

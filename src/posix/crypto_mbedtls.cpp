@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // mbedTLS implementation of mgl/crypto.hpp for Linux and macOS. The pinned static build is hidden
 // inside this project's binaries, so OBS's own copy, if it has one, is not disturbed.

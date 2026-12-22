@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // Connects a Wi-Fi adapter, as an ordinary station, to the access point the glasses host (see
 // stream::buildCreateSoftApNetwork). Joining an AP is the robust direction of Wi-Fi: unlike a

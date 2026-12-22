@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 #ifndef MGL_WINDOWS_APARTMENT_HPP
 #define MGL_WINDOWS_APARTMENT_HPP

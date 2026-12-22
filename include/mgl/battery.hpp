@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The glasses' battery as the plugin shows it outside the source properties: in a text file that
 // OBS text sources and other tools read, and to obs-websocket clients such as Stream Deck plugins.

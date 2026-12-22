@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+// SPDX-FileCopyrightText: Copyright (c) Visor contributors (macedonga/visor)
 // SPDX-License-Identifier: AGPL-3.0-only
 // Meta service UUID: pinned Visor BluetoothRfcommTransport.kt; see THIRD_PARTY_NOTICES.md.
 #include "apartment.hpp"

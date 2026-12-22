@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The probe's radio diagnostics that use Windows-only Bluetooth and Wi-Fi APIs.
 #ifndef MGL_PROBE_WINDOWS_DIAGNOSTICS_HPP

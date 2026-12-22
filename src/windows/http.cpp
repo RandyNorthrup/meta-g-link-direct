@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // WinHTTP implementation of mgl/http.hpp.
 #include "mgl/http.hpp"

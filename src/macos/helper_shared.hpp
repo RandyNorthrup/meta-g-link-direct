@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // What the roles inside Meta G Link Helper share: the socket to the caller and the window that
 // explains a permission question.

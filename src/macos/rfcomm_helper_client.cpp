@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The RFCOMM transport on macOS: starts Meta G Link Helper and speaks to the glasses through its
 // Unix socket (see rfcomm_helper.mm for why the Bluetooth connection lives there).

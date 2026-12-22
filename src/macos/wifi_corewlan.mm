@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The Wi-Fi station on macOS. Listing adapters needs no permission, so it happens here; the join
 // itself happens in Meta G Link Helper, which holds the Location permission that macOS asks for

@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+// SPDX-FileCopyrightText: Copyright (c) Visor contributors (macedonga/visor)
 // SPDX-License-Identifier: AGPL-3.0-only
 // Discovery markers follow Visor NearbyGlasses.kt at the revision in THIRD_PARTY_NOTICES.md.
 #include "mgl/discovery.hpp"

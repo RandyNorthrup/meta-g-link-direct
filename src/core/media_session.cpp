@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+// SPDX-FileCopyrightText: Copyright (c) Visor contributors (macedonga/visor)
 // SPDX-License-Identifier: AGPL-3.0-only
 // Worker-thread media pipeline. The stream setup order mirrors Visor's LiveStream bring-up at the
 // revision in THIRD_PARTY_NOTICES.md. The Wi-Fi link differs from Visor: the glasses host their

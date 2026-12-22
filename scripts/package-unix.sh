@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+# SPDX-License-Identifier: AGPL-3.0-only
 # Stages the end-user bundle that install-unix.sh installs from, then packs it with a SHA-256 file:
 # dist/meta-g-link-direct-<version>-<platform>.tar.gz(.sha256).
 #

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The part of a transport every byte stream shares: buffering partial reads and cutting them into
 // whole SDUs with inspectFramePrefix for the current link phase. Platform transports add sending

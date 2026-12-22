@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // Credentials for the short-lived access point the glasses host for this computer.
 #ifndef MGL_CORE_WIFI_CREDENTIALS_HPP

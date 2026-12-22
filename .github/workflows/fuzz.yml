@@ -1,0 +1,62 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+# SPDX-License-Identifier: AGPL-3.0-only
+# Continuous libFuzzer + ASan + UBSan fuzzing over all untrusted protocol and parser boundaries.
+name: Fuzzing
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "30 5 * * 0"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: fuzz-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  libfuzzer-asan-ubsan:
+    name: libFuzzer (ASan + UBSan)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build and run libFuzzer targets with ASan and UBSan
+        env:
+          ASAN_OPTIONS: abort_on_error=1:detect_leaks=1
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+          FUZZ_SECONDS: ${{ github.event_name == 'schedule' && '60' || '15' }}
+        run: |
+          mkdir -p out/fuzz
+          protocol_sources=(
+            src/protocol/sdu.cpp
+            src/protocol/address.cpp
+            src/protocol/protobuf.cpp
+            src/protocol/datax.cpp
+            src/protocol/json.cpp
+            src/protocol/encoding.cpp
+            src/protocol/stream.cpp
+            src/protocol/hevc.cpp
+            src/protocol/playout.cpp
+            src/protocol/battery.cpp
+            src/protocol/buffered_transport.cpp
+          )
+          for harness in tests/fuzz/fuzz_*.cpp; do
+            name=$(basename "$harness" .cpp)
+            echo "=== Building $name ==="
+            clang++ -std=c++20 -O1 -g -fno-omit-frame-pointer \
+              -Wall -Wextra -Wpedantic -Werror \
+              -fsanitize=fuzzer,address,undefined -fno-sanitize-recover=all \
+              -Iinclude "$harness" "${protocol_sources[@]}" -o "out/fuzz/$name"
+            echo "=== Fuzzing $name (${FUZZ_SECONDS}s) ==="
+            "out/fuzz/$name" -max_total_time="$FUZZ_SECONDS" -max_len=8192 -print_final_stats=1
+          done

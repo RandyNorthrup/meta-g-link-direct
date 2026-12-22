@@ -1,3 +1,5 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+// SPDX-FileCopyrightText: Copyright (c) Visor contributors (macedonga/visor)
 // SPDX-License-Identifier: AGPL-3.0-only
 // The Meta glasses' RFCOMM service class, from the pinned Visor BluetoothRfcommTransport.kt (see
 // THIRD_PARTY_NOTICES.md). The one definition for every Winsock and WinRT caller.

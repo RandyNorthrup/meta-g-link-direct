@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // Small encoders the Meta HTTP calls need: standard base64, percent-encoding matching Python's
 // urllib.parse.quote_plus, and a gzip wrapper using stored (uncompressed) DEFLATE blocks so the

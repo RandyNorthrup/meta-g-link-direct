@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // Decodes the glasses' video on a thread of its own and hands each picture on just before its
 // presentation time (mgl/playout.hpp). The glasses' radio releases frames in bursts; paced this way

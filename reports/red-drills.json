@@ -400,27 +400,6 @@
     "recorded_at": "2026-12-22T01:22:33Z"
   },
   {
-    "id": "workflow-security",
-    "gate": "lint:workflow",
-    "baseline_exit": 0,
-    "mutated_exit": 1,
-    "restored_exit": 0,
-    "expected_diagnostic": "unpinned-uses",
-    "observed_diagnostic": "error[unpinned-uses]: unpinned action reference",
-    "path": ".github/workflows/quality.yml",
-    "before": "abd47729b8ae4cea2b48858276c922d9d5bdfc219919056cb39dfe0671758274",
-    "mutated": "aa6cb370e496b336e1b213e6569993f2f3bcf1116c443b636b342b751006a834",
-    "after": "abd47729b8ae4cea2b48858276c922d9d5bdfc219919056cb39dfe0671758274",
-    "log": "reports/red/workflow-security.txt",
-    "inputs": [
-      ".github/workflows/quality.yml",
-      "scripts/Invoke-Project.ps1",
-      ".github/workflows"
-    ],
-    "inputs_sha256": "69185059a4a2f18d01a1ff768cb4cdcc4182445af5747efa8e961d4f67013b7e",
-    "recorded_at": "2026-12-22T01:22:34Z"
-  },
-  {
     "id": "secret-scanner",
     "gate": "security:secrets",
     "baseline_exit": 0,
@@ -631,5 +610,26 @@
     ],
     "inputs_sha256": "c7df6e3e542bcaaedcac240406d6fe3284ec602741218fe96ec4886b1b0bd01d",
     "recorded_at": "2026-12-22T01:24:33Z"
+  },
+  {
+    "id": "workflow-security",
+    "gate": "lint:workflow",
+    "baseline_exit": 0,
+    "mutated_exit": 1,
+    "restored_exit": 0,
+    "expected_diagnostic": "unpinned-uses",
+    "observed_diagnostic": "error[unpinned-uses]: unpinned action reference",
+    "path": ".github/workflows/quality.yml",
+    "before": "4c3e32ab73992ed291a464210bc4f412f251a9c6d545dfd5440e7b637a067298",
+    "mutated": "15c6a72bb99c6449d406ff51fc392770ddb847520b136322219053908608e5fa",
+    "after": "4c3e32ab73992ed291a464210bc4f412f251a9c6d545dfd5440e7b637a067298",
+    "log": "reports/red/workflow-security.txt",
+    "inputs": [
+      ".github/workflows/quality.yml",
+      "scripts/Invoke-Project.ps1",
+      ".github/workflows"
+    ],
+    "inputs_sha256": "c51ac697ec0784543e54e42b32cee78c079203c8e2e710add4b57ed37b2e6cac",
+    "recorded_at": "2026-12-22T01:42:57Z"
   }
 ]

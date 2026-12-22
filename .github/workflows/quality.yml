@@ -1,18 +1,24 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+# SPDX-License-Identifier: AGPL-3.0-only
 name: Portable protocol checks
 on:
   push:
   pull_request:
   workflow_dispatch:
-permissions:
-  contents: read
+
+permissions: {}
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
+
 jobs:
   portable-protocol:
     name: Portable parser sanitizers and development-tool security
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -34,8 +40,10 @@ jobs:
           echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/gitleaks.tar.gz' | sha256sum --check
           mkdir -p /tmp/mgl-gitleaks
           tar -xzf /tmp/gitleaks.tar.gz -C /tmp/mgl-gitleaks gitleaks
-      - name: Scan complete checked-out history
-        run: /tmp/mgl-gitleaks/gitleaks git --redact --no-banner .
+      - name: Scan working tree and complete checked-out history
+        run: |
+          /tmp/mgl-gitleaks/gitleaks dir --redact --no-banner .
+          /tmp/mgl-gitleaks/gitleaks git --redact --no-banner .
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '24.14.0'
@@ -44,3 +52,65 @@ jobs:
           npm ci --ignore-scripts --no-fund
           npm audit --audit-level=moderate
           npx --no-install jscpd --config .jscpd.json --fail-on-empty
+
+  static-and-supply-chain:
+    name: Code quality, workflow security, and dependency scans
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch integrity-pinned workflow and dependency scanners
+        run: |
+          mkdir -p /tmp/mgl-tools
+          curl --fail --location --output /tmp/actionlint.tar.gz \
+            https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz
+          echo '8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8  /tmp/actionlint.tar.gz' | sha256sum --check
+          tar -xzf /tmp/actionlint.tar.gz -C /tmp/mgl-tools actionlint
+
+          curl --fail --location --output /tmp/zizmor.tar.gz \
+            https://github.com/zizmorcore/zizmor/releases/download/v1.25.2/zizmor-x86_64-unknown-linux-gnu.tar.gz
+          echo 'aa1facd105f0d83fe5c55b1adcd9d7417de5d83aa27471f91dc0b66cf3803577  /tmp/zizmor.tar.gz' | sha256sum --check
+          tar -xzf /tmp/zizmor.tar.gz -C /tmp/mgl-tools zizmor
+
+          curl --fail --location --output /tmp/mgl-tools/osv-scanner \
+            https://github.com/google/osv-scanner/releases/download/v2.8.0/osv-scanner_linux_amd64
+          echo '8ef2f8645e489d8801cfa658c6e7baca2a51e8972170a09e80bedd4ccb768494  /tmp/mgl-tools/osv-scanner' | sha256sum --check
+          chmod +x /tmp/mgl-tools/osv-scanner
+      - name: Lint GitHub Actions workflows (actionlint and zizmor)
+        run: |
+          /tmp/mgl-tools/actionlint
+          /tmp/mgl-tools/zizmor --no-progress --pedantic --format plain .github/workflows
+      - name: Scan dependencies for known vulnerabilities (OSV-Scanner)
+        run: /tmp/mgl-tools/osv-scanner scan source --recursive .
+      - name: Verify SPDX copyright and license headers on owned sources
+        run: |
+          python3 - <<'PY'
+          import pathlib, subprocess, sys
+          files = subprocess.check_output(
+              ["git", "ls-files", "src", "include", "tests", "scripts", ".github/workflows"],
+              text=True,
+          ).splitlines()
+          exts = {".c", ".cpp", ".h", ".hpp", ".mm", ".ps1", ".sh", ".yml"}
+          missing = []
+          for rel in files:
+              path = pathlib.Path(rel)
+              if path.suffix not in exts:
+                  continue
+              head = "\n".join(path.read_text(encoding="utf-8").splitlines()[:6])
+              if "SPDX-License-Identifier:" not in head or "SPDX-FileCopyrightText:" not in head:
+                  missing.append(rel)
+          if missing:
+              print("Files missing SPDX headers:", *missing, sep="\n  ", file=sys.stderr)
+              sys.exit(1)
+          print(f"Verified SPDX headers across {len([f for f in files if pathlib.Path(f).suffix in exts])} files.")
+          PY
+      - name: Check C/C++ formatting (clang-format)
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends clang-format
+          mapfile -t owned_cpp < <(git ls-files src include tests | grep -E '\.(c|cpp|hpp|mm)$')
+          clang-format --dry-run --Werror "${owned_cpp[@]}"

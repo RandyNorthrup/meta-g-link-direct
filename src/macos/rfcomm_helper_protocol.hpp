@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The status line Meta G Link Helper sends first on its socket: a word and a number, ending in a
 // newline. After "OK" the socket carries the RFCOMM bytes.

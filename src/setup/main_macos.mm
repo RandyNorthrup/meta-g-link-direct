@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // Meta G Link Setup on macOS, the glasses setup window, with the same screens and exit codes as the
 // Windows one (src/setup/main.cpp). It explains the change of owner, shows the Meta login in a

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // HEVC (H.265) decoder over FFmpeg's libavcodec, turning the glasses' Annex-B access units into
 // planar YUV frames for OBS. The FFmpeg runtime ships with OBS, so this lives in the plugin.

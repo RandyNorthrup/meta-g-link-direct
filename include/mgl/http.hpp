@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // The one HTTP shape the Meta setup calls use: an HTTPS POST with headers and a body, returning
 // the status and the response bytes. Failures surface as status 0.

@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // Bounded waits on C++/WinRT async operations. An operation that never completes would otherwise
 // block its thread forever (seen with Windows radio calls during a reconnect), so every wait has a

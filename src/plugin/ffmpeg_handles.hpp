@@ -1,3 +1,4 @@
+// SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
 // SPDX-License-Identifier: AGPL-3.0-only
 // Owning handles for the FFmpeg objects the video and audio decoders share. The FFmpeg runtime
 // ships with OBS.
