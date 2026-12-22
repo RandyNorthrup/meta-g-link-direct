@@ -49,10 +49,10 @@ jobs:
           gh release download "$RELEASE_TAG" --dir dist --pattern '*.zip' --pattern '*.tar.gz' --pattern '*.sha256'
           (
             cd dist
-            for check in *.sha256; do
-              sha256sum --check "$check"
+            for check in ./*.sha256; do
+              sha256sum --check -- "$check"
             done
-            sha256sum *.zip *.tar.gz > SHA256SUMS
+            sha256sum -- *.zip *.tar.gz > SHA256SUMS
           )
 
       - name: Attest release bundles with GitHub Sigstore provenance

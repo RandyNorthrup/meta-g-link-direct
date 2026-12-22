@@ -8,27 +8,27 @@ Every criterion below is backed by direct, verifiable repository evidence. Crite
 
 ## OpenSSF Scorecard Checks
 
-Published continuously via [`.github/workflows/scorecard.yml`](../../.github/workflows/scorecard.yml) to GitHub Code Scanning SARIF and `scorecard.dev`:
+Published continuously via [`.github/workflows/scorecard.yml`](../../.github/workflows/scorecard.yml) to GitHub Code Scanning SARIF and [`scorecard.dev`](https://scorecard.dev/viewer/?uri=github.com/RandyNorthrup/meta-g-link-direct) (live score **`7.3 / 10`** on `main`):
 
-| Scorecard Check | Posture | Evidence |
-| :--- | :--- | :--- |
-| `Binary-Artifacts` | Pass | Zero compiled binaries tracked in git; all binaries and platform bundles are built from source |
-| `Branch-Protection` | Active | `Protect main` ruleset (`deletion`, `non_fast_forward`, pull request review + `CODEOWNERS` + dismiss stale reviews + last-push approval + conversation resolution, required CI status checks, CodeQL scanning rule) + `Protect release tags` (`refs/tags/v*`) |
-| `CI-Tests` | Pass | Continuous CI across [`.github/workflows/quality.yml`](../../.github/workflows/quality.yml), [`.github/workflows/platforms.yml`](../../.github/workflows/platforms.yml), [`.github/workflows/fuzz.yml`](../../.github/workflows/fuzz.yml), and [`.github/workflows/coverage.yml`](../../.github/workflows/coverage.yml) |
-| `CII-Best-Practices` | Live | Registered as [project #18502](https://www.bestpractices.dev/projects/18502) and linked from [`README.md`](../../README.md) |
-| `Code-Review` | Enforced | PR review workflow, [`.github/CODEOWNERS`](../../.github/CODEOWNERS), and checklist in [`CONTRIBUTING.md`](../../CONTRIBUTING.md#pull-request-and-code-review-standards) |
-| `Dangerous-Workflow` | Pass | Zero findings under `actionlint` and `zizmor --no-progress --pedantic` in CI and local `lint:workflow` (with `workflow-security` fault-injection red drill) |
-| `Dependency-Update-Tool` | Pass | [`.github/dependabot.yml`](../../.github/dependabot.yml) covering `npm` and `github-actions` weekly with 7-day cooldown |
-| `Fuzzing` | Pass | Four `libFuzzer` harnesses (`LLVMFuzzerTestOneInput`) in [`tests/fuzz/`](../../tests/fuzz/) executed with ASan + UBSan via [`.github/workflows/fuzz.yml`](../../.github/workflows/fuzz.yml) |
-| `License` | Pass | Standard OSI-approved GNU AGPL-3.0 [`LICENSE`](../../LICENSE) |
-| `Maintained` | Pass | Active development, releases, and issue triage |
-| `Packaging` | Pass | Cross-platform release packaging scripts (`scripts/Invoke-Project.ps1 package`, `scripts/package-unix.sh`) and automated Linux/macOS packaging in [`.github/workflows/platforms.yml`](../../.github/workflows/platforms.yml) |
-| `Pinned-Dependencies` | Pass | 40-char commit SHAs on all GitHub Actions, `@sha256:` pinned containers, SHA-256 verified downloads (`dependencies.lock.json`, `gitleaks`, `actionlint`, `zizmor`, `osv-scanner`, OBS macOS DMGs), and `package-lock.json` |
-| `SAST` | Pass | Explicit pinned [`.github/workflows/codeql.yml`](../../.github/workflows/codeql.yml) (`actions` + `c-cpp`, `security-extended`, zero open alerts), plus local `clang-tidy`, `Cppcheck`, `Semgrep`, `PSScriptAnalyzer`, and CI `zizmor`/`actionlint` |
-| `Security-Policy` | Pass | [`SECURITY.md`](../../SECURITY.md) with active GitHub Private Vulnerability Reporting and 48h/7d/30–90d response SLAs |
-| `Signed-Releases` | Active | Keyless Sigstore `cosign` bundles (`*.sigstore.json`), `SHA256SUMS`, and GitHub SLSA provenance attestations via [`.github/workflows/release-sign.yml`](../../.github/workflows/release-sign.yml) |
-| `Token-Permissions` | Pass | Top-level `permissions: {}` on every workflow with minimal documented per-job permissions |
-| `Vulnerabilities` | Pass | `osv-scanner` and `npm audit --audit-level=moderate` clean in CI and local `security:audit` (with `dependency-npm` and `dependency-osv` fault-injection red drills) |
+| Scorecard Check | Score / Posture | Evidence |
+| :--- | :---: | :--- |
+| `Binary-Artifacts` | `10/10` | Zero compiled binaries tracked in git; all binaries and platform bundles are built from source |
+| `Branch-Protection` | `8/10` | `Protect main` ruleset (`deletion`, `non_fast_forward`, pull request review + `CODEOWNERS` + dismiss stale reviews + last-push approval + conversation resolution, 10 required CI status checks, CodeQL scanning rule) + `Protect release tags` (`refs/tags/v*`) |
+| `CI-Tests` | `10/10` | Continuous CI across [`.github/workflows/quality.yml`](../../.github/workflows/quality.yml), [`.github/workflows/platforms.yml`](../../.github/workflows/platforms.yml), [`.github/workflows/fuzz.yml`](../../.github/workflows/fuzz.yml), and [`.github/workflows/coverage.yml`](../../.github/workflows/coverage.yml) |
+| `CII-Best-Practices` | `7/10` (**Silver**) | Live **Silver** badge ([project #18502](https://www.bestpractices.dev/projects/18502): Passing `100%`, Silver `100%`, Gold `83%`, `283%` tiered) linked from [`README.md`](../../README.md) |
+| `Code-Review` | `0/10` (single maintainer) | PR review workflow, [`.github/CODEOWNERS`](../../.github/CODEOWNERS), and checklist in [`CONTRIBUTING.md`](../../CONTRIBUTING.md#pull-request-and-code-review-standards); two-person review activates with a second maintainer |
+| `Dangerous-Workflow` | `10/10` | Zero findings under `actionlint` (with `shellcheck`) and `zizmor --no-progress --pedantic` in CI and local `lint:workflow` (with `workflow-security` fault-injection red drill) |
+| `Dependency-Update-Tool` | `10/10` | [`.github/dependabot.yml`](../../.github/dependabot.yml) covering `npm` and `github-actions` weekly with 7-day cooldown |
+| `Fuzzing` | `10/10` | Four `libFuzzer` harnesses (`LLVMFuzzerTestOneInput`) in [`tests/fuzz/`](../../tests/fuzz/) executed with ASan + UBSan via [`.github/workflows/fuzz.yml`](../../.github/workflows/fuzz.yml) |
+| `License` | `10/10` | Standard OSI-approved GNU AGPL-3.0 [`LICENSE`](../../LICENSE) |
+| `Maintained` | `0/10` (< 90d repo) | Active development and releases (`0.1.0`–`0.5.2`); Scorecard requires repository age `>= 90` days |
+| `Packaging` | `-1` (N/A) | Cross-platform release bundles packaged via `scripts/Invoke-Project.ps1 package`, `scripts/package-unix.sh`, and [`.github/workflows/platforms.yml`](../../.github/workflows/platforms.yml) |
+| `Pinned-Dependencies` | `10/10` | 40-char commit SHAs on all GitHub Actions, `@sha256:` pinned containers, SHA-256 verified downloads (`dependencies.lock.json`, `gitleaks`, `actionlint`, `zizmor`, `osv-scanner`, OBS macOS DMGs), and `package-lock.json` |
+| `SAST` | `7/10` (`0` alerts) | Explicit pinned [`.github/workflows/codeql.yml`](../../.github/workflows/codeql.yml) (`actions` + `c-cpp`, `security-extended`, `0` open alerts), plus local `clang-tidy`, `Cppcheck`, `Semgrep`, `PSScriptAnalyzer`, and CI `zizmor`/`actionlint` |
+| `Security-Policy` | `10/10` | [`SECURITY.md`](../../SECURITY.md) with active GitHub Private Vulnerability Reporting and 48h/7d/30–90d response SLAs |
+| `Signed-Releases` | `1/10` (rising) | Keyless Sigstore `cosign` bundles (`*.sigstore.json`), `SHA256SUMS`, and GitHub SLSA provenance attestations via [`.github/workflows/release-sign.yml`](../../.github/workflows/release-sign.yml) (live on `v0.5.2`; rises over the next 4 signed releases) |
+| `Token-Permissions` | `10/10` | Top-level `permissions: {}` on every workflow with minimal documented per-job permissions |
+| `Vulnerabilities` | `10/10` | `osv-scanner` and `npm audit --audit-level=moderate` clean in CI and local `security:audit` (with `dependency-npm` and `dependency-osv` fault-injection red drills) |
 
 ---
 
@@ -50,7 +50,7 @@ Published continuously via [`.github/workflows/scorecard.yml`](../../.github/wor
 - **Security Assurance & Dependencies:** Formal 7-boundary threat model, cryptographic inventory, and December 2026 security review record in [`docs/security/assurance-case.md`](assurance-case.md); pinned dependencies (`dependencies.lock.json`, `package-lock.json`, `THIRD_PARTY_NOTICES.md`) verified by SHA-256 and scanned by `osv-scanner` and `npm audit`.
 - **Testing & Analysis:** Continuous ASan + UBSan + `libFuzzer` on untrusted protocol/parser boundaries, LLVM line and branch coverage (`coverage.yml`), and 28 automated fault-injection red drills (`scripts/Invoke-Project.ps1`, `reports/red-drills.json`).
 
-### Gold (Single-Maintainer Status)
+### Gold (Live `83%` — `19 / 23` Criteria Met on [Project #18502](https://www.bestpractices.dev/projects/18502))
 
 | Gold Criterion | Status | Evidence / Honest Gap |
 | :--- | :---: | :--- |
