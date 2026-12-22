@@ -34,7 +34,7 @@ std::optional<std::string> helperApp() {
         return std::nullopt;
     }
     std::string path = *directory + "/bin/Meta G Link Helper.app";
-    struct stat info{};
+    struct stat info = {};
     if (stat(path.c_str(), &info) != 0) {
         return std::nullopt;
     }

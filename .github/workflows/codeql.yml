@@ -78,11 +78,11 @@ jobs:
 
       - name: Build protocol, core, Linux link, setup, probe, and test targets
         run: |
-          cmake -S . -B out/codeql -G Ninja \
+          cmake -S . -B /tmp/mgl-codeql -G Ninja \
             -DCMAKE_BUILD_TYPE=RelWithDebInfo \
             -DMGL_BUILD_LINK=ON \
             -DMGL_BUILD_OBS_PLUGIN=OFF
-          cmake --build out/codeql
+          cmake --build /tmp/mgl-codeql
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@85fbd84f16fa50e45d9220231f4d97196476e3bf # codeql-bundle-v2.27.7

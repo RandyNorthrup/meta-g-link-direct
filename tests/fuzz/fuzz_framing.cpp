@@ -19,6 +19,7 @@ class FuzzTransport final : public mgl::BufferedTransport {
     explicit FuzzTransport(std::span<const std::uint8_t> bytes) : bytes_(bytes) {}
 
     [[nodiscard]] bool send(mgl::ByteView /*frame*/) override { return true; }
+    void close() override {}
 
   protected:
     [[nodiscard]] mgl::TransportStatus fill(std::chrono::milliseconds /*timeout*/) override {

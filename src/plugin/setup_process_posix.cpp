@@ -38,7 +38,7 @@ std::optional<std::string> toolPath() {
 #else
     std::string path = *directory + "/bin/meta-g-link-setup";
 #endif
-    struct stat info{};
+    struct stat info = {};
     if (stat(path.c_str(), &info) != 0) {
         return std::nullopt;
     }

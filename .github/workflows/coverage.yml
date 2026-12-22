@@ -55,10 +55,9 @@ jobs:
             mgl-transport-tests mgl-crypto-tests mgl-setup-tests
 
       - name: Run unit tests and generate LLVM line and branch coverage report
-        env:
-          LLVM_PROFILE_FILE: out/coverage/profiles/%p-%m.profraw
         run: |
           mkdir -p out/coverage/profiles
+          export LLVM_PROFILE_FILE="$PWD/out/coverage/profiles/%p-%m.profraw"
           ctest --test-dir out/coverage --output-on-failure
           llvm-profdata merge -sparse out/coverage/profiles/*.profraw -o out/coverage/merged.profdata
           binaries=(
