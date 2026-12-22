@@ -5,6 +5,8 @@
 #include "mgl/bytes.hpp"
 #include "mgl/datax.hpp"
 #include "mgl/encoding.hpp"
+#include "mgl/hevc.hpp"
+#include "mgl/json.hpp"
 #include "mgl/playout.hpp"
 #include "mgl/protobuf.hpp"
 #include "mgl/sdu.hpp"
@@ -680,6 +682,310 @@ void testBatteryPublisher(Checks& check) {
     publish(Reading{.percent = 50, .charging = false});
     check(shown.size() == expected.size(), "a removed listener is not called again");
 }
+
+void testJsonParserAndDumps(Checks& check) {
+    using mgl::json::Kind;
+    using mgl::json::parse;
+    using mgl::json::pythonDumps;
+
+    const auto doc = check.present(
+        parse(
+            R"({"a":true,"b":false,"c":null,"n":-12.5e+2,"s":"\"\\\/\n\t\r\b\f\u0041\u00e9\u2603","arr":[1,{},[]]})"),
+        "complex JSON object parses");
+    check(doc.kind() == Kind::Object && doc.at("a") != nullptr && doc.at("missing") == nullptr,
+          "object lookup works");
+    check(!doc.stringAt("a").has_value() && !doc.stringAt("missing").has_value(),
+          "stringAt returns nullopt for non-string or missing key");
+    check(doc.at("arr") != nullptr && doc.at("arr")->at("x") == nullptr,
+          "at on non-object returns nullptr");
+    const auto str = check.present(doc.stringAt("s"), "escaped string parses");
+    check(str.find('\n') != std::string::npos && str.find('\t') != std::string::npos &&
+              str.find('A') != std::string::npos,
+          "string escapes decode");
+
+    const auto dumped = pythonDumps(doc);
+    check(dumped.find(": ") != std::string::npos && dumped.find(", ") != std::string::npos &&
+              dumped.find("\\u00") != std::string::npos,
+          "pythonDumps formats separators and escapes non-ASCII");
+    const auto ctrl_val = mgl::json::Value::makeString(std::string("\x01\"\x7F", 3));
+    check(pythonDumps(ctrl_val) == R"("\u0001\"\u007f")", "control chars dump as \\u00xx");
+    check(parse(dumped).has_value(), "pythonDumps output reparses");
+
+    const std::array<std::string_view, 18> bad_inputs{
+        "",      "{",          "[",       R"({"a"})",  R"({"a":1)",
+        "[1",    R"("unterm)", R"("\q")", R"("\u12")", R"("\u123G")",
+        R"("\)", "tru",        "fals",    "nul",       R"({"a":1} extra)",
+        "{1:2}", R"({"a":})",  "[1,]",
+    };
+    for (const auto bad : bad_inputs) {
+        check(!parse(bad).has_value(), "malformed JSON is rejected");
+    }
+    const std::string too_deep = std::string(130, '[') + std::string(130, ']');
+    check(!parse(too_deep).has_value(), "excessive JSON nesting depth is rejected");
+}
+
+void testStreamExtraAndEdgeCases(Checks& check) {
+    namespace st = mgl::stream;
+    const auto start_app =
+        check.present(mgl::proto::Message::parse(view(st::buildStartApp(3))), "StartApp parses");
+    check(start_app.varint(1) == 3U, "StartApp carries app id");
+
+    const auto sub =
+        check.present(mgl::proto::Message::parse(view(st::buildSubscribe())), "Subscribe parses");
+    check(sub.bytes(1).has_value() && sub.bytes(2).has_value(), "Subscribe carries fields 1 and 2");
+
+    for (const bool bypass : {false, true}) {
+        const auto settings =
+            check.present(mgl::proto::Message::parse(view(st::buildSessionSettings(2, bypass))),
+                          "SessionSettings parses");
+        check(settings.varint(4) == 2U && settings.bytes(3).has_value() &&
+                  settings.bytes(5).has_value(),
+              "SessionSettings carries timers, app type, and overrides");
+    }
+
+    const auto ctrl =
+        check.present(mgl::proto::Message::parse(view(st::buildControlStream(11, st::ActionStart))),
+                      "ControlStream parses");
+    check(ctrl.varint(1) == 11U && ctrl.varint(2) == st::ActionStart, "ControlStream fields");
+
+    mgl::Bytes err_inner;
+    mgl::proto::appendVarintField(err_inner, 1, 7);
+    mgl::Bytes ans_bytes;
+    mgl::proto::appendVarintField(ans_bytes, 1, 55);
+    mgl::proto::appendBytesField(ans_bytes, 2, view(err_inner));
+    const auto ans = check.present(st::parseStreamAnswer(view(ans_bytes)), "StreamAnswer parses");
+    check(ans.nonce == 55U && ans.error == 7U, "StreamAnswer nonce and error parse");
+    const mgl::Bytes bad_pb{0x12, 0x09, 0x01};
+    check(!st::parseStreamAnswer(view(bad_pb)).has_value(), "bad StreamAnswer rejected");
+
+    mgl::Bytes stopped;
+    mgl::proto::appendVarintField(stopped, 2, 5);
+    check(st::parseStreamStopped(view(stopped)) == 5U, "StreamStopped parses reason");
+    check(!st::parseStreamStopped(view(bad_pb)).has_value(), "bad StreamStopped rejected");
+    check(st::stopReasonText(5) == "thermal threshold", "known stop reason text");
+    check(st::stopReasonText(999) == "unknown", "out-of-range stop reason maps to unknown");
+
+    mgl::Bytes health_pos;
+    mgl::proto::appendVarintField(health_pos, 1, 1);
+    mgl::proto::appendVarintField(health_pos, 2, 3);
+    mgl::proto::appendVarintField(health_pos, 3, 20); // zigzag +10
+    const auto hp = check.present(st::parseHealthEvent(view(health_pos)), "positive health parses");
+    check(hp.status == 1U && hp.type == 3U && hp.level == 10, "positive zigzag health level");
+    mgl::Bytes health_neg;
+    mgl::proto::appendVarintField(health_neg, 3, 5); // zigzag -3
+    check(check.present(st::parseHealthEvent(view(health_neg)), "negative health parses").level ==
+              -3,
+          "negative zigzag health level");
+    check(!st::parseHealthEvent(view(bad_pb)).has_value(), "bad HealthEvent rejected");
+
+    mgl::Bytes codec_pb;
+    mgl::proto::appendVarintField(codec_pb, 2, st::CodecVideo);
+    const std::array<std::uint8_t, 2> cdata{0x01, 0x02};
+    mgl::proto::appendBytesField(codec_pb, 3, {cdata.data(), cdata.size()});
+    const auto codec = check.present(st::parseCodecConfig(view(codec_pb)), "CodecConfig parses");
+    check(codec.codec == st::CodecVideo && codec.data.size() == 2, "CodecConfig fields");
+    check(!st::parseCodecConfig(view(bad_pb)).has_value(), "bad CodecConfig rejected");
+    check(!st::parseBatteryState(view(bad_pb)).has_value(), "bad BatteryState rejected");
+    mgl::Bytes bad_inner_bat;
+    mgl::proto::appendBytesField(bad_inner_bat, 1, view(bad_pb));
+    check(!st::parseBatteryState(view(bad_inner_bat)).has_value(),
+          "bad inner BatteryState rejected");
+}
+
+struct BitWriter {
+    mgl::Bytes bytes;
+    std::uint8_t current = 0;
+    unsigned bits_in_byte = 0;
+
+    void putBits(std::uint32_t value, unsigned count) {
+        for (unsigned i = count; i-- > 0;) {
+            const auto next = (static_cast<unsigned>(current) << 1U) | ((value >> i) & 1U);
+            current = static_cast<std::uint8_t>(next);
+            if (++bits_in_byte == 8U) {
+                bytes.push_back(current);
+                current = 0;
+                bits_in_byte = 0;
+            }
+        }
+    }
+
+    void putUe(std::uint32_t value) {
+        const std::uint32_t code = value + 1U;
+        unsigned len = 0;
+        for (std::uint32_t tmp = code; tmp > 1U; tmp >>= 1U) {
+            ++len;
+        }
+        putBits(0, len);
+        putBits(code, len + 1U);
+    }
+
+    void flush() {
+        if (bits_in_byte > 0U) {
+            const auto shifted = static_cast<unsigned>(current) << (8U - bits_in_byte);
+            bytes.push_back(static_cast<std::uint8_t>(shifted));
+            current = 0;
+            bits_in_byte = 0;
+        }
+    }
+};
+
+mgl::Bytes buildTestSps(std::uint32_t sub_layers, std::uint32_t chroma, std::uint32_t width,
+                        std::uint32_t height, bool crop, bool add_epb) {
+    BitWriter writer;
+    writer.putBits(0, 4);          // vps_id
+    writer.putBits(sub_layers, 3); // max_sub_layers_minus1
+    writer.putBits(1, 1);          // temporal_id_nesting
+    for (int i = 0; i < 12; ++i) {
+        writer.putBits(0, 8); // general_profile_tier_level
+    }
+    if (sub_layers > 0) {
+        writer.putBits(1, 1); // sub_layer_profile_present[0]
+        writer.putBits(1, 1); // sub_layer_level_present[0]
+        for (std::uint32_t i = sub_layers; i < 8; ++i) {
+            writer.putBits(0, 2);
+        }
+        for (int i = 0; i < 12; ++i) { // 88 + 8 bits
+            writer.putBits(0, 8);
+        }
+    }
+    writer.putUe(0);      // sps_id
+    writer.putUe(chroma); // chroma_format_idc
+    if (chroma == 3) {
+        writer.putBits(0, 1); // separate_colour_plane_flag
+    }
+    writer.putUe(width);
+    writer.putUe(height);
+    writer.putBits(crop ? 1U : 0U, 1);
+    if (crop) {
+        writer.putUe(4);
+        writer.putUe(4);
+        writer.putUe(2);
+        writer.putUe(2);
+    }
+    writer.flush();
+
+    mgl::Bytes out{0x00, 0x00, 0x00, 0x01, 0x42, 0x01}; // 4-byte start code + SPS NAL header (33)
+    if (add_epb) {
+        int zeros = 0;
+        for (const auto byte : writer.bytes) {
+            if (zeros >= 2 && byte <= 3) {
+                out.push_back(0x03);
+                zeros = 0;
+            }
+            out.push_back(byte);
+            zeros = byte == 0 ? zeros + 1 : 0;
+        }
+    } else {
+        mgl::append(out, view(writer.bytes));
+    }
+    return out;
+}
+
+void testHevcParsing(Checks& check) {
+    // 3-byte start code (non-keyframe NAL 1) + 4-byte start code (IRAP keyframe NAL 19) + short NAL
+    const mgl::Bytes sample{
+        0x00, 0x00, 0x01, 0x02, 0x01, 0xAA, 0x00, 0x00, 0x00,
+        0x01, 0x26, 0x01, 0xBB, 0x00, 0x00, 0x01, 0xFF,
+    };
+    const auto types = mgl::hevc::nalTypes(view(sample));
+    check(types.size() == 2 && types.at(0) == 1 && types.at(1) == 19,
+          "HEVC nalTypes parses 3-byte and 4-byte start codes and skips <2B tail");
+    check(mgl::hevc::hasKeyframe(view(sample)), "NAL 19 detected as keyframe");
+    const mgl::Bytes non_kf{0x00, 0x00, 0x01, 0x02, 0x01};
+    check(!mgl::hevc::hasKeyframe(view(non_kf)), "NAL 1 is not a keyframe");
+    check(!mgl::hevc::spsDimensions(view(non_kf)).has_value(), "no SPS returns nullopt");
+    check(mgl::hevc::nalTypes({}).empty(), "empty buffer yields no NALs");
+
+    const auto sps_plain = buildTestSps(0, 1, 720, 1280, false, false);
+    const auto dim1 = check.present(mgl::hevc::spsDimensions(view(sps_plain)), "plain SPS parses");
+    check(dim1.width == 720U && dim1.height == 1280U, "plain SPS dimensions match");
+
+    const auto sps_crop = buildTestSps(1, 1, 736, 1288, true, true);
+    const auto dim2 =
+        check.present(mgl::hevc::spsDimensions(view(sps_crop)), "cropped sub-layer SPS parses");
+    check(dim2.width == 720U && dim2.height == 1280U, "cropped 4:2:0 SPS dimensions match");
+
+    const auto sps_444 = buildTestSps(0, 3, 640, 480, true, false);
+    const auto dim3 = check.present(mgl::hevc::spsDimensions(view(sps_444)), "4:4:4 SPS parses");
+    check(dim3.width == 632U && dim3.height == 476U, "cropped 4:4:4 SPS dimensions match");
+
+    const auto sps_huge = buildTestSps(0, 1, 20000, 1000, false, false);
+    check(!mgl::hevc::spsDimensions(view(sps_huge)).has_value(), "oversized SPS rejected");
+    const mgl::Bytes sps_zeros{0x00, 0x00, 0x01, 0x42, 0x01, 0x00, 0x00, 0x00};
+    check(!mgl::hevc::spsDimensions(view(sps_zeros)).has_value(), "truncated zero SPS rejected");
+}
+
+void testProtocolEdgeCases(Checks& check) {
+    // SDU edge cases
+    using enum mgl::PrefixStatus;
+    const std::array<std::uint8_t, 1> one_byte{0x40};
+    check(mgl::inspectFramePrefix(one_byte).status == NeedMore, "1-byte prefix needs more");
+    const std::array<std::uint8_t, 2> short_data{0x40, 0x00};
+    check(mgl::inspectFramePrefix(short_data).status == NeedMore, "short DATA prefix needs more");
+    const std::array<std::uint8_t, 2> short_long_cmd{0x80, 0x80};
+    check(mgl::inspectFramePrefix(short_long_cmd, mgl::LinkPhase::Encrypted).status == NeedMore,
+          "short long COMMAND needs more");
+    const std::array<std::uint8_t, 4> huge_cmd{0x80, 0x80, 0x04, 0x01};
+    check(mgl::inspectFramePrefix(huge_cmd, mgl::LinkPhase::Encrypted).status == Invalid,
+          "advertisement > 1024 is invalid");
+
+    // Protobuf fixed32, fixed64, invalid wire type, field 0, 10-byte varint overflow
+    const mgl::Bytes fixed_ok{
+        0x09, 1, 2, 3, 4, 5, 6, 7, 8, // field 1 fixed64
+        0x15, 1, 2, 3, 4,             // field 2 fixed32
+    };
+    check(mgl::proto::Message::parse(view(fixed_ok)).has_value(),
+          "fixed64 and fixed32 skip cleanly");
+    const mgl::Bytes bad_fixed64{0x09, 1, 2, 3};
+    const mgl::Bytes bad_fixed32{0x15, 1, 2};
+    const mgl::Bytes bad_wire_group{0x0B};
+    const mgl::Bytes bad_field_zero{0x00, 0x01};
+    const mgl::Bytes bad_overflow_varint{
+        0x08, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x02,
+    };
+    for (const auto* bad :
+         {&bad_fixed64, &bad_fixed32, &bad_wire_group, &bad_field_zero, &bad_overflow_varint}) {
+        check(!mgl::proto::Message::parse(view(*bad)).has_value(), "invalid protobuf rejected");
+    }
+
+    // DataX error tag, oversized build, truncated extension tags, non-matching pad
+    mgl::datax::Tags err_tags;
+    err_tags.error = mgl::datax::StatusSuccess;
+    const auto err_msg =
+        check.present(mgl::datax::buildMessage(0x8002, err_tags, {}), "err builds");
+    const auto err_hdr = check.present(mgl::datax::parseHeader(view(err_msg)), "err parses");
+    check(err_hdr.has_error && err_hdr.error == mgl::datax::StatusSuccess, "error tag roundtrips");
+    const mgl::Bytes huge_payload(mgl::datax::MaximumPayload + 1, 0x55);
+    const mgl::datax::Tags empty_tags;
+    check(!mgl::datax::buildMessage(0x8002, empty_tags, view(huge_payload)).has_value(),
+          "oversized DataX message rejected");
+    const mgl::Bytes trunc_ext{0x80, 0x08, 0x80, 0x02, 0x01}; // extension bit set, truncated tags
+    check(!mgl::datax::parseHeader(view(trunc_ext)).has_value(), "truncated DataX ext rejected");
+    const mgl::Bytes type_closed{0x80, 0x04, 0x80, 0x02, 0x04, 0x00, 0x00, 0x07};
+    const auto closed_hdr =
+        check.present(mgl::datax::parseHeader(view(type_closed)), "TagTypeClosed parses");
+    check(closed_hdr.closed && closed_hdr.type == 7U, "TagTypeClosed sets closed and type");
+    const mgl::Bytes raw_no_pad{0x01, 0x02, 0xC3};
+    check(mgl::datax::withoutPad(view(raw_no_pad)).size() == 3, "mismatched pad stays intact");
+    check(mgl::datax::withoutPad({}).empty(), "empty withoutPad stays empty");
+
+    // Encoding: base64 all symbol ranges + whitespace, formUrlEncode, queryParameter hex, gzip 0 &
+    // >64K
+    const auto b64_all = mgl::encoding::base64Decode("ab+9/0=\r\n!");
+    check(!b64_all.empty(), "base64Decode handles all alphabet classes and skips noise");
+    const auto form = mgl::encoding::formUrlEncode({{"k 1", "v+1"}, {"k2", "a_b.c-d~"}});
+    check(form == "k+1=v%2B1&k2=a_b.c-d~", "formUrlEncode joins pairs with quotePlus");
+    check(mgl::encoding::queryParameter("https://h/p?code=%61%4A", "code") == "aJ",
+          "queryParameter decodes lowercase and uppercase hex");
+    check(!mgl::encoding::queryParameter("   ", "code").has_value(), "blank query returns nullopt");
+    check(!mgl::encoding::queryParameter("?code=%2", "code").has_value(),
+          "truncated percent escape returns nullopt");
+    const auto gz_empty = mgl::encoding::gzip({});
+    check(gz_empty.size() == 23, "empty gzip has 10B header + 5B block + 8B trailer");
+    const mgl::Bytes big(70'000, 0x42);
+    const auto gz_big = mgl::encoding::gzip(view(big));
+    check(gz_big.size() > 70'020, "multi-block gzip handles >65535 bytes");
+}
 } // namespace
 
 int main() {
@@ -706,6 +1012,10 @@ int main() {
         testPlayoutSharedClock(check);
         testBatteryOverlay(check);
         testBatteryPublisher(check);
+        testJsonParserAndDumps(check);
+        testStreamExtraAndEdgeCases(check);
+        testHevcParsing(check);
+        testProtocolEdgeCases(check);
         std::cout << check.count() << " protocol/datax/protobuf/encoding/stream cases passed\n";
         return EXIT_SUCCESS;
     } catch (const std::exception& error) {

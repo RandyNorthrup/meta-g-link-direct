@@ -4,8 +4,10 @@
 // a provider cannot quietly differ. The vectors are public: FIPS 180-4 SHA-256, RFC 4231 HMAC, NIST
 // SP 800-38A AES-256-CBC and the RFC 6979 A.2.5 P-256 key pair. The glasses themselves check the
 // ECDSA signatures: they accept the owner key only if they verify.
+#include "mgl/airshield.hpp"
 #include "mgl/bytes.hpp"
 #include "mgl/crypto.hpp"
+#include "mgl/protobuf.hpp"
 
 #include <algorithm>
 #include <array>
@@ -180,6 +182,87 @@ void testRandom(Checks& check) {
     const auto text = crypto::randomText("abc", 32);
     check(text.size() == 32 && text.find_first_not_of("abc") == std::string::npos,
           "random text stays in its alphabet");
+    bool empty_refused = false;
+    try {
+        (void)crypto::randomText("", 4);
+    } catch (const crypto::CryptoError&) {
+        empty_refused = true;
+    }
+    check(empty_refused, "randomText refuses empty alphabet");
+    check(!crypto::constantTimeEqual(view(std::vector<std::uint8_t>{1, 2}),
+                                     view(std::vector<std::uint8_t>{1})),
+          "constantTimeEqual rejects length mismatch");
+}
+
+void testAirshieldCryptoAndHandshake(Checks& check) {
+    namespace as = mgl::airshield;
+    const auto left = crypto::EcdhKey::generate();
+    const auto right = crypto::EcdhKey::generate();
+    const auto shared = check.present(left.sharedSecret(mgl::ByteView(right.publicKey())),
+                                      "ECDH shared secret derives");
+    std::array<std::uint8_t, as::ChallengeSize> challenge{};
+    std::array<std::uint8_t, as::SeedSize> seed{};
+    std::array<std::uint8_t, as::IvSize> iv{};
+    crypto::randomBytes(challenge);
+    crypto::randomBytes(seed);
+    crypto::randomBytes(iv);
+
+    const auto keys = as::deriveDirectionKeys(shared, challenge, seed, iv);
+    as::FrameCrypto tx(keys, 42);
+    as::FrameCrypto rx(keys, 42);
+    const std::vector<std::uint8_t> plain{0x10, 0x20, 0x30, 0x40, 0x50};
+    const auto frame1 = tx.seal(view(plain));
+    const auto opened1 = check.present(rx.open(view(frame1), true), "AirShield frame 1 opens");
+    check(opened1 == plain, "AirShield frame 1 plaintext matches");
+
+    const auto frame2 = tx.seal(view(plain));
+    const auto raw_opened2 =
+        check.present(rx.open(view(frame2), false), "frame 2 opens unstripped");
+    check(raw_opened2.size() == 16 && raw_opened2.back() == 0xCB, "unstripped frame keeps pad");
+
+    auto tampered = tx.seal(view(plain));
+    tampered.back() ^= 0x01U;
+    check(!rx.open(view(tampered), true).has_value(), "tampered ciphertext fails MAC");
+    check(!rx.open(mgl::ByteView(tampered).first(10), true).has_value(), "short frame rejected");
+    auto bad_len = tx.seal(view(plain));
+    bad_len.at(as::TagSize) = 5;
+    check(!rx.open(view(bad_len), true).has_value(), "block count length mismatch rejected");
+
+    const auto req = as::encodeRequestEncryption(left.publicKey(), challenge);
+    const auto en = as::encodeEnableEncryption(right.publicKey(), seed, iv, 99);
+    as::PeerHandshake peer;
+    check(as::readHandshakeMessage(as::RequestEncryptionType, view(req), peer) && peer.have_request,
+          "RequestEncryption handshake message parses");
+    check(as::readHandshakeMessage(as::EnableEncryptionType, view(en), peer) && peer.have_enable &&
+              peer.base == 99U,
+          "EnableEncryption handshake message parses");
+    check(!as::readHandshakeMessage(999, view(req), peer), "unknown handshake type rejected");
+    const std::vector<std::uint8_t> bad_proto{0x12, 0x20, 0x01};
+    check(!as::readHandshakeMessage(as::RequestEncryptionType, view(bad_proto), peer),
+          "malformed handshake protobuf rejected");
+    mgl::Bytes short_req;
+    mgl::proto::appendBytesField(short_req, 1, mgl::ByteView(challenge).first(4));
+    check(!as::readHandshakeMessage(as::RequestEncryptionType, view(short_req), peer),
+          "short RequestEncryption key rejected");
+    check(!as::readHandshakeMessage(as::EnableEncryptionType, view(short_req), peer),
+          "short EnableEncryption key rejected");
+
+    auto scope = as::randomUuid();
+    const auto lease = as::randomUuid();
+    check(as::validUuid(scope) && as::validUuid(lease), "randomUuid yields valid v4 UUIDs");
+    const auto end_setup = as::encodeEndLinkSetup(scope, lease);
+    check(mgl::proto::Message::parse(view(end_setup)).has_value(), "EndLinkSetup parses");
+    scope.at(6) = 0x10;
+    check(!as::validUuid(scope), "non-v4 UUID rejected");
+
+    const auto binding = as::channelBinding(challenge, right.publicKey(), seed, left.publicKey());
+    const auto owner = crypto::OwnerKey::generate();
+    const auto trust = as::encodeEnableTrust(owner, binding);
+    const auto parsed_trust =
+        check.present(mgl::proto::Message::parse(view(trust)), "trust parses");
+    check(parsed_trust.bytes(1).has_value() && parsed_trust.bytes(2).has_value() &&
+              parsed_trust.varint(3) == 2U,
+          "EnableTrust carries key hash, signature, and capability");
 }
 } // namespace
 
@@ -191,6 +274,7 @@ int main() {
         testEcdh(check);
         testOwnerKey(check);
         testRandom(check);
+        testAirshieldCryptoAndHandshake(check);
         std::cout << check.count() << " crypto provider cases passed\n";
         return EXIT_SUCCESS;
     } catch (const std::exception& error) {
