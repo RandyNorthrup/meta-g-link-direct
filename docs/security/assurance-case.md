@@ -82,7 +82,7 @@ flowchart LR
 ## 4. Known Gaps and Residual Risks
 
 1. **Glasses trust signature not yet verified:** During the AirShield handshake, the PC proves its owner key to the glasses, but does not yet verify the glasses' certificate/signature back to the PC. Tracked openly in `SECURITY.md` and `README.md`.
-2. **Unsigned release binaries:** Release bundles ship with `.sha256` integrity checksums, not Authenticode or Apple Developer ID notarization signatures.
+2. **No OS binary code-signing or notarization yet:** Release archives ship with `.sha256` checksums, `SHA256SUMS`, keyless Sigstore `cosign` signature bundles (`*.sigstore.json`), and GitHub SLSA build-provenance attestations (`.github/workflows/release-sign.yml`), but individual executables are not yet Authenticode-signed or Apple Developer ID notarized.
 3. **Single-maintainer operational bus factor:** Currently maintained by one human maintainer with an emergency continuity plan documented in `GOVERNANCE.md`.
 
 ---
@@ -97,7 +97,9 @@ flowchart LR
 | **Secrets & Supply Chain** | `gitleaks` (dir + full git history), `osv-scanner`, `npm audit --audit-level=moderate`, `OpenSSF Scorecard`, `Dependabot` (7-day cooldown) | Every push, PR, weekly & local `quality` |
 | **Dynamic Analysis (Sanitizers)** | Clang `ASan + UBSan` (`-fno-sanitize-recover=all`) in CI; MSVC `ASan` locally (`test:asan`) | Every push, PR & local release |
 | **Continuous Fuzzing** | 4 `libFuzzer` + ASan + UBSan harnesses (`tests/fuzz/`) covering SDU, DataX, BufferedTransport, Protobuf, Stream, HEVC, JSON, Encoding, Address, Playout, and Battery | Every push, PR & weekly |
-| **Coverage Measurement** | Clang/LLVM source-based line & branch coverage (`llvm-cov report --show-branch-summary`) on `mgl_protocol` and `mgl_link` | Every push, PR & weekly |
+| **Coverage Measurement** | Clang/LLVM source-based line & branch coverage (`llvm-cov report --show-branch-summary`) on `src/protocol` + `include/mgl` (`98.89%` line / `90.74%` branch; enforced `>= 90% / >= 80%`) | Every push, PR & weekly |
+| **Reproducible Builds** | Bit-for-bit identical Linux native binaries & `.tar.gz` across independent path depths & timestamps (`.github/workflows/reproducible.yml`) | Every push, PR & weekly |
+| **Release Signing & Provenance** | Keyless Sigstore `cosign` (`*.sigstore.json`), `SHA256SUMS`, and GitHub SLSA build-provenance attestations (`.github/workflows/release-sign.yml`) | Every published release |
 | **Fault-Injection Red Drills** | 28 green → red → exact-restoration → green drills (`scripts/Invoke-Project.ps1`, `reports/red-drills.json`) | Changed drills on `quality`; all 28 on `package` |
 
 ---

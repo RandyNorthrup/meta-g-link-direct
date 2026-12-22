@@ -6,6 +6,7 @@ All notable changes are recorded here. The project follows [semantic versioning]
 
 ### Added
 
+- **Full GitHub Wiki and documentation audit**: published the multi-page [GitHub Wiki](https://github.com/RandyNorthrup/meta-g-link-direct/wiki) (mirrored in `docs/wiki/`) with step-by-step platform setup guides, OBS source & overlay walkthroughs with screenshots, architecture/protocol diagrams, CLI diagnostics reference, troubleshooting, certification matrix, and security/OpenSSF documentation; audited and synchronized `README.md`, `PROJECT_BRIEF.md`, `PLAN.md`, `docs/DEVELOPMENT.md`, `reports/CERTIFICATION.md`, `PRIVACY.md`, `GOVERNANCE.md`, `CONTRIBUTING.md`, `SUPPORT.md`, `docs/security/assurance-case.md`, `packaging/README*.txt`, `.github/ISSUE_TEMPLATE/`, `assets/banner.svg`, and `dependencies.lock.json`.
 - **CI/CD security, fuzzing, and coverage workflows on `main`**:
   - Explicit pinned **CodeQL** workflow (`.github/workflows/codeql.yml`) scanning `actions` and `c-cpp` with `security-extended` queries.
   - **OpenSSF Scorecard** workflow (`.github/workflows/scorecard.yml`) publishing supply-chain posture to GitHub Code Scanning and `scorecard.dev`.
@@ -20,6 +21,11 @@ All notable changes are recorded here. The project follows [semantic versioning]
 
 - **Compiler and linker hardening**: added `/GS`, `/guard:cf`, `/DYNAMICBASE`, `/NXCOMPAT`, and `/HIGHENTROPYVA` on Windows non-ASan targets, and `-fstack-protector-strong` plus Linux ELF `-z relro -z now -z noexecstack` on POSIX targets.
 - Tightened top-level `permissions: {}` with minimal documented per-job permissions across every GitHub Actions workflow.
+- Updated development tooling (`jscpd` `5.4.1` → `5.4.3`, `actions/setup-node` `7.1.0` → `7.2.0`).
+
+### Verified
+
+- **Return to Meta AI phone app (Ray-Ban Meta Gen 2):** confirmed straightforward recovery back to the phone after PC ownership — fold both arms closed, hold the top capture button until the interior LED blinks blue (pairing mode), and re-add the glasses in the Meta AI app (takes a couple of minutes).
 
 ## [0.5.2] - 2026-12-21 (beta)
 

@@ -4,7 +4,7 @@ Meta G Link Direct is a local-first OBS Studio plugin. It collects no analytics,
 
 ## Network Activity
 
-- **During one-time setup only:** The setup window (`meta-g-link-setup`) and probe (`meta-g-link-probe`) contact Meta's authentication and hardware-pairing endpoints (`auth.meta.com`, `api.accounts.meta.com`, `ar.graph.meta.com`, `graph.facebook-hardware.com`) over **TLS 1.3** with OS certificate verification to complete your Meta sign-in and transfer the glasses' ownership key to your computer.
+- **During one-time setup only:** The setup window (`meta-g-link-setup`) and probe (`meta-g-link-probe`) contact Meta's authentication and hardware-pairing endpoints (`accounts.meta.com`, `api.accounts.meta.com`, `ar.graph.meta.com`, `graph.facebook-hardware.com`) over **TLS 1.3** with OS certificate verification to complete your Meta sign-in and transfer the glasses' ownership key to your computer.
 - **During streaming and normal OBS use:** The plugin makes **no** Meta or internet network calls. Video and audio flow solely over a local Bluetooth RFCOMM control link and the short-range 2.4 GHz Wi-Fi network created directly by the glasses.
 
 ## Credentials and Local Storage

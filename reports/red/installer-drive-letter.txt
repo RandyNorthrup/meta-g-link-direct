@@ -2,35 +2,35 @@ BASELINE EXIT 0
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 4 tests in 142ms.
+Discovery found 4 tests in 160ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\installer.Tests.ps1'
 Describing Installer locations
-  [+] takes system folders from Windows rather than from drive letters 86ms (60ms|26ms)
-  [+] puts the shared plugin folder in the ProgramData folder that Windows reports 171ms (171ms|1ms)
-  [+] derives the OBS folder from obs64.exe on any drive 6ms (3ms|2ms)
-  [+] reads Steam library folders on other drives 20ms (19ms|0ms)
-Tests completed in 783ms
+  [+] takes system folders from Windows rather than from drive letters 114ms (90ms|23ms)
+  [+] puts the shared plugin folder in the ProgramData folder that Windows reports 160ms (160ms|1ms)
+  [+] derives the OBS folder from obs64.exe on any drive 19ms (2ms|17ms)
+  [+] reads Steam library folders on other drives 22ms (22ms|0ms)
+Tests completed in 841ms
 Tests Passed: 4, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
 
 MUTATED EXIT 1
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 4 tests in 138ms.
+Discovery found 4 tests in 155ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\installer.Tests.ps1'
 Describing Installer locations
-  [-] takes system folders from Windows rather than from drive letters 108ms (85ms|23ms)
+  [-] takes system folders from Windows rather than from drive letters 132ms (107ms|25ms)
    Expected $null or empty, because the installer must not assume a drive letter, but got ''C:\ProgramData''.
    at $literals | Should -BeNullOrEmpty -Because 'the installer must not assume a drive letter', C:\Users\Randy\Coding\meta_g_link_direct\tests\installer.Tests.ps1:30
    at <ScriptBlock>, C:\Users\Randy\Coding\meta_g_link_direct\tests\installer.Tests.ps1:30
-  [+] puts the shared plugin folder in the ProgramData folder that Windows reports 172ms (171ms|1ms)
-  [+] derives the OBS folder from obs64.exe on any drive 4ms (2ms|2ms)
-  [+] reads Steam library folders on other drives 19ms (18ms|0ms)
-Tests completed in 854ms
+  [+] puts the shared plugin folder in the ProgramData folder that Windows reports 166ms (165ms|1ms)
+  [+] derives the OBS folder from obs64.exe on any drive 5ms (1ms|4ms)
+  [+] reads Steam library folders on other drives 20ms (19ms|0ms)
+Tests completed in 900ms
 Tests Passed: 3, Failed: 1, Skipped: 0, Inconclusive: 0, NotRun: 0
 Write-Error: Pester installer tests failed or discovery count changed
 
@@ -38,16 +38,16 @@ RESTORED EXIT 0
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 4 tests in 144ms.
+Discovery found 4 tests in 157ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\installer.Tests.ps1'
 Describing Installer locations
-  [+] takes system folders from Windows rather than from drive letters 84ms (59ms|25ms)
-  [+] puts the shared plugin folder in the ProgramData folder that Windows reports 181ms (180ms|1ms)
-  [+] derives the OBS folder from obs64.exe on any drive 5ms (2ms|3ms)
-  [+] reads Steam library folders on other drives 24ms (23ms|1ms)
-Tests completed in 817ms
+  [+] takes system folders from Windows rather than from drive letters 109ms (85ms|24ms)
+  [+] puts the shared plugin folder in the ProgramData folder that Windows reports 157ms (156ms|1ms)
+  [+] derives the OBS folder from obs64.exe on any drive 18ms (1ms|17ms)
+  [+] reads Steam library folders on other drives 20ms (20ms|1ms)
+Tests completed in 806ms
 Tests Passed: 4, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
 
 RESTORATION SHA256 b782979e52c5b321dcb355ca5eb4c69056dc6d5f2622c1254b11da29c914e436

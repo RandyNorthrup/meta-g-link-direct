@@ -22,4 +22,4 @@ Write-Error: Native command failed (1): npm
 RESTORED EXIT 0
 found 0 vulnerabilities
 
-RESTORATION SHA256 4deb7e5248da52fcdb7385dc9c96f915f841e3509466222990bd7a751770dd16
+RESTORATION SHA256 b2587c06f2caefa98f28bdbdb2acf48dccf6c5cb4dfc3869a17d9560de218c03

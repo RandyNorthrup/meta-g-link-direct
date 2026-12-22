@@ -2,7 +2,7 @@
 
 Meta G Link Direct is a personal open-source project with best-effort support: there is no guaranteed response time.
 
-1. Read the [README](README.md), especially [Troubleshooting](README.md#troubleshooting) and [Known limits](README.md#known-limits).
+1. Read the [**Project Wiki**](https://github.com/RandyNorthrup/meta-g-link-direct/wiki) or the [README](README.md), especially [Troubleshooting](README.md#troubleshooting) and [Known limits](README.md#known-limits).
 2. Check the [certification matrix](reports/CERTIFICATION.md) for known platform and hardware gaps.
 3. Search the [existing issues](https://github.com/RandyNorthrup/meta-g-link-direct/issues?q=is%3Aissue).
 4. If nothing matches, [open a bug report](https://github.com/RandyNorthrup/meta-g-link-direct/issues/new/choose).

@@ -57,7 +57,7 @@ By signing off a commit, you certify the [Developer Certificate of Origin 1.1](h
 Every pull request is reviewed against this checklist before merge:
 
 1. **Focused scope:** One logical change per pull request, with DCO `Signed-off-by:` on every commit.
-2. **All CI checks green:** `Portable parser sanitizers and development-tool security`, `Code quality, SAST, and supply-chain scans`, `Platform builds` (Linux native, Linux Flatpak, macOS Intel, macOS Apple Silicon), `CodeQL`, `Fuzzing`, and `Coverage` must pass with zero new security alerts.
+2. **All CI checks green:** `Portable parser sanitizers and development-tool security`, `Code quality, workflow security, and dependency scans`, `Platform builds` (Linux native, Linux Flatpak, macOS Intel, macOS Apple Silicon), `CodeQL`, `Fuzzing`, `Coverage`, and `Reproducible build` must pass with zero new security alerts.
 3. **Tests and regression proof:** New behavior and failure paths have unit tests; security or gate-relevant changes include or update a red drill where applicable.
 4. **No secret or privacy regressions:** Changes to HTTP, logging, setup, or storage preserve strict redaction and local-only streaming invariants.
 5. **Documentation updated:** Relevant docs (`README.md`, `docs/DEVELOPMENT.md`, `SECURITY.md`, `reports/CERTIFICATION.md`) and `CHANGELOG.md` (*Unreleased*) reflect the change accurately.

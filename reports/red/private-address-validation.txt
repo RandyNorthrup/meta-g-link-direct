@@ -24,13 +24,13 @@ MUTATED EXIT 1
 [13/13] Linking CXX executable mgl-setup-tests.exe
 Test project C:/Users/Randy/Coding/meta_g_link_direct/out/windows
     Start 2: private-address
-1/1 Test #2: private-address ..................***Failed    0.01 sec
+1/1 Test #2: private-address ..................***Failed    0.02 sec
 Malformed/reserved Bluetooth address accepted
 
 
 0% tests passed, 1 tests failed out of 1
 
-Total Test time (real) =   0.02 sec
+Total Test time (real) =   0.04 sec
 
 The following tests FAILED:
 	  2 - private-address (Failed)
@@ -42,8 +42,8 @@ RESTORED EXIT 0
 [2/23] Generating CXX dyndep file CMakeFiles\mgl_protocol.dir\CXX.dd
 [3/13] Building CXX object CMakeFiles\mgl_protocol.dir\src\protocol\address.cpp.obj
 [4/13] Linking CXX static library mgl_protocol.lib
-[5/13] Linking CXX executable meta-g-link-probe.exe
-[6/13] Linking CXX executable meta-g-link-setup.exe
+[5/13] Linking CXX executable meta-g-link-setup.exe
+[6/13] Linking CXX executable meta-g-link-probe.exe
 [7/13] Linking CXX executable mgl-sdu-tests.exe
 [8/13] Linking CXX shared module meta-g-link-direct.dll
 [9/13] Linking CXX executable mgl-address-tests.exe

@@ -9,9 +9,9 @@ The [project brief](PROJECT_BRIEF.md) is authoritative for the product. This pla
 | Milestone | State | Proven | Open |
 |---|---|---|---|
 | M0 · TASK-SETUP | Verified | Native build and quality foundation, portable frame-prefix parser, OBS module ABI test, gate drills | — |
-| M1 · TASK-AUTH | In progress | AirShield session over Bluetooth with trust success; Meta owner change, also from the setup window with the login inside it; DPAPI-sealed identity; Forget | Trust-signature verification (the glasses sign with RSA-4096; the Meta app's check is native code); return-to-phone behaviour |
-| M2 · TASK-MEDIA | In progress | Glasses-hosted 2.4 GHz / 20 MHz link; live 720 × 1280 HEVC at 30 fps; runs of about 179 s and 120 s with no stall; stop/start cycles; optional glasses audio (raw AAC-LC 48 kHz stereo, decoded); stream changes inside one session (720p → 504p → 504p with audio → audio only → 720p, first frame about 0.3 s after each restart); audio only with the camera off; battery report decoded; the glasses encode a true 30 fps but deliver it in bursts; 1080 × 1920 at 30 fps and 360 × 640 at its 24 fps for 3 minutes each, battery 14% and 9% in those 3 minutes | CPU, memory and thermal measurement; a long-run latency percentile; battery drain with audio only; firmware build |
-| M3 · TASK-OBS | In progress | Installed source live in OBS 32.2.2 for two minutes at 30 fps with no render frames skipped by the source; non-blocking start and stop; installer; Wi-Fi adapter choice, including the explicit failure and Bluetooth close for a missing adapter; glasses audio in the OBS mixer (peak −15 dBFS); installed from the ProgramData plugin folder in both layouts; OBS 33.0.0-rc2 installed, loading the new layout, streaming video and audio; installer finds and installs into an OBS on another drive letter; in OBS 33.0.0-rc2: the shared link, the microphone source with the camera off, keep-connected starts, shared settings mirrored to every glasses source, grouped properties, Set up glasses opening and cancelling the window, battery line; quality changes in OBS (720p ↔ 504p in 1.4 s); 0.3.1 paced presentation: 29.6 distinct pictures per second in an OBS recording, up from 12.8, audio playing in both glasses sources; all four quality profiles; the setup window without WebView2; keyboard and screen-reader pass through UI Automation (0.4.0 setup-window fixes); the battery file shown by an OBS text source and the obs-websocket GetBattery request and BatteryChanged event | Walking out of range; the final OBS 33.0 release; the owner-key refusal path; two Wi-Fi adapters at once; high contrast and 150–200% scaling on a display; the full-charge endurance run |
+| M1 · TASK-AUTH | In progress | AirShield session over Bluetooth with trust success; Meta owner change, also from the setup window with the login inside it (TLS 1.3 verified on Gen 2 in 0.5.2); DPAPI-sealed identity; Forget; return-to-phone recovery on Gen 2 (fold arms, hold capture button until blue LED, re-add in Meta AI phone app in ~2 min) | Trust-signature verification (the glasses sign with RSA-4096; the Meta app's check is native code) |
+| M2 · TASK-MEDIA | In progress | Glasses-hosted 2.4 GHz / 20 MHz link; live 720 × 1280 HEVC at 30 fps; runs of about 179 s and 120 s with no stall; stop/start cycles; optional glasses audio (raw AAC-LC 48 kHz stereo, decoded); stream changes inside one session (720p → 504p → 504p with audio → audio only → 720p, first frame about 0.3 s after each restart); audio only with the camera off (~1.5%/min battery on Windows); battery report decoded; firmware 20.3.6 recorded; the glasses encode a true 30 fps but deliver it in bursts; 1080 × 1920 at 30 fps and 360 × 640 at its 24 fps for 3 minutes each, battery 14% and 9% in those 3 minutes | CPU, memory and thermal measurement; a long-run latency percentile; whether firmware 20.3.6 is the latest |
+| M3 · TASK-OBS | In progress | Installed source live in OBS 32.2.2 and OBS 33.0.1 for two minutes at 30 fps with no render frames skipped by the source; non-blocking start and stop; installer; Wi-Fi adapter choice (two adapters tested with the other idle, plus explicit missing-adapter error and Bluetooth close); glasses audio in the OBS mixer (peak −15 dBFS); installed from the ProgramData plugin folder in both layouts; OBS 33.0.0-rc2 and 33.0.1 loading the new layout, streaming video and audio; installer finds and installs into an OBS on another drive letter; shared link, microphone source with the camera off, keep-connected starts, shared settings mirrored to every glasses source, grouped properties, Set up glasses opening and cancelling the window, battery line; quality changes in OBS (720p ↔ 504p in 1.2–1.4 s); 0.3.1 paced presentation: 29.6 distinct pictures per second in an OBS recording, up from 12.8, audio playing in both glasses sources; all four quality profiles; the setup window without WebView2; keyboard and screen-reader pass through UI Automation (0.4.0 setup-window fixes); the battery file shown by an OBS text source and the obs-websocket GetBattery request and BatteryChanged event | Walking out of range; the owner-key refusal path; two Wi-Fi adapters online simultaneously; high contrast and 150–200% scaling on a display; the full-charge endurance run |
 
 | M4 · Cross-platform | In progress | Linux (native OBS 33.0.0, Flatpak OBS 33.0.1) and macOS (Intel, OBS 33.0.1) on the glasses: video, quality changes, audio, battery, return to the home network; Windows re-verified after the source move ([matrix](reports/CERTIFICATION.md), [report](reports/CROSS_PLATFORM_VERIFICATION.md)) | Apple Silicon on the glasses; a full login through the GTK and macOS setup windows; accessibility on Linux and macOS; clang-tidy on the POSIX sources in the gate; OBS 32 on Linux and macOS; keep-connected on Linux and macOS; why the glasses sometimes stop answering |
 
@@ -62,15 +62,15 @@ Detailed logs belong under `reports/` (indexed in `reports/README.md`). Requirem
 
 Per platform, see [`reports/CERTIFICATION.md`](reports/CERTIFICATION.md). Reconnection after walking out of range (a lost media session recovered in 21.5 s); trust-signature verification; a long-run latency percentile (single readings 0.36–0.45 s), CPU, memory and thermal measurement; long-run audio; a long stream without stray messages after the frame-boundary fix; an automated check for the audio-track repair (OBS loading only); a full-charge reading for audio only (about 1.5% a minute in short runs; with video: 14% in 3 minutes at 1080 × 1920, 9% at 360 × 640, 3–5% a minute at 720 × 1280); high contrast and 150–200% scaling on a real display, a full keyboard walk of the OBS properties and Narrator by ear (the UI Automation pass is done); a Stream Deck plugin reading the battery file; whether firmware 20.3.6 is the latest; the full-charge endurance run; and, parked (D23), the Bluetooth control link's messages and the status messages' fields for button and wear events, and the Bluetooth audio delay through the glasses' speakers. While streaming, the PC's Wi-Fi adapter has no internet (brief D15).
 
-Deferred: code signing, notarization and provenance, a published SBOM and native advisory assessment, Windows jobs in hosted CI, and other glasses generations.
+Deferred: OS code signing (Authenticode) and Apple notarization, a published SBOM and native C/C++ advisory assessment, Windows jobs in hosted CI, and other glasses generations (Gen 3 testing open in #4). Keyless Sigstore archive signing and GitHub SLSA provenance attestations shipped via `.github/workflows/release-sign.yml` for `v0.5.2`.
 
 ## Analysis decisions
 
 - Both languages build with MSVC because CMake rejects a mixed clang-cl/MSVC project and OBS's `util_uint64.h` needs `_udiv128`, which clang-cl does not implement ([LLVM issue 59168](https://github.com/llvm/llvm-project/issues/59168)). No compiler macro is spoofed and no private OBS declaration is introduced.
-- clang-tidy disables only `llvm-prefer-static-over-anonymous-namespace`, which contradicts the retained `misc-use-anonymous-namespace`. Line-scoped `misc-include-cleaner` annotations cover C++/WinRT projection headers that LLVM 22 cannot map back to the public SDK (in `src/windows/discovery.cpp` and `src/windows/classic.cpp`). Line-scoped cast annotations cover exact-signature `GetProcAddress` conversions in `tests/module_tests.cpp` and each unavoidable C ABI cast at a Windows API boundary. Revisit when the SDK or LLVM changes.
+- clang-tidy disables only `llvm-prefer-static-over-anonymous-namespace`, which contradicts the retained `misc-use-anonymous-namespace`. Line-scoped `misc-include-cleaner` annotations cover C++/WinRT projection headers that LLVM 23.1.3 cannot map back to the public SDK (in `src/windows/discovery.cpp` and `src/windows/classic.cpp`). Line-scoped cast annotations cover exact-signature `GetProcAddress` conversions in `tests/module_tests.cpp` and each unavoidable C ABI cast at a Windows API boundary. Revisit when the SDK or LLVM changes.
 - Cppcheck runs on an analysis copy of the compilation database with MSVC `-external:I` paths normalized and the compiler builtins added. `.cppcheck-obs.cfg` models the eleven entry points OBS loads dynamically (eight module functions and three locale functions). Only `missingIncludeSystem` notices, findings under `.deps/` and four inline `constParameterCallback` findings in `src/plugin/source.c` are suppressed; those four are OBS callbacks (`obs_source_info` and `obs_property_clicked_t`) whose `void *data` parameter type OBS fixes. Owned header and unused-function findings fail.
 - The first synthetic secret canary used the wrong alphabet; its miss is preserved in `reports/red-secret-canary-initial.txt` and the generator was corrected without changing scanner rules.
-- GitHub Actions runs portable ASan + UBSan tests (`quality.yml`), explicit CodeQL `actions` + `c-cpp` (`security-extended`, `codeql.yml`), OpenSSF Scorecard (`scorecard.yml`), 4 `libFuzzer` + ASan + UBSan harnesses (`fuzz.yml`), LLVM line & branch coverage (`coverage.yml`), and pinned `actionlint`/`zizmor`/`osv-scanner`/`gitleaks`/`npm audit`/`jscpd`/`clang-format` checks on `main` and pull requests; Windows ASan runs locally (`test:asan`). TSan is not established.
+- GitHub Actions runs portable ASan + UBSan tests (`quality.yml`), cross-platform Linux/macOS builds (`platforms.yml`), explicit CodeQL `actions` + `c-cpp` (`security-extended`, `codeql.yml`), OpenSSF Scorecard (`scorecard.yml`), 4 `libFuzzer` + ASan + UBSan harnesses (`fuzz.yml`), LLVM line & branch coverage (`coverage.yml`, `98.89%` line / `90.74%` branch, enforced `>= 90% / >= 80%`), bit-for-bit reproducible Linux native build verification (`reproducible.yml`), automatic keyless Sigstore release signing and SLSA provenance (`release-sign.yml`), and pinned `actionlint`/`zizmor`/`osv-scanner`/`gitleaks`/`npm audit`/`jscpd`/`clang-format`/SPDX checks on `main` and pull requests; Windows ASan runs locally (`test:asan`). TSan is not established.
 - OSV and npm audit cover the locked npm development packages only. The pinned native OBS archives have integrity and version evidence, not an advisory assessment.
 
 ## Ledger
@@ -80,14 +80,14 @@ Deferred: code signing, notarization and provenance, a published SBOM and native
   "schema_version": 1,
   "work": {
     "id": "MGL-DIRECT",
-    "title": "Direct Gen 2 glasses source for personal Windows OBS use",
-    "scope_revision": 3,
+    "title": "Direct Gen 2 glasses source for OBS Studio (Windows, Linux, macOS)",
+    "scope_revision": 8,
     "brief": "PROJECT_BRIEF.md",
     "brief_reason": null,
     "rules": [
       {
         "path": "AGENTS.md",
-        "revision": "2"
+        "revision": "8"
       }
     ],
     "inputs": [
@@ -99,7 +99,7 @@ Deferred: code signing, notarization and provenance, a published SBOM and native
       "tools": {
         "python": "3.14.0",
         "cmake": "3.31.3",
-        "llvm": "22.1.1",
+        "llvm": "23.1.3",
         "powershell": "7.6.6",
         "gitleaks": "8.30.1",
         "node": "24.20.0",
@@ -110,7 +110,7 @@ Deferred: code signing, notarization and provenance, a published SBOM and native
         "osv_scanner": "2.6.0",
         "pester": "5.7.1",
         "psscriptanalyzer": "1.25.0",
-        "jscpd": "5.4.1",
+        "jscpd": "5.4.3",
         "precommit": "4.5.1",
         "msvc": "19.44.35222.0",
         "cppcheck": "2.22.0"

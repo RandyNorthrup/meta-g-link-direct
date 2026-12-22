@@ -1,27 +1,15 @@
 BASELINE EXIT 0
-[1/23] Scanning C:\Users\Randy\Coding\meta_g_link_direct\src\protocol\address.cpp for CXX dependencies
-[2/23] Generating CXX dyndep file CMakeFiles\mgl_protocol.dir\CXX.dd
-[3/13] Building CXX object CMakeFiles\mgl_protocol.dir\src\protocol\address.cpp.obj
-[4/13] Linking CXX static library mgl_protocol.lib
-[5/13] Linking CXX executable meta-g-link-setup.exe
-[6/13] Linking CXX executable meta-g-link-probe.exe
-[7/13] Linking CXX executable mgl-sdu-tests.exe
-[8/13] Linking CXX shared module meta-g-link-direct.dll
-[9/13] Linking CXX executable mgl-address-tests.exe
-[10/13] Linking CXX executable mgl-protocol-tests.exe
-[11/13] Linking CXX executable mgl-transport-tests.exe
-[12/13] Linking CXX executable mgl-crypto-tests.exe
-[13/13] Linking CXX executable mgl-setup-tests.exe
+ninja: no work to do.
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 1 tests in 197ms.
+Discovery found 1 tests in 248ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\live.Tests.ps1'
 Describing Explicit live Classic service lookup
-  [+] queries available Classic peers without pairing or connecting 28.47s (28.42s|49ms)
-Tests completed in 29.36s
+  [+] queries available Classic peers without pairing or connecting 27.96s (27.91s|50ms)
+Tests completed in 28.62s
 Tests Passed: 1, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
 
 MUTATED EXIT 1
@@ -37,16 +25,16 @@ MUTATED EXIT 1
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 1 tests in 212ms.
+Discovery found 1 tests in 223ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\live.Tests.ps1'
 Describing Explicit live Classic service lookup
-  [-] queries available Classic peers without pairing or connecting 20.77s (20.74s|28ms)
+  [-] queries available Classic peers without pairing or connecting 20.68s (20.65s|28ms)
    Expected the actual value to be greater than 0, because Live discovery must query available Classic peers, but got 0.
    at $report.uncached_peer_queries | Should -BeGreaterThan 0 -Because 'Live discovery must query available Classic peers', C:\Users\Randy\Coding\meta_g_link_direct\tests\live.Tests.ps1:23
    at <ScriptBlock>, C:\Users\Randy\Coding\meta_g_link_direct\tests\live.Tests.ps1:23
-Tests completed in 21.45s
+Tests completed in 21.25s
 Tests Passed: 0, Failed: 1, Skipped: 0, Inconclusive: 0, NotRun: 0
 Write-Error: Pester live SDP tests failed or discovery count changed
 
@@ -63,13 +51,13 @@ RESTORED EXIT 0
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 1 tests in 525ms.
+Discovery found 1 tests in 166ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\live.Tests.ps1'
 Describing Explicit live Classic service lookup
-  [+] queries available Classic peers without pairing or connecting 28.54s (28.46s|79ms)
-Tests completed in 29.96s
+  [+] queries available Classic peers without pairing or connecting 27.26s (27.24s|27ms)
+Tests completed in 27.89s
 Tests Passed: 1, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
 
 RESTORATION SHA256 90ee51fa6b9a614621793b2ee1afe79d7c12fc3e29741ad6891a9ac606fe1d73

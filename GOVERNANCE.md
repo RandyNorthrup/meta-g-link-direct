@@ -25,7 +25,7 @@ Maintainers hold write access to the repository, review and merge pull requests,
 
 ## Code Review and Branch Protection Policy
 
-- The `main` branch is protected against deletion and force pushes and requires passing CI checks (`Portable parser sanitizers and development-tool security`, `Code quality, SAST, and supply-chain scans`, `Platform builds`, `CodeQL`, `Fuzzing`, and `Coverage`) and zero new CodeQL alerts.
+- The `main` branch is protected against deletion and force pushes and requires passing CI checks (`Portable parser sanitizers and development-tool security`, `Code quality, workflow security, and dependency scans`, `Platform builds`, `CodeQL`, `Fuzzing`, and `Coverage`) and zero new CodeQL alerts.
 - Release tags (`v*`) are protected against deletion, mutation, and force updates by the `Protect release tags` GitHub ruleset.
 - Every external pull request requires at least one maintainer review before merge and follows the review standards in [CONTRIBUTING.md](CONTRIBUTING.md#pull-request-and-code-review-standards).
 - Once two or more independent active maintainers are onboarded, two-person review (non-author approval) is enforced on all non-emergency pull requests into `main` to satisfy OpenSSF Best Practices Gold `two_person_review`.
@@ -42,5 +42,5 @@ Meta G Link Direct is currently maintained by a single maintainer. To support lo
 ## Release and Versioning Policy
 
 - Meta G Link Direct follows [Semantic Versioning 2.0.0](https://semver.org/). Releases below `1.0.0` are labeled `beta` in their title and release notes.
-- Every release passes the full local Windows `package` release gate (including all 28 fault-injection red drills) and all cross-platform CI builds (`Linux native`, `Linux Flatpak`, `macOS Intel`, `macOS Apple Silicon`), updates `CMakeLists.txt`, `CHANGELOG.md`, and `reports/CERTIFICATION.md`, and publishes every platform bundle with a matching `.sha256` checksum file.
+- Every release passes the full local Windows `package` release gate (including all 28 fault-injection red drills) and all cross-platform CI builds (`Linux native`, `Linux Flatpak`, `macOS Intel`, `macOS Apple Silicon`), updates `CMakeLists.txt`, `CHANGELOG.md`, and `reports/CERTIFICATION.md`, and publishes every platform bundle with a matching `.sha256` checksum file, `SHA256SUMS`, keyless Sigstore `*.sigstore.json` bundles, and GitHub SLSA build-provenance attestations.
 - Hardware verification claims are tracked per platform and per glasses generation in [reports/CERTIFICATION.md](reports/CERTIFICATION.md); software checks and single-platform runs are never reported as cross-platform or multi-generation certification.

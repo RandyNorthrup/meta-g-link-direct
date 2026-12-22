@@ -2,7 +2,7 @@ BASELINE EXIT 0
 Scanning dir .
 Starting filesystem walk for root: C:\
 Scanned C:\Users\Randy\Coding\meta_g_link_direct\package-lock.json file and found 9 packages
-End status: 302 dirs visited, 1833 inodes visited, 1 Extract calls, 32.7515ms elapsed, 32.7515ms wall time
+End status: 306 dirs visited, 1905 inodes visited, 1 Extract calls, 96.307ms elapsed, 96.307ms wall time
 
 No issues found
 
@@ -10,7 +10,7 @@ MUTATED EXIT 1
 Scanning dir .
 Starting filesystem walk for root: C:\
 Scanned C:\Users\Randy\Coding\meta_g_link_direct\package-lock.json file and found 10 packages
-End status: 302 dirs visited, 1833 inodes visited, 1 Extract calls, 34.3716ms elapsed, 34.3716ms wall time
+End status: 306 dirs visited, 1905 inodes visited, 1 Extract calls, 44.081ms elapsed, 44.081ms wall time
 
 Total 1 package affected by 4 known vulnerabilities (0 Critical, 2 High, 2 Medium, 0 Low, 0 Unknown) from 1 ecosystem.
 4 vulnerabilities can be fixed.
@@ -29,8 +29,8 @@ RESTORED EXIT 0
 Scanning dir .
 Starting filesystem walk for root: C:\
 Scanned C:\Users\Randy\Coding\meta_g_link_direct\package-lock.json file and found 9 packages
-End status: 302 dirs visited, 1833 inodes visited, 1 Extract calls, 38.4372ms elapsed, 38.4372ms wall time
+End status: 306 dirs visited, 1905 inodes visited, 1 Extract calls, 47.6836ms elapsed, 47.6836ms wall time
 
 No issues found
 
-RESTORATION SHA256 4deb7e5248da52fcdb7385dc9c96f915f841e3509466222990bd7a751770dd16
+RESTORATION SHA256 b2587c06f2caefa98f28bdbdb2acf48dccf6c5cb4dfc3869a17d9560de218c03

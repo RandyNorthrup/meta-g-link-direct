@@ -53,4 +53,4 @@ RESTORED EXIT 0
  INFO audit: zizmor: 🌈 completed C:\Users\Randy\Coding\meta_g_link_direct\.github\workflows\scorecard.yml
 No findings to report. Good job!
 
-RESTORATION SHA256 4c3e32ab73992ed291a464210bc4f412f251a9c6d545dfd5440e7b637a067298
+RESTORATION SHA256 b6b44fd25443d3434c24febb3388f3bed335813b9a1eddd0ba70c057f0a8a0d8

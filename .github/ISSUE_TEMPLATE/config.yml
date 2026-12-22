@@ -1,8 +1,11 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Setup guide
+  - name: Full Wiki and guides
+    url: https://github.com/RandyNorthrup/meta-g-link-direct/wiki
+    about: Step-by-step setup for Windows, Linux and macOS, OBS controls, overlays, CLI reference and troubleshooting.
+  - name: Quick start (README)
     url: https://github.com/RandyNorthrup/meta-g-link-direct#readme
-    about: Pairing, install, setup and troubleshooting steps.
+    about: Overview, install summary and known limits.
   - name: Report a security problem
     url: https://github.com/RandyNorthrup/meta-g-link-direct/security/advisories/new
     about: Report vulnerabilities privately, not in a public issue.

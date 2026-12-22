@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/RandyNorthrup/meta-g-link-direct/releases"><img alt="Release" src="https://img.shields.io/github/v/release/RandyNorthrup/meta-g-link-direct?include_prereleases&label=release&color=22d3ee"></a>
+  <a href="https://github.com/RandyNorthrup/meta-g-link-direct/wiki"><img alt="Wiki" src="https://img.shields.io/badge/wiki-full%20docs-38bdf8"></a>
   <a href="https://github.com/RandyNorthrup/meta-g-link-direct/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/RandyNorthrup/meta-g-link-direct/total?label=downloads&color=34d399"></a>
   <a href="https://github.com/RandyNorthrup/meta-g-link-direct/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/RandyNorthrup/meta-g-link-direct?style=flat&label=stars&color=fbbf24"></a>
   <a href="https://github.com/RandyNorthrup/meta-g-link-direct/actions/workflows/quality.yml"><img alt="Checks" src="https://img.shields.io/github/actions/workflow/status/RandyNorthrup/meta-g-link-direct/quality.yml?branch=main&label=checks"></a>
@@ -17,6 +18,8 @@
 </p>
 
 Use your **Ray-Ban Meta (Gen 2)** glasses as a first-person camera and microphone in **OBS Studio** on Windows, Linux and macOS. Video and audio come straight from the glasses over a short-range Wi-Fi network that the glasses create for your computer. No phone, no companion app, and no router or hotspot setup.
+
+> **Full documentation with screenshots, architecture diagrams, CLI reference and troubleshooting:** [**Project Wiki**](https://github.com/RandyNorthrup/meta-g-link-direct/wiki).
 
 <p align="center">
   <img src="assets/glasses-demo.webp" alt="First-person video from the glasses in OBS at 30 fps: hands typing and waving in front of a curved monitor and a laptop" width="300"><br>
@@ -55,7 +58,7 @@ Use your **Ray-Ban Meta (Gen 2)** glasses as a first-person camera and microphon
 
 ## Before you start
 
-- **Ownership moves to this computer.** The glasses accept one owner. After setup, the Meta AI phone app can't use them until you remove and add them again in Meta AI. That return trip hasn't been tested by this project yet.
+- **Ownership moves to this computer.** The glasses accept one owner. After setup, the Meta AI phone app can't use them until you return them to your phone (verified on Gen 2: turn phone Bluetooth back on, fold both arms closed, hold the capture button on top until the interior light blinks blue, and add them again in the Meta AI app — takes a couple of minutes).
 - **One computer at a time.** Setting the glasses up on another computer takes them away from this one.
 - **Turn off your phone's Bluetooth** during setup and use, so the glasses don't connect to it. Disconnect them from other computers too: when their Bluetooth is full they refuse a new connection.
 
@@ -92,10 +95,11 @@ If the glasses don't show up:
 
 That folder holds the plugin in both layouts OBS uses. OBS 33 and later load the flat `meta-g-link-direct.dll`; OBS 32 loads `bin\64bit\meta-g-link-direct.dll`; OBS 33 skips the second copy. So upgrading OBS needs no reinstall, and OBS 32 and 33 can share a PC. Copies left by 0.1.0 in the old `obs-plugins` folder, which OBS 34 stops loading, are removed.
 
-Optional: check the download against the `.sha256` file from the same release:
+Optional: verify the download against the `.sha256` file or cryptographic Sigstore / SLSA provenance attestation from the same release (see [SECURITY.md](SECURITY.md#verifying-official-releases)):
 
 ```powershell
 Get-FileHash .\meta-g-link-direct-<version>-windows-x64.zip -Algorithm SHA256
+gh attestation verify .\meta-g-link-direct-<version>-windows-x64.zip --repo RandyNorthrup/meta-g-link-direct
 ```
 
 ## 3 · Make this PC the owner (one time)
@@ -117,7 +121,7 @@ The window shows the login with Microsoft Edge WebView2, which is part of Window
 ## Linux and macOS
 
 1. **Pair the glasses** in your system's Bluetooth settings, in pairing mode as in [step 1](#1--pair-the-glasses-with-your-pc). On Linux, `bluetoothctl` works too: `scan on`, `pair <address>`, `trust <address>`.
-2. **Download** `meta-g-link-direct-<version>-linux-x86_64.tar.gz` or `-macos-x86_64.tar.gz` (Intel), or `-macos-arm64.tar.gz` (Apple Silicon, untested on glasses), from [**Releases**](https://github.com/RandyNorthrup/meta-g-link-direct/releases). Check it with `shasum -a 256 --check` against the `.sha256` file, and unpack it.
+2. **Download** `meta-g-link-direct-<version>-linux-x86_64.tar.gz` or `-macos-x86_64.tar.gz` (Intel), or `-macos-arm64.tar.gz` (Apple Silicon, untested on glasses), from [**Releases**](https://github.com/RandyNorthrup/meta-g-link-direct/releases). Verify it with `shasum -a 256 --check` against the `.sha256` file (and optionally `gh attestation verify` or `cosign verify-blob`; see [SECURITY.md](SECURITY.md#verifying-official-releases)), then unpack it.
 3. **Close OBS and run `./install.sh`** in the unpacked folder. It copies only this plugin's files.
 4. **Make this computer the owner**: run `./install.sh --setup`, or select **Set up glasses…** in a glasses source's properties in OBS. Log in to Meta in that window; it finishes by itself.
 
@@ -242,7 +246,7 @@ The OBS log (*Help → Log Files*) lists each connection step under `[meta-g-lin
 | The setup window says it can't show the Meta login | Microsoft Edge WebView2 is missing or broken. Use the window's browser option, or install the WebView2 Runtime from Microsoft and open the setup again. |
 | *This computer could not join the glasses' Wi-Fi network* | Make sure Wi-Fi is on and airplane mode is off. "No Wi-Fi adapter is available" means the system sees no Wi-Fi adapter; "the Wi-Fi adapter chosen in the source properties is not available" means the selected adapter is unplugged, so plug it back in or pick another in **Wi-Fi adapter**. |
 | *The glasses did not start their Wi-Fi network* | Their Wi-Fi may still be busy with an earlier session. The source retries; if it keeps failing, power-cycle the glasses. |
-| Internet drops while the camera runs | The camera's Wi-Fi adapter is on the glasses' network (see [What you need](#what-you-need)). Use Ethernet, or try a second Wi-Fi adapter chosen in **Wi-Fi adapter** (untested). |
+| Internet drops while the camera runs | The camera's Wi-Fi adapter is on the glasses' network (see [What you need](#what-you-need)). Use Ethernet, or pick a second Wi-Fi adapter in **Wi-Fi adapter** (on Windows, each of two adapters carried the stream with the other idle; streaming online simultaneously on the second adapter hasn't been tested yet). |
 | *Waiting* | An earlier connection to the glasses in this OBS is still closing. The source continues on its own when it has. |
 | Glasses audio moves the mixer meter but is missing from recordings or the stream | Check the source's tracks: *Edit → Advanced Audio Properties → Tracks*. 0.3.2 turns them on once for camera sources created with 0.1.0, which OBS had saved with every track off. |
 | Internet stays off while OBS is open | *Keep connected while OBS is open* is on, so the Wi-Fi adapter stays on the glasses' network. Turn it off, or give the glasses a second adapter. |
@@ -259,11 +263,11 @@ On Linux the tool is `~/.local/share/MetaGLinkDirect/bin/meta-g-link-probe`, and
 ## Privacy and security
 
 - The owner key and any imported Meta app tokens are sealed for your account: with Windows DPAPI in `%LOCALAPPDATA%\MetaGLinkDirect`, in your desktop's Secret Service on Linux (for the OBS Flatpak, in the app's own file, encrypted through the desktop's Secret portal), and in your login keychain on macOS. Nothing prints or logs them. There is no fallback to a plain file.
-- Meta is contacted only during setup: the login and the ownership exchange. Streaming makes no Meta or internet call.
+- Meta is contacted only during setup: the login and the ownership exchange, over **TLS 1.3 minimum** with OS certificate validation. Streaming makes no Meta or internet call.
 - The setup window shows Meta's own login page in a private session (WebView2, WebKitGTK or WebKit) and deletes that session's browser data when it closes. Your password goes only to Meta. The window reads only the one-time login code that Meta returns at the end, and uses it for the ownership exchange.
 - The glasses' Wi-Fi network gets a new random 20-character password for every session, and a new random name except on macOS. The password reaches the macOS helper over a private socket.
 - The glasses' microphones are used only while a live source asks for them: the microphone source, or a camera source with *Include the glasses' microphones* turned on.
-- No telemetry, update checks or recordings. OBS's own recording stays under your control. Logs contain status lines only: no payloads, addresses or credentials.
+- No telemetry, update checks or recordings. OBS's own recording stays under your control. Logs and setup errors contain status lines, byte lengths and sanitized headers only (`Proxy-Status` client-IP parameters such as `e_clientaddr` are stripped): no payloads, addresses or credentials. See [PRIVACY.md](PRIVACY.md) and the [security assurance case](docs/security/assurance-case.md).
 - Meta G Link Helper's Location permission is used only to see the network's name; it never asks for your position.
 - The battery file and the obs-websocket battery request stay on this computer. obs-websocket's own settings, including its password, decide who can connect.
 - The setup window and setup tool have the Meta AI app's two public client tokens built in. They identify the app, not a person, and were already public.
@@ -272,7 +276,7 @@ On Linux the tool is `~/.local/share/MetaGLinkDirect/bin/meta-g-link-probe`, and
 
 - **Uninstall**: on Windows, close OBS and double-click `Uninstall.cmd`; on Linux and macOS, run `./install.sh --uninstall`. This removes the plugin and the setup tool and keeps the stored identity. On Windows it still removes the setup tool if OBS is already gone. On Linux it also takes back the OBS Flatpak access the install gave.
 - **Forget the glasses**: in any glasses source's properties, tick the confirmation and select **Forget these glasses**. On Windows without OBS, run `& "$env:LOCALAPPDATA\MetaGLinkDirect\bin\meta-g-link-probe.exe" --forget`; after uninstalling, delete `%LOCALAPPDATA%\MetaGLinkDirect`.
-- **Give the glasses back to the phone**: in Meta AI, remove the glasses and add them again (not yet tested by this project).
+- **Give the glasses back to the phone** *(verified on Gen 2)*: turn Bluetooth back on on your phone, fold both arms of the glasses closed, hold the capture button on top until the interior light blinks **blue** (pairing mode), then add them again in the Meta AI phone app (takes a couple of minutes).
 
 ## Build from source
 
@@ -280,9 +284,10 @@ See [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) for the toolchain, build commands
 
 ## Help and contributing
 
+- **Full documentation**: read the [**Project Wiki**](https://github.com/RandyNorthrup/meta-g-link-direct/wiki) for step-by-step platform guides, OBS settings, battery overlays, CLI diagnostics, protocol details and troubleshooting.
 - **Questions and bugs**: [open an issue](https://github.com/RandyNorthrup/meta-g-link-direct/issues/new/choose). [SUPPORT.md](SUPPORT.md) lists what to include and what never to paste.
-- **Security problems**: report them privately, as described in [SECURITY.md](SECURITY.md), not in a public issue.
-- **Contributing**: see [CONTRIBUTING.md](CONTRIBUTING.md). Reports from other computers, Apple Silicon Macs, Linux distributions, adapters and glasses firmware are especially useful.
+- **Security and privacy**: report security problems privately through [SECURITY.md](SECURITY.md), not in a public issue. See [PRIVACY.md](PRIVACY.md), the [security assurance case](docs/security/assurance-case.md) and the [OpenSSF Best Practices ledger](docs/security/openssf-best-practices.md).
+- **Contributing and governance**: see [CONTRIBUTING.md](CONTRIBUTING.md), [GOVERNANCE.md](GOVERNANCE.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). Reports from other computers, Ray-Ban Meta Gen 3 ([#4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4)), Apple Silicon Macs, Linux distributions, adapters and glasses firmware are especially useful.
 
 ## Support this project
 

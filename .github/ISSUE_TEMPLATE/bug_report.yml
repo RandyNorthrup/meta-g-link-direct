@@ -1,11 +1,11 @@
 name: Bug report
-description: Something doesn't work as the README describes.
+description: Something doesn't work as the README or Wiki describes.
 labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting. **Never paste** Bluetooth or network addresses, Wi-Fi passwords, Meta login links or codes, tokens, or the contents of `%LOCALAPPDATA%\MetaGLinkDirect`. Plugin log lines (`[meta-g-link-direct] ...`) contain status only and are safe to share.
+        Thanks for reporting. **Never paste** Bluetooth or network addresses, Wi-Fi names or passwords, Meta login links or codes, tokens, or anything from your stored identity (`%LOCALAPPDATA%\MetaGLinkDirect`, Linux Secret Service, or macOS Keychain). Plugin log lines (`[meta-g-link-direct] ...`) contain status only and are safe to share.
   - type: textarea
     id: what
     attributes:
@@ -17,31 +17,38 @@ body:
     id: version
     attributes:
       label: Plugin version
-      placeholder: "0.1.0"
+      placeholder: "0.5.2"
     validations:
       required: true
   - type: input
     id: environment
     attributes:
-      label: Windows and OBS versions
-      placeholder: "Windows 11 24H2 (build 26100), OBS 32.2.2"
+      label: Operating system and OBS version
+      description: Include whether OBS is installed, portable, Steam, Linux native, Linux Flatpak, or macOS Intel/Apple Silicon.
+      placeholder: "Windows 11 24H2 (build 26200), OBS 33.0.1 / Ubuntu 26.04 Flatpak / macOS 15 Intel"
     validations:
       required: true
+  - type: input
+    id: glasses
+    attributes:
+      label: Glasses model and firmware
+      description: Generation/model and firmware version if known.
+      placeholder: "Ray-Ban Meta Gen 2 (firmware 20.3.6)"
   - type: input
     id: adapters
     attributes:
       label: Bluetooth and Wi-Fi adapters
-      description: Model names from Device Manager, if you know them.
+      description: Model names from Device Manager, lsusb/lspci, or System Information, if you know them.
   - type: dropdown
     id: stage
     attributes:
       label: Where it fails
       options:
-        - Pairing the glasses with Windows
+        - Pairing the glasses with the computer
         - Installer
         - Meta setup (ownership)
         - Connecting in OBS
-        - Video stops or freezes
+        - Video or audio stops or freezes
         - Other
     validations:
       required: true

@@ -19,7 +19,7 @@ Meta is contacted only during the one-time setup that makes the computer the gla
 ## Users and distribution
 
 - Built for Randy first, then published for other users as beta releases on GitHub (`RandyNorthrup/meta-g-link-direct`, D17).
-- Each release ships a bundle per platform, each with a SHA-256 file: a zip built by the `package` task for Windows (a double-click installer, the plugin, the setup tool, the license and notices), and `.tar.gz` bundles for Linux and macOS with `install.sh`. The binaries are unsigned and not notarized, so Windows SmartScreen may warn.
+- Each release ships a bundle per platform with `.sha256` checksums, `SHA256SUMS`, keyless Sigstore `cosign` signature bundles (`*.sigstore.json`) and GitHub SLSA build-provenance attestations (since 0.5.2): a zip built by the `package` task for Windows (a double-click installer, the plugin, the setup tool, the license and notices), and `.tar.gz` bundles for Linux and macOS with `install.sh`. Individual executables are not Authenticode-signed or Apple-notarized, so Windows SmartScreen or macOS Gatekeeper may warn on first run.
 - The installer never closes or restarts OBS and copies only this plugin's files. Uninstall removes those files; Forget deletes the stored identity.
 - Support is best effort through GitHub issues (`SUPPORT.md`); vulnerabilities are reported privately (`SECURITY.md`). There is no SLA, telemetry or automatic update check. Sponsorship and donation links are optional and unlock nothing.
 
@@ -28,7 +28,7 @@ Meta is contacted only during the one-time setup that makes the computer the gla
 | Area | Target | Status (see PLAN.md) |
 |---|---|---|
 | Video | 720 × 1280 portrait at a nominal 30 fps, plus at least one lower profile | All four profiles proven in OBS: 720 × 1280, 1080 × 1920 and 504 × 896 at 30 fps, 360 × 640 at its 24 fps; switching in 1.4–1.6 s; since 0.3.1 OBS shows 29.6 distinct pictures per second (12.8 before, D24) |
-| Endurance | One full glasses battery charge with no drop or reconnect, recorded in measured minutes (D16) | Open on every platform; longest run so far 3 minutes |
+| Endurance | One full glasses battery charge with no drop or reconnect, recorded in measured minutes (D16) | Open on every platform; longest video run so far 4 minutes (macOS) / 3 min 14 s (Windows); longest microphone-only run 7.5 minutes (Windows) |
 | Latency | 95th percentile glass-to-OBS ≤ 500 ms | About 0.4 s (0.36–0.45 s in five readings, with a 295 ms presentation delay, D24); no long-run percentile yet |
 | Startup | First frame ≤ 15 s after a ready connection | About 12–13 s on Windows from the scene going live, including the Wi-Fi setup; about 15.6 s on Linux; usually 15–23 s on macOS, where the system limits network scans, up to 36 s; about 1 s with keep-connected on (D20, Windows) |
 | Reconnect | ≤ 30 s after the glasses become available again | 21.5 s from a lost media session to video; connects by itself after a power-on; walking out of range untested |
@@ -64,7 +64,7 @@ No 1080p, latency, battery or uptime claim is made without measurement.
 - The only credentials in the repository are the Meta AI app's two public client tokens (AGENTS.md revision 3). No user tokens, owner keys, passwords, Wi-Fi passphrases, raw captures or raw media may enter the repository, logs or diagnostics.
 - No telemetry, update checks or plugin-managed recordings. OBS recording stays under the user's control. Logs carry status lines only.
 - The battery file and the obs-websocket vendor request hold only the battery level and charging state, stay on the PC, and are reachable only as far as the user's own obs-websocket settings allow.
-- The setup window shows Meta's login in a private WebView2 session whose browser data is deleted when the window closes. It reads only the login code from Meta's final redirect.
+- The setup window shows Meta's login in a private WebView2 session (WebKitGTK on Linux, WebKit on macOS) whose browser data is deleted when the window closes. All Meta setup HTTPS calls enforce **TLS 1.3 minimum** with OS certificate verification, strip `Proxy-Status` client-IP parameters (`e_clientaddr`) from diagnostics, and read only the login code from Meta's final redirect.
 - Known gap: the PC does not yet verify the glasses' trust signature. The glasses send a 32-byte value with a 512-byte (RSA-4096-sized) signature and their certificate holds an RSA key; the exact check the Meta app performs runs in native code and is not known yet.
 
 ## Decision ledger
@@ -75,12 +75,12 @@ No 1080p, latency, battery or uptime claim is made without measurement.
 | D02 | Glasses generation | Confirmed | Ray-Ban Meta Gen 2 | Randy | 2026-10-15 |
 | D03 | Audience and priorities | Revised | Randy first, other users through public beta releases; good adjustable video; glasses audio optional; endurance per D16 | Randy | 2026-10-19 |
 | D04 | Setup and credentials | Confirmed, proven | Meta authentication allowed for the one-time ownership setup; local streaming afterwards | Randy | 2026-10-15 |
-| D05 | Supported machine | Revised | Windows 11 x64, OBS 32 and newer, tracking the latest OBS release; latest stable glasses firmware, build to be recorded | Randy | 2026-10-19 |
+| D05 | Supported machine | Revised | Windows 11 x64, OBS 32 and newer, tracking the latest OBS release; latest stable glasses firmware, build to be recorded (extended to Linux and macOS in D26, D27) | Randy | 2026-10-19 |
 | D06 | Source reuse and license | Confirmed | Visor-derived AGPL-3.0 source with attribution | Randy | 2026-10-15 |
 | D07 | Performance targets | Revised | The targets table above; the 120-minute minimum is replaced by D16 | Randy | 2026-10-19 |
 | D08 | UI and accessibility | Confirmed, partly verified | OBS-native English controls, keyboard and Narrator, 480 px width, 100–200% scaling, no custom assets in the UI | Randy | 2026-10-15 |
-| D09 | Privacy and identity | Confirmed | DPAPI-sealed local identity; no telemetry, update checks or media retention; Forget deletes the identity | Randy | 2026-10-15 |
-| D10 | Distribution | Revised | Public GitHub releases marked Latest, labelled beta while the version is below 1.0 (GitHub's sidebar shows only a Latest release, never a pre-release): an unsigned zip with a double-click installer and a SHA-256 file; manual updates; no automatic OBS restart | Randy | 2026-10-19 |
+| D09 | Privacy and identity | Confirmed | DPAPI-sealed local identity (extended to Linux Secret Service / Flatpak portal and macOS Keychain in D26, D27); no telemetry, update checks or media retention; Forget deletes the identity | Randy | 2026-10-15 |
+| D10 | Distribution | Revised | Public GitHub releases marked Latest, labelled beta while the version is below 1.0 (GitHub's sidebar shows only a Latest release, never a pre-release): per-platform archives (Windows zip with double-click installer; Linux and macOS `.tar.gz` with `install.sh` per D26/D27), `.sha256` checksums, and keyless Sigstore `*.sigstore.json` + GitHub SLSA provenance attestations (since 0.5.2); individual binaries remain unsigned/not notarized; manual updates; no automatic OBS restart | Randy | 2026-10-19 |
 | D11 | Delivery constraints | Revised | Public repository `RandyNorthrup/meta-g-link-direct`; push, tag and release once the `package` gate passes (AGENTS.md revision 5); no SLA, deadline or spending | Randy | 2026-10-19 |
 | D12 | Hosted services | N/A | No hosted product service | Randy | 2026-10-15 |
 | D13 | Identity source | Closed | Meta-authenticated setup replaced the optional iPhone import research; no iPhone data was accessed | Randy | 2026-10-15 |

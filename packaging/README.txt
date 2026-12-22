@@ -1,6 +1,7 @@
 Meta G Link Direct: Ray-Ban Meta (Gen 2) glasses camera and microphones in OBS
 Studio on Windows
-Full guide: https://github.com/RandyNorthrup/meta-g-link-direct#readme
+Full guide and Wiki: https://github.com/RandyNorthrup/meta-g-link-direct/wiki
+Quick start: https://github.com/RandyNorthrup/meta-g-link-direct#readme
 
 BEFORE YOU START
 - Setup makes this PC the glasses' owner. The Meta AI phone app can't use the
