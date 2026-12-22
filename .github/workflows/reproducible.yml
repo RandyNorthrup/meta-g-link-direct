@@ -48,7 +48,9 @@ jobs:
           persist-credentials: false
 
       - name: Build and package twice in distinct paths with different timestamps
+        shell: bash
         run: |
+          git config --global --add safe.directory "$PWD"
           epoch=$(git log -1 --format=%ct)
           export SOURCE_DATE_EPOCH="$epoch"
           export TZ=UTC

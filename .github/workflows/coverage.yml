@@ -72,15 +72,15 @@ jobs:
           llvm-cov report "${binaries[@]}" \
             -instr-profile=out/coverage/merged.profdata \
             -show-branch-summary \
-            src/protocol include/mgl | tee out/coverage/protocol-report.txt
+            -ignore-filename-regex='^(build|tests|src/(core|linux|posix))/.*' | tee out/coverage/protocol-report.txt
           llvm-cov export "${binaries[@]}" \
             -instr-profile=out/coverage/merged.profdata \
             -format=lcov \
-            src/protocol src/core include/mgl > out/coverage/lcov.info
+            -ignore-filename-regex='^(build|tests|src/(linux|posix))/.*' > out/coverage/lcov.info
           llvm-cov export "${binaries[@]}" \
             -instr-profile=out/coverage/merged.profdata \
             -summary-only \
-            src/protocol include/mgl > out/coverage/protocol-summary.json
+            -ignore-filename-regex='^(build|tests|src/(core|linux|posix))/.*' > out/coverage/protocol-summary.json
           python3 - <<'PY'
           import json, os, sys
           with open("out/coverage/protocol-summary.json", encoding="utf-8") as fh:
