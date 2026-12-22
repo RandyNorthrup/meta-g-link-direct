@@ -8,8 +8,8 @@ BASELINE EXIT 0
 [7/66] Scanning C:\Users\Randy\Coding\meta_g_link_direct\src\core\media_session.cpp for CXX dependencies
 [8/66] Scanning C:\Users\Randy\Coding\meta_g_link_direct\src\windows\rfcomm.cpp for CXX dependencies
 [9/66] Scanning C:\Users\Randy\Coding\meta_g_link_direct\src\windows\sdu_socket.cpp for CXX dependencies
-[10/66] Scanning C:\Users\Randy\Coding\meta_g_link_direct\src\windows\rfcomm_transport.cpp for CXX dependencies
-[11/66] Scanning C:\Users\Randy\Coding\meta_g_link_direct\src\windows\tcp_transport.cpp for CXX dependencies
+[10/66] Scanning C:\Users\Randy\Coding\meta_g_link_direct\src\windows\tcp_transport.cpp for CXX dependencies
+[11/66] Scanning C:\Users\Randy\Coding\meta_g_link_direct\src\windows\rfcomm_transport.cpp for CXX dependencies
 [12/66] Building CXX object CMakeFiles\mgl_protocol.dir\src\protocol\sdu.cpp.obj
 [13/66] Generating CXX dyndep file CMakeFiles\mgl_link.dir\CXX.dd
 [14/53] Scanning C:\Users\Randy\Coding\meta_g_link_direct\src\probe\main.cpp for CXX dependencies
@@ -18,13 +18,13 @@ BASELINE EXIT 0
 [17/53] Scanning C:\Users\Randy\Coding\meta_g_link_direct\tests\protocol_tests.cpp for CXX dependencies
 [18/53] Scanning C:\Users\Randy\Coding\meta_g_link_direct\tests\transport_tests.cpp for CXX dependencies
 [19/53] Building CXX object CMakeFiles\mgl_protocol.dir\src\protocol\buffered_transport.cpp.obj
-[20/53] Linking CXX static library mgl_protocol.lib
-[21/53] Scanning C:\Users\Randy\Coding\meta_g_link_direct\tests\setup_tests.cpp for CXX dependencies
+[20/53] Scanning C:\Users\Randy\Coding\meta_g_link_direct\tests\setup_tests.cpp for CXX dependencies
+[21/53] Linking CXX static library mgl_protocol.lib
 [22/53] Building CXX object CMakeFiles\mgl_link.dir\src\core\session.cpp.obj
 [23/53] Building CXX object CMakeFiles\mgl_link.dir\src\core\provision.cpp.obj
 [24/53] Building CXX object CMakeFiles\mgl_link.dir\src\core\setup.cpp.obj
-[25/53] Building CXX object CMakeFiles\mgl_link.dir\src\core\media_session.cpp.obj
-[26/53] Building CXX object CMakeFiles\mgl_link.dir\src\windows\rfcomm.cpp.obj
+[25/53] Building CXX object CMakeFiles\mgl_link.dir\src\windows\rfcomm.cpp.obj
+[26/53] Building CXX object CMakeFiles\mgl_link.dir\src\core\media_session.cpp.obj
 [27/53] Building CXX object CMakeFiles\mgl_link.dir\src\windows\sdu_socket.cpp.obj
 [28/53] Building CXX object CMakeFiles\mgl_link.dir\src\windows\tcp_transport.cpp.obj
 [29/53] Generating CXX dyndep file CMakeFiles\meta-g-link-probe.dir\CXX.dd
@@ -40,14 +40,14 @@ BASELINE EXIT 0
 [39/51] Building CXX object CMakeFiles\meta-g-link-setup.dir\src\setup\main.cpp.obj
 [40/51] Building CXX object CMakeFiles\mgl-protocol-tests.dir\tests\protocol_tests.cpp.obj
 [41/51] Building CXX object CMakeFiles\mgl-transport-tests.dir\tests\transport_tests.cpp.obj
-[42/51] Building CXX object CMakeFiles\mgl-setup-tests.dir\tests\setup_tests.cpp.obj
-[43/51] Linking CXX executable meta-g-link-probe.exe
-[44/51] Linking CXX executable meta-g-link-setup.exe
-[45/51] Linking CXX shared module meta-g-link-direct.dll
+[42/51] Linking CXX executable meta-g-link-probe.exe
+[43/51] Building CXX object CMakeFiles\mgl-setup-tests.dir\tests\setup_tests.cpp.obj
+[44/51] Linking CXX shared module meta-g-link-direct.dll
+[45/51] Linking CXX executable meta-g-link-setup.exe
 [46/51] Linking CXX executable mgl-sdu-tests.exe
 [47/51] Linking CXX executable mgl-address-tests.exe
-[48/51] Linking CXX executable mgl-protocol-tests.exe
-[49/51] Linking CXX executable mgl-transport-tests.exe
+[48/51] Linking CXX executable mgl-transport-tests.exe
+[49/51] Linking CXX executable mgl-protocol-tests.exe
 [50/51] Linking CXX executable mgl-crypto-tests.exe
 [51/51] Linking CXX executable mgl-setup-tests.exe
 

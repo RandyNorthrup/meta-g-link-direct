@@ -2,9 +2,9 @@ BASELINE EXIT 0
 ninja: no work to do.
 Test project C:/Users/Randy/Coding/meta_g_link_direct/out/windows
     Start 1: protocol-prefix
-1/7 Test #1: protocol-prefix ..................   Passed    0.00 sec
+1/7 Test #1: protocol-prefix ..................   Passed    0.01 sec
     Start 2: private-address
-2/7 Test #2: private-address ..................   Passed    0.00 sec
+2/7 Test #2: private-address ..................   Passed    0.01 sec
     Start 3: protocol-datax
 3/7 Test #3: protocol-datax ...................   Passed    0.01 sec
     Start 4: buffered-transport
@@ -12,74 +12,74 @@ Test project C:/Users/Randy/Coding/meta_g_link_direct/out/windows
     Start 5: crypto-provider
 5/7 Test #5: crypto-provider ..................   Passed    0.01 sec
     Start 6: setup-login
-6/7 Test #6: setup-login ......................   Passed    0.01 sec
+6/7 Test #6: setup-login ......................   Passed    0.02 sec
     Start 7: module-abi
-7/7 Test #7: module-abi .......................   Passed    0.01 sec
+7/7 Test #7: module-abi .......................   Passed    0.02 sec
 
 100% tests passed out of 7
 
-Total Test time (real) =   0.06 sec
+Total Test time (real) =   0.08 sec
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 5 tests in 126ms.
+Discovery found 5 tests in 173ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1'
 Describing Project task runner
-  [+] does not modify files with WhatIf 391ms (370ms|20ms)
-  [+] formats a disposable source when effects are requested 379ms (377ms|2ms)
-  [+] propagates native formatter errors 457ms (456ms|1ms)
+  [+] does not modify files with WhatIf 467ms (439ms|28ms)
+  [+] formats a disposable source when effects are requested 567ms (565ms|2ms)
+  [+] propagates native formatter errors 626ms (625ms|1ms)
 
 Describing Red-drill reuse
-  [+] changes the fingerprint when an input file or folder changes 77ms (75ms|1ms)
-  [+] reuses only a passing result recorded with the same inputs 16ms (16ms|1ms)
-Tests completed in 1.75s
+  [+] changes the fingerprint when an input file or folder changes 91ms (88ms|3ms)
+  [+] reuses only a passing result recorded with the same inputs 26ms (24ms|2ms)
+Tests completed in 2.37s
 Tests Passed: 5, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 21 tests in 32ms.
+Discovery found 21 tests in 38ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\probe.Tests.ps1'
 Describing Native diagnostic probe contract
-  [+] rejects private input without echo or connection: --direct-classic-uuid 84ms (81ms|3ms)
-  [+] rejects private input without echo or connection: --direct-classic-channel7 45ms (44ms|1ms)
-  [+] rejects private input without echo or connection: --direct-classic-channel7 39ms (38ms|1ms)
-  [+] rejects private input without echo or connection: --direct-classic-uuid 33ms (32ms|1ms)
-  [+] rejects private input without echo or connection: --direct-classic-uuid 27ms (26ms|1ms)
-  [+] exports only requested redacted direct-probe diagnostics 36ms (35ms|1ms)
-  [+] propagates requested diagnostic write failure 23ms (22ms|1ms)
-  [+] reports association separately and performs no implicit discovery 39ms (39ms|1ms)
-  [+] rejects an empty auth code before contacting Meta 24ms (23ms|0ms)
-  [+] explains discovery limits without accessing glasses 20ms (19ms|0ms)
-  [+] reports actual scan completion or native failure with a matching exit code 10.05s (10.05s|0ms)
-  [+] performs explicit Classic inquiry without claiming an RFCOMM connection 5.21s (5.21s|0ms)
-  [+] rejects invalid argument sequence --pair-classic extra before scanning 26ms (25ms|1ms)
-  [+] rejects invalid argument sequence --direct-classic-uuid extra before scanning 26ms (25ms|1ms)
-  [+] rejects invalid argument sequence --discover-classic-live extra before scanning 20ms (20ms|0ms)
-  [+] rejects invalid argument sequence --invalid before scanning 17ms (17ms|0ms)
-  [+] rejects invalid argument sequence --discover extra before scanning 37ms (37ms|0ms)
-  [+] rejects invalid argument sequence --help extra before scanning 21ms (20ms|0ms)
-  [+] rejects invalid argument sequence extra --discover before scanning 19ms (19ms|0ms)
-  [+] rejects invalid argument sequence --connect-classic extra before scanning 19ms (19ms|0ms)
-  [+] rejects invalid argument sequence --discover-classic --connect-classic before scanning 29ms (28ms|0ms)
-Tests completed in 15.95s
+  [+] rejects private input without echo or connection: --direct-classic-uuid 75ms (72ms|3ms)
+  [+] rejects private input without echo or connection: --direct-classic-channel7 48ms (47ms|1ms)
+  [+] rejects private input without echo or connection: --direct-classic-channel7 44ms (41ms|3ms)
+  [+] rejects private input without echo or connection: --direct-classic-uuid 44ms (43ms|1ms)
+  [+] rejects private input without echo or connection: --direct-classic-uuid 72ms (71ms|1ms)
+  [+] exports only requested redacted direct-probe diagnostics 40ms (39ms|1ms)
+  [+] propagates requested diagnostic write failure 34ms (33ms|1ms)
+  [+] reports association separately and performs no implicit discovery 51ms (50ms|1ms)
+  [+] rejects an empty auth code before contacting Meta 29ms (28ms|1ms)
+  [+] explains discovery limits without accessing glasses 27ms (26ms|1ms)
+  [+] reports actual scan completion or native failure with a matching exit code 10.06s (10.05s|1ms)
+  [+] performs explicit Classic inquiry without claiming an RFCOMM connection 5.23s (5.23s|1ms)
+  [+] rejects invalid argument sequence --pair-classic extra before scanning 47ms (45ms|2ms)
+  [+] rejects invalid argument sequence --direct-classic-uuid extra before scanning 38ms (37ms|1ms)
+  [+] rejects invalid argument sequence --discover-classic-live extra before scanning 30ms (29ms|0ms)
+  [+] rejects invalid argument sequence --invalid before scanning 30ms (29ms|1ms)
+  [+] rejects invalid argument sequence --discover extra before scanning 29ms (28ms|1ms)
+  [+] rejects invalid argument sequence --help extra before scanning 27ms (26ms|1ms)
+  [+] rejects invalid argument sequence extra --discover before scanning 30ms (30ms|1ms)
+  [+] rejects invalid argument sequence --connect-classic extra before scanning 43ms (43ms|1ms)
+  [+] rejects invalid argument sequence --discover-classic --connect-classic before scanning 23ms (23ms|0ms)
+Tests completed in 16.16s
 Tests Passed: 21, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 4 tests in 12ms.
+Discovery found 4 tests in 15ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\installer.Tests.ps1'
 Describing Installer locations
-  [+] takes system folders from Windows rather than from drive letters 17ms (16ms|1ms)
-  [+] puts the shared plugin folder in the ProgramData folder that Windows reports 114ms (114ms|0ms)
-  [+] derives the OBS folder from obs64.exe on any drive 3ms (1ms|2ms)
-  [+] reads Steam library folders on other drives 11ms (11ms|0ms)
-Tests completed in 211ms
+  [+] takes system folders from Windows rather than from drive letters 30ms (29ms|1ms)
+  [+] puts the shared plugin folder in the ProgramData folder that Windows reports 150ms (149ms|1ms)
+  [+] derives the OBS folder from obs64.exe on any drive 4ms (2ms|2ms)
+  [+] reads Steam library folders on other drives 15ms (15ms|0ms)
+Tests completed in 288ms
 Tests Passed: 4, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
 
 MUTATED EXIT 1
@@ -87,13 +87,13 @@ MUTATED EXIT 1
 [2/23] Generating CXX dyndep file CMakeFiles\mgl_protocol.dir\CXX.dd
 [3/13] Building CXX object CMakeFiles\mgl_protocol.dir\src\protocol\datax.cpp.obj
 [4/13] Linking CXX static library mgl_protocol.lib
-[5/13] Linking CXX executable meta-g-link-probe.exe
-[6/13] Linking CXX executable meta-g-link-setup.exe
+[5/13] Linking CXX executable meta-g-link-setup.exe
+[6/13] Linking CXX executable meta-g-link-probe.exe
 [7/13] Linking CXX executable mgl-sdu-tests.exe
 [8/13] Linking CXX shared module meta-g-link-direct.dll
 [9/13] Linking CXX executable mgl-address-tests.exe
-[10/13] Linking CXX executable mgl-protocol-tests.exe
-[11/13] Linking CXX executable mgl-transport-tests.exe
+[10/13] Linking CXX executable mgl-transport-tests.exe
+[11/13] Linking CXX executable mgl-protocol-tests.exe
 [12/13] Linking CXX executable mgl-crypto-tests.exe
 [13/13] Linking CXX executable mgl-setup-tests.exe
 Test project C:/Users/Randy/Coding/meta_g_link_direct/out/windows
@@ -113,11 +113,11 @@ messages split at any byte across frames decode intact: failed
     Start 6: setup-login
 6/7 Test #6: setup-login ......................   Passed    0.02 sec
     Start 7: module-abi
-7/7 Test #7: module-abi .......................   Passed    0.01 sec
+7/7 Test #7: module-abi .......................   Passed    0.03 sec
 
 86% tests passed, 1 tests failed out of 7
 
-Total Test time (real) =   0.07 sec
+Total Test time (real) =   0.11 sec
 
 The following tests FAILED:
 	  3 - protocol-datax (Failed)
@@ -129,8 +129,8 @@ RESTORED EXIT 0
 [2/23] Generating CXX dyndep file CMakeFiles\mgl_protocol.dir\CXX.dd
 [3/13] Building CXX object CMakeFiles\mgl_protocol.dir\src\protocol\datax.cpp.obj
 [4/13] Linking CXX static library mgl_protocol.lib
-[5/13] Linking CXX executable meta-g-link-probe.exe
-[6/13] Linking CXX executable meta-g-link-setup.exe
+[5/13] Linking CXX executable meta-g-link-setup.exe
+[6/13] Linking CXX executable meta-g-link-probe.exe
 [7/13] Linking CXX executable mgl-sdu-tests.exe
 [8/13] Linking CXX shared module meta-g-link-direct.dll
 [9/13] Linking CXX executable mgl-address-tests.exe
@@ -140,7 +140,7 @@ RESTORED EXIT 0
 [13/13] Linking CXX executable mgl-setup-tests.exe
 Test project C:/Users/Randy/Coding/meta_g_link_direct/out/windows
     Start 1: protocol-prefix
-1/7 Test #1: protocol-prefix ..................   Passed    0.02 sec
+1/7 Test #1: protocol-prefix ..................   Passed    0.01 sec
     Start 2: private-address
 2/7 Test #2: private-address ..................   Passed    0.01 sec
     Start 3: protocol-datax
@@ -150,74 +150,74 @@ Test project C:/Users/Randy/Coding/meta_g_link_direct/out/windows
     Start 5: crypto-provider
 5/7 Test #5: crypto-provider ..................   Passed    0.01 sec
     Start 6: setup-login
-6/7 Test #6: setup-login ......................   Passed    0.02 sec
+6/7 Test #6: setup-login ......................   Passed    0.03 sec
     Start 7: module-abi
-7/7 Test #7: module-abi .......................   Passed    0.01 sec
+7/7 Test #7: module-abi .......................   Passed    0.02 sec
 
 100% tests passed out of 7
 
-Total Test time (real) =   0.09 sec
+Total Test time (real) =   0.11 sec
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 5 tests in 135ms.
+Discovery found 5 tests in 231ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1'
 Describing Project task runner
-  [+] does not modify files with WhatIf 418ms (396ms|22ms)
-  [+] formats a disposable source when effects are requested 368ms (367ms|2ms)
-  [+] propagates native formatter errors 459ms (458ms|1ms)
+  [+] does not modify files with WhatIf 558ms (526ms|32ms)
+  [+] formats a disposable source when effects are requested 486ms (485ms|2ms)
+  [+] propagates native formatter errors 574ms (573ms|1ms)
 
 Describing Red-drill reuse
-  [+] changes the fingerprint when an input file or folder changes 73ms (72ms|2ms)
-  [+] reuses only a passing result recorded with the same inputs 16ms (16ms|1ms)
-Tests completed in 1.78s
+  [+] changes the fingerprint when an input file or folder changes 103ms (98ms|6ms)
+  [+] reuses only a passing result recorded with the same inputs 22ms (21ms|1ms)
+Tests completed in 2.54s
 Tests Passed: 5, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 21 tests in 32ms.
+Discovery found 21 tests in 34ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\probe.Tests.ps1'
 Describing Native diagnostic probe contract
-  [+] rejects private input without echo or connection: --direct-classic-uuid 59ms (57ms|2ms)
-  [+] rejects private input without echo or connection: --direct-classic-channel7 34ms (33ms|1ms)
-  [+] rejects private input without echo or connection: --direct-classic-channel7 31ms (30ms|1ms)
-  [+] rejects private input without echo or connection: --direct-classic-uuid 24ms (23ms|1ms)
-  [+] rejects private input without echo or connection: --direct-classic-uuid 27ms (26ms|1ms)
-  [+] exports only requested redacted direct-probe diagnostics 30ms (30ms|1ms)
-  [+] propagates requested diagnostic write failure 22ms (22ms|1ms)
-  [+] reports association separately and performs no implicit discovery 39ms (38ms|1ms)
-  [+] rejects an empty auth code before contacting Meta 20ms (20ms|1ms)
-  [+] explains discovery limits without accessing glasses 24ms (24ms|0ms)
-  [+] reports actual scan completion or native failure with a matching exit code 10.05s (10.05s|1ms)
-  [+] performs explicit Classic inquiry without claiming an RFCOMM connection 5.27s (5.27s|1ms)
-  [+] rejects invalid argument sequence --pair-classic extra before scanning 27ms (26ms|1ms)
-  [+] rejects invalid argument sequence --direct-classic-uuid extra before scanning 21ms (21ms|0ms)
-  [+] rejects invalid argument sequence --discover-classic-live extra before scanning 19ms (18ms|0ms)
-  [+] rejects invalid argument sequence --invalid before scanning 17ms (17ms|0ms)
-  [+] rejects invalid argument sequence --discover extra before scanning 17ms (16ms|0ms)
-  [+] rejects invalid argument sequence --help extra before scanning 16ms (16ms|0ms)
-  [+] rejects invalid argument sequence extra --discover before scanning 17ms (17ms|0ms)
-  [+] rejects invalid argument sequence --connect-classic extra before scanning 17ms (16ms|0ms)
-  [+] rejects invalid argument sequence --discover-classic --connect-classic before scanning 18ms (18ms|0ms)
-Tests completed in 15.89s
+  [+] rejects private input without echo or connection: --direct-classic-uuid 113ms (110ms|3ms)
+  [+] rejects private input without echo or connection: --direct-classic-channel7 63ms (61ms|1ms)
+  [+] rejects private input without echo or connection: --direct-classic-channel7 33ms (32ms|1ms)
+  [+] rejects private input without echo or connection: --direct-classic-uuid 41ms (40ms|1ms)
+  [+] rejects private input without echo or connection: --direct-classic-uuid 45ms (43ms|2ms)
+  [+] exports only requested redacted direct-probe diagnostics 45ms (40ms|5ms)
+  [+] propagates requested diagnostic write failure 31ms (30ms|1ms)
+  [+] reports association separately and performs no implicit discovery 51ms (51ms|1ms)
+  [+] rejects an empty auth code before contacting Meta 30ms (30ms|1ms)
+  [+] explains discovery limits without accessing glasses 30ms (29ms|1ms)
+  [+] reports actual scan completion or native failure with a matching exit code 10.06s (10.06s|1ms)
+  [+] performs explicit Classic inquiry without claiming an RFCOMM connection 5.3s (5.3s|1ms)
+  [+] rejects invalid argument sequence --pair-classic extra before scanning 95ms (91ms|4ms)
+  [+] rejects invalid argument sequence --direct-classic-uuid extra before scanning 63ms (61ms|2ms)
+  [+] rejects invalid argument sequence --discover-classic-live extra before scanning 71ms (69ms|1ms)
+  [+] rejects invalid argument sequence --invalid before scanning 64ms (63ms|1ms)
+  [+] rejects invalid argument sequence --discover extra before scanning 75ms (70ms|5ms)
+  [+] rejects invalid argument sequence --help extra before scanning 80ms (78ms|2ms)
+  [+] rejects invalid argument sequence extra --discover before scanning 77ms (74ms|3ms)
+  [+] rejects invalid argument sequence --connect-classic extra before scanning 87ms (85ms|2ms)
+  [+] rejects invalid argument sequence --discover-classic --connect-classic before scanning 60ms (59ms|1ms)
+Tests completed in 16.65s
 Tests Passed: 21, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 4 tests in 11ms.
+Discovery found 4 tests in 57ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\installer.Tests.ps1'
 Describing Installer locations
-  [+] takes system folders from Windows rather than from drive letters 15ms (15ms|1ms)
-  [+] puts the shared plugin folder in the ProgramData folder that Windows reports 119ms (119ms|0ms)
-  [+] derives the OBS folder from obs64.exe on any drive 2ms (1ms|2ms)
-  [+] reads Steam library folders on other drives 11ms (10ms|0ms)
-Tests completed in 208ms
+  [+] takes system folders from Windows rather than from drive letters 49ms (48ms|1ms)
+  [+] puts the shared plugin folder in the ProgramData folder that Windows reports 334ms (333ms|1ms)
+  [+] derives the OBS folder from obs64.exe on any drive 7ms (3ms|3ms)
+  [+] reads Steam library folders on other drives 39ms (37ms|2ms)
+Tests completed in 628ms
 Tests Passed: 4, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
 
 RESTORATION SHA256 b777d951af6259a02ff599fbfdeb7f6588b1a04dbe28dc54a60741102fa84347

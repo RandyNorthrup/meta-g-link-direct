@@ -5,7 +5,10 @@
 #ifndef MGL_PROVISION_HPP
 #define MGL_PROVISION_HPP
 
+#include "mgl/bytes.hpp"
 #include "mgl/crypto.hpp"
+#include "mgl/http.hpp"
+#include "mgl/json.hpp"
 #include "mgl/session.hpp"
 
 #include <cstdint>
@@ -42,6 +45,25 @@ struct ExchangeReply {
     std::string error;
 };
 [[nodiscard]] ExchangeReply readTokenExchange(unsigned status, std::string_view body);
+
+// Decoded svc36 IdentityResponse: {1: certificate, 2: serial, 3: registration challenge,
+// 5: secondary certificate}.
+struct DeviceIdentity {
+    Bytes cert;
+    std::string serial;
+    Bytes registration;
+    Bytes secondary_cert;
+};
+[[nodiscard]] std::optional<DeviceIdentity> parseDeviceIdentity(ByteView payload,
+                                                                std::string& error);
+
+// Reads a reply from Meta's hardware service (pair_request or pair): the parsed JSON object, or
+// nullopt with a redacted error naming the endpoint, status, safe response headers and sizes of
+// what the glasses supplied.
+[[nodiscard]] std::optional<json::Value> readHardwareReply(std::string_view endpoint,
+                                                           const http::Reply& reply,
+                                                           std::string_view sent_summary,
+                                                           std::string& error);
 
 // The browser login half.
 struct Authorize {

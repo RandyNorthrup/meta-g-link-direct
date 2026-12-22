@@ -8,8 +8,8 @@ Use -header-filter=.* or leave it as default to display errors from all non-syst
 5223 warnings generated.
 Suppressed 5223 warnings (5223 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-5185 warnings generated.
-Suppressed 5186 warnings (5185 in non-user code, 1 NOLINT).
+5187 warnings generated.
+Suppressed 5188 warnings (5187 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 5185 warnings generated.
 Suppressed 5185 warnings (5185 in non-user code).
@@ -29,8 +29,8 @@ Use -header-filter=.* or leave it as default to display errors from all non-syst
 6336 warnings generated.
 Suppressed 6337 warnings (6336 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-37616 warnings generated.
-Suppressed 37616 warnings (37616 in non-user code).
+37727 warnings generated.
+Suppressed 37727 warnings (37727 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 5221 warnings generated.
 Suppressed 5221 warnings (5221 in non-user code).
@@ -38,8 +38,8 @@ Use -header-filter=.* or leave it as default to display errors from all non-syst
 5219 warnings generated.
 Suppressed 5219 warnings (5219 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-45368 warnings generated.
-Suppressed 45368 warnings (45368 in non-user code).
+45550 warnings generated.
+Suppressed 45550 warnings (45550 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 5167 warnings generated.
 Suppressed 5167 warnings (5167 in non-user code).
@@ -80,47 +80,47 @@ Use -header-filter=.* or leave it as default to display errors from all non-syst
 5029 warnings generated.
 Suppressed 5029 warnings (5029 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-46940 warnings generated.
-Suppressed 46958 warnings (46940 in non-user code, 18 NOLINT).
+47122 warnings generated.
+Suppressed 47140 warnings (47122 in non-user code, 18 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-40443 warnings generated.
-Suppressed 40443 warnings (40443 in non-user code).
+40559 warnings generated.
+Suppressed 40559 warnings (40559 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-38989 warnings generated.
-Suppressed 39003 warnings (38989 in non-user code, 14 NOLINT).
+39100 warnings generated.
+Suppressed 39114 warnings (39100 in non-user code, 14 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-38179 warnings generated.
-Suppressed 38180 warnings (38179 in non-user code, 1 NOLINT).
+38308 warnings generated.
+Suppressed 38309 warnings (38308 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 6303 warnings generated.
 Suppressed 6306 warnings (6303 in non-user code, 3 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-38142 warnings generated.
-Suppressed 38143 warnings (38142 in non-user code, 1 NOLINT).
+38266 warnings generated.
+Suppressed 38267 warnings (38266 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-41463 warnings generated.
-Suppressed 41466 warnings (41463 in non-user code, 3 NOLINT).
+41575 warnings generated.
+Suppressed 41578 warnings (41575 in non-user code, 3 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-38787 warnings generated.
-Suppressed 38788 warnings (38787 in non-user code, 1 NOLINT).
+38898 warnings generated.
+Suppressed 38899 warnings (38898 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-40161 warnings generated.
-Suppressed 40168 warnings (40161 in non-user code, 7 NOLINT).
+40273 warnings generated.
+Suppressed 40280 warnings (40273 in non-user code, 7 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-39033 warnings generated.
-Suppressed 39034 warnings (39033 in non-user code, 1 NOLINT).
+39145 warnings generated.
+Suppressed 39146 warnings (39145 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-38861 warnings generated.
-Suppressed 38863 warnings (38861 in non-user code, 2 NOLINT).
+38973 warnings generated.
+Suppressed 38975 warnings (38973 in non-user code, 2 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-39271 warnings generated.
-Suppressed 39273 warnings (39271 in non-user code, 2 NOLINT).
+39383 warnings generated.
+Suppressed 39385 warnings (39383 in non-user code, 2 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-42635 warnings generated.
-Suppressed 42636 warnings (42635 in non-user code, 1 NOLINT).
+42749 warnings generated.
+Suppressed 42750 warnings (42749 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-37569 warnings generated.
-Suppressed 37569 warnings (37569 in non-user code).
+37680 warnings generated.
+Suppressed 37680 warnings (37680 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 5169 warnings generated.
 Suppressed 5169 warnings (5169 in non-user code).
@@ -128,8 +128,8 @@ Use -header-filter=.* or leave it as default to display errors from all non-syst
 5173 warnings generated.
 Suppressed 5173 warnings (5173 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-37734 warnings generated.
-Suppressed 37737 warnings (37734 in non-user code, 3 NOLINT).
+37845 warnings generated.
+Suppressed 37848 warnings (37845 in non-user code, 3 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 5207 warnings generated.
 Suppressed 5207 warnings (5207 in non-user code).
@@ -153,16 +153,16 @@ Suppressed 5030 warnings (5029 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 5224 warnings generated.
 C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
-   37 | inline int red_drill_global = 7;
-      |            ^
 Suppressed 5223 warnings (5223 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 1 warning treated as error
-5186 warnings generated.
+   37 | inline int red_drill_global = 7;
+      |            ^
+5188 warnings generated.
 C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
    37 | inline int red_drill_global = 7;
       |            ^
-Suppressed 5186 warnings (5185 in non-user code, 1 NOLINT).
+Suppressed 5188 warnings (5187 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 1 warning treated as error
 5187 warnings and 1 error generated.
@@ -180,11 +180,11 @@ C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: note: unguar
    37 | inline int red_drill_global = 7;
       |            ^
 C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
-   37 | inline int red_drill_global = 7;
-      |            ^
 Suppressed 5185 warnings (5185 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 1 warning treated as error
+   37 | inline int red_drill_global = 7;
+      |            ^
 5222 warnings generated.
 C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
    37 | inline int red_drill_global = 7;
@@ -204,8 +204,8 @@ Use -header-filter=.* or leave it as default to display errors from all non-syst
 6336 warnings generated.
 Suppressed 6337 warnings (6336 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-37616 warnings generated.
-Suppressed 37616 warnings (37616 in non-user code).
+37727 warnings generated.
+Suppressed 37727 warnings (37727 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 5221 warnings generated.
 Suppressed 5221 warnings (5221 in non-user code).
@@ -217,8 +217,8 @@ C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: varia
 Suppressed 5219 warnings (5219 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 1 warning treated as error
-45368 warnings generated.
-Suppressed 45368 warnings (45368 in non-user code).
+45550 warnings generated.
+Suppressed 45550 warnings (45550 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 5167 warnings generated.
 Suppressed 5167 warnings (5167 in non-user code).
@@ -244,14 +244,14 @@ C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/transport.hpp:8:10: note: '
     8 | #include "mgl/sdu.hpp"
       |          ^
 C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: note: unguarded header; consider using #ifdef guards or #pragma once
+Suppressed 5185 warnings (5185 in non-user code).
+Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+1 warning treated as error
    37 | inline int red_drill_global = 7;
       |            ^
 C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
    37 | inline int red_drill_global = 7;
       |            ^
-Suppressed 5185 warnings (5185 in non-user code).
-Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-1 warning treated as error
 5012 warnings generated.
 Suppressed 5012 warnings (5012 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
@@ -280,35 +280,35 @@ Use -header-filter=.* or leave it as default to display errors from all non-syst
 5029 warnings generated.
 Suppressed 5029 warnings (5029 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-46941 warnings generated.
+47123 warnings generated.
 C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
    37 | inline int red_drill_global = 7;
       |            ^
-Suppressed 46958 warnings (46940 in non-user code, 18 NOLINT).
+Suppressed 47140 warnings (47122 in non-user code, 18 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 1 warning treated as error
-40443 warnings generated.
-Suppressed 40443 warnings (40443 in non-user code).
+40559 warnings generated.
+Suppressed 40559 warnings (40559 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-38989 warnings generated.
-Suppressed 39003 warnings (38989 in non-user code, 14 NOLINT).
+39100 warnings generated.
+Suppressed 39114 warnings (39100 in non-user code, 14 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-38179 warnings generated.
-Suppressed 38180 warnings (38179 in non-user code, 1 NOLINT).
+38308 warnings generated.
+Suppressed 38309 warnings (38308 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 6303 warnings generated.
 Suppressed 6306 warnings (6303 in non-user code, 3 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-38142 warnings generated.
-Suppressed 38143 warnings (38142 in non-user code, 1 NOLINT).
+38266 warnings generated.
+Suppressed 38267 warnings (38266 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-41463 warnings generated.
-Suppressed 41466 warnings (41463 in non-user code, 3 NOLINT).
+41575 warnings generated.
+Suppressed 41578 warnings (41575 in non-user code, 3 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-38787 warnings generated.
-Suppressed 38788 warnings (38787 in non-user code, 1 NOLINT).
+38898 warnings generated.
+Suppressed 38899 warnings (38898 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-40163 warnings and 1 error generated.
+40275 warnings and 1 error generated.
 Error while processing C:\Users\Randy\Coding\meta_g_link_direct\src\windows\rfcomm_transport.cpp.
 C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: redefinition of 'red_drill_global' [clang-diagnostic-error]
    37 | inline int red_drill_global = 7;
@@ -325,17 +325,17 @@ C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: note: unguar
 C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
    37 | inline int red_drill_global = 7;
       |            ^
-Suppressed 40168 warnings (40161 in non-user code, 7 NOLINT).
+Suppressed 40280 warnings (40273 in non-user code, 7 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 1 warning treated as error
-39034 warnings generated.
+39146 warnings generated.
 C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
    37 | inline int red_drill_global = 7;
       |            ^
-Suppressed 39034 warnings (39033 in non-user code, 1 NOLINT).
+Suppressed 39146 warnings (39145 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 1 warning treated as error
-38863 warnings and 1 error generated.
+38975 warnings and 1 error generated.
 Error while processing C:\Users\Randy\Coding\meta_g_link_direct\src\windows\sdu_socket.cpp.
 C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: redefinition of 'red_drill_global' [clang-diagnostic-error]
    37 | inline int red_drill_global = 7;
@@ -352,10 +352,10 @@ C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: note: unguar
 C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
    37 | inline int red_drill_global = 7;
       |            ^
-Suppressed 38863 warnings (38861 in non-user code, 2 NOLINT).
+Suppressed 38975 warnings (38973 in non-user code, 2 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 1 warning treated as error
-39273 warnings and 1 error generated.
+39385 warnings and 1 error generated.
 Error while processing C:\Users\Randy\Coding\meta_g_link_direct\src\windows\tcp_transport.cpp.
 C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: redefinition of 'red_drill_global' [clang-diagnostic-error]
    37 | inline int red_drill_global = 7;
@@ -372,14 +372,14 @@ C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: note: unguar
 C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
    37 | inline int red_drill_global = 7;
       |            ^
-Suppressed 39273 warnings (39271 in non-user code, 2 NOLINT).
+Suppressed 39385 warnings (39383 in non-user code, 2 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 1 warning treated as error
-42635 warnings generated.
-Suppressed 42636 warnings (42635 in non-user code, 1 NOLINT).
+42749 warnings generated.
+Suppressed 42750 warnings (42749 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-37569 warnings generated.
-Suppressed 37569 warnings (37569 in non-user code).
+37680 warnings generated.
+Suppressed 37680 warnings (37680 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 5169 warnings generated.
 Suppressed 5169 warnings (5169 in non-user code).
@@ -387,8 +387,8 @@ Use -header-filter=.* or leave it as default to display errors from all non-syst
 5173 warnings generated.
 Suppressed 5173 warnings (5173 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-37734 warnings generated.
-Suppressed 37737 warnings (37734 in non-user code, 3 NOLINT).
+37845 warnings generated.
+Suppressed 37848 warnings (37845 in non-user code, 3 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 5208 warnings generated.
 C:\Users\Randy\Coding\meta_g_link_direct\include\mgl/sdu.hpp:37:12: error: variable 'red_drill_global' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables,-warnings-as-errors]
@@ -443,8 +443,8 @@ Use -header-filter=.* or leave it as default to display errors from all non-syst
 5223 warnings generated.
 Suppressed 5223 warnings (5223 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-5185 warnings generated.
-Suppressed 5186 warnings (5185 in non-user code, 1 NOLINT).
+5187 warnings generated.
+Suppressed 5188 warnings (5187 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 5185 warnings generated.
 Suppressed 5185 warnings (5185 in non-user code).
@@ -464,8 +464,8 @@ Use -header-filter=.* or leave it as default to display errors from all non-syst
 6336 warnings generated.
 Suppressed 6337 warnings (6336 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-37616 warnings generated.
-Suppressed 37616 warnings (37616 in non-user code).
+37727 warnings generated.
+Suppressed 37727 warnings (37727 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 5221 warnings generated.
 Suppressed 5221 warnings (5221 in non-user code).
@@ -473,8 +473,8 @@ Use -header-filter=.* or leave it as default to display errors from all non-syst
 5219 warnings generated.
 Suppressed 5219 warnings (5219 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-45368 warnings generated.
-Suppressed 45368 warnings (45368 in non-user code).
+45550 warnings generated.
+Suppressed 45550 warnings (45550 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 5167 warnings generated.
 Suppressed 5167 warnings (5167 in non-user code).
@@ -515,47 +515,47 @@ Use -header-filter=.* or leave it as default to display errors from all non-syst
 5029 warnings generated.
 Suppressed 5029 warnings (5029 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-46940 warnings generated.
-Suppressed 46958 warnings (46940 in non-user code, 18 NOLINT).
+47122 warnings generated.
+Suppressed 47140 warnings (47122 in non-user code, 18 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-40443 warnings generated.
-Suppressed 40443 warnings (40443 in non-user code).
+40559 warnings generated.
+Suppressed 40559 warnings (40559 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-38989 warnings generated.
-Suppressed 39003 warnings (38989 in non-user code, 14 NOLINT).
+39100 warnings generated.
+Suppressed 39114 warnings (39100 in non-user code, 14 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-38179 warnings generated.
-Suppressed 38180 warnings (38179 in non-user code, 1 NOLINT).
+38308 warnings generated.
+Suppressed 38309 warnings (38308 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 6303 warnings generated.
 Suppressed 6306 warnings (6303 in non-user code, 3 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-38142 warnings generated.
-Suppressed 38143 warnings (38142 in non-user code, 1 NOLINT).
+38266 warnings generated.
+Suppressed 38267 warnings (38266 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-41463 warnings generated.
-Suppressed 41466 warnings (41463 in non-user code, 3 NOLINT).
+41575 warnings generated.
+Suppressed 41578 warnings (41575 in non-user code, 3 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-38787 warnings generated.
-Suppressed 38788 warnings (38787 in non-user code, 1 NOLINT).
+38898 warnings generated.
+Suppressed 38899 warnings (38898 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-40161 warnings generated.
-Suppressed 40168 warnings (40161 in non-user code, 7 NOLINT).
+40273 warnings generated.
+Suppressed 40280 warnings (40273 in non-user code, 7 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-39033 warnings generated.
-Suppressed 39034 warnings (39033 in non-user code, 1 NOLINT).
+39145 warnings generated.
+Suppressed 39146 warnings (39145 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-38861 warnings generated.
-Suppressed 38863 warnings (38861 in non-user code, 2 NOLINT).
+38973 warnings generated.
+Suppressed 38975 warnings (38973 in non-user code, 2 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-39271 warnings generated.
-Suppressed 39273 warnings (39271 in non-user code, 2 NOLINT).
+39383 warnings generated.
+Suppressed 39385 warnings (39383 in non-user code, 2 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-42635 warnings generated.
-Suppressed 42636 warnings (42635 in non-user code, 1 NOLINT).
+42749 warnings generated.
+Suppressed 42750 warnings (42749 in non-user code, 1 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-37569 warnings generated.
-Suppressed 37569 warnings (37569 in non-user code).
+37680 warnings generated.
+Suppressed 37680 warnings (37680 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 5169 warnings generated.
 Suppressed 5169 warnings (5169 in non-user code).
@@ -563,8 +563,8 @@ Use -header-filter=.* or leave it as default to display errors from all non-syst
 5173 warnings generated.
 Suppressed 5173 warnings (5173 in non-user code).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
-37734 warnings generated.
-Suppressed 37737 warnings (37734 in non-user code, 3 NOLINT).
+37845 warnings generated.
+Suppressed 37848 warnings (37845 in non-user code, 3 NOLINT).
 Use -header-filter=.* or leave it as default to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
 5207 warnings generated.
 Suppressed 5207 warnings (5207 in non-user code).

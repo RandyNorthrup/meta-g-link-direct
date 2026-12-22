@@ -29,6 +29,27 @@ struct HandleCloser {
 };
 using Handle = std::unique_ptr<void, HandleCloser>;
 
+std::string queryHeader(HINTERNET request, DWORD level,
+                        const wchar_t* name = WINHTTP_HEADER_NAME_BY_INDEX) {
+    constexpr DWORD MaxHeaderBytes = 8192;
+    DWORD bytes = 0;
+    (void)WinHttpQueryHeaders(request, level, name, WINHTTP_NO_OUTPUT_BUFFER, &bytes,
+                              WINHTTP_NO_HEADER_INDEX);
+    if (bytes == 0 || bytes > MaxHeaderBytes) {
+        return {};
+    }
+    std::wstring value(bytes / sizeof(wchar_t), L'\0');
+    if (WinHttpQueryHeaders(request, level, name, value.data(), &bytes, WINHTTP_NO_HEADER_INDEX) ==
+        FALSE) {
+        return {};
+    }
+    value.resize(bytes / sizeof(wchar_t));
+    while (!value.empty() && value.back() == L'\0') {
+        value.pop_back();
+    }
+    return narrowUtf8(value);
+}
+
 } // namespace
 
 Reply post(std::string_view url, const std::vector<std::pair<std::string, std::string>>& headers,
@@ -57,6 +78,15 @@ Reply post(std::string_view url, const std::vector<std::pair<std::string, std::s
                                      WINHTTP_NO_PROXY_BYPASS, 0));
     if (!session) {
         reply.transport_error = "WinHttpOpen failed";
+        return reply;
+    }
+    // Meta's proxygen-bolt edge rejects WinHTTP's default TLS 1.2 / mixed ClientHello on
+    // graph.facebook-hardware.com/pair with an empty HTTP 403; TLS 1.3 passes on every Meta setup
+    // endpoint.
+    DWORD protocols = WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_3;
+    if (WinHttpSetOption(session.get(), WINHTTP_OPTION_SECURE_PROTOCOLS, &protocols,
+                         sizeof(protocols)) == FALSE) {
+        reply.transport_error = "WinHttpSetOption(TLS 1.3) failed";
         return reply;
     }
     const Handle connect(
@@ -106,6 +136,9 @@ Reply post(std::string_view url, const std::vector<std::pair<std::string, std::s
                         WINHTTP_HEADER_NAME_BY_INDEX, &status, &status_size,
                         WINHTTP_NO_HEADER_INDEX);
     reply.status = status;
+    reply.content_type = queryHeader(request.get(), WINHTTP_QUERY_CONTENT_TYPE);
+    reply.server = queryHeader(request.get(), WINHTTP_QUERY_SERVER);
+    reply.proxy_status = queryHeader(request.get(), WINHTTP_QUERY_CUSTOM, L"Proxy-Status");
 
     for (;;) {
         DWORD available = 0;

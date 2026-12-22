@@ -20,8 +20,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "c13eb627042595ea41417712bf67b5ff9f7ef477273418c5b4441ea59d1db405",
-    "recorded_at": "2026-11-17T15:26:59Z"
+    "inputs_sha256": "e25b50f32eeae9100f94821d32f8bebe8dfa89eeecf7949511b3bfbc7a18e725",
+    "recorded_at": "2026-12-22T00:56:35Z"
   },
   {
     "id": "playout-cadence",
@@ -44,8 +44,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "790ddf12cf856908be17a04db4109136ed15b0ac78413817ccf4bb66c0ae8ea2",
-    "recorded_at": "2026-11-17T15:27:40Z"
+    "inputs_sha256": "6128cf1a16c749a1512aa7979da5a5cc0d0f56cfe9e7363c6da61f325c021abe",
+    "recorded_at": "2026-12-22T00:57:22Z"
   },
   {
     "id": "datax-frame-boundary",
@@ -68,8 +68,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "592ca25e546654038dcaa2d8ebd4d91ebe5aa262245a956daae7604cf77196fe",
-    "recorded_at": "2026-11-17T15:28:21Z"
+    "inputs_sha256": "9bb5e012b3473ad362685dc99491381a48e34143c7f49c96bcbb4dcf3d073399",
+    "recorded_at": "2026-12-22T00:58:08Z"
   },
   {
     "id": "battery-change",
@@ -92,8 +92,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "8d68c6208fe1959dc63db6c2674a3e7d339116069431c2c65da4f41a4cc11cc6",
-    "recorded_at": "2026-11-17T15:29:04Z"
+    "inputs_sha256": "b12498cd0af2da73ae7c09d5bdbb4e89c9e10e7e94cfc297c502e476329d2f49",
+    "recorded_at": "2026-12-22T00:59:13Z"
   },
   {
     "id": "buffered-partial-read",
@@ -116,8 +116,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "dc50f5887a7b0ce25a01c688a3f8831836a99b7cdcda3e710874445efe2b4522",
-    "recorded_at": "2026-11-17T15:29:47Z"
+    "inputs_sha256": "28d6378f6b91cc35acd28407e60f465732bf18f70a13a2804516b187bc9faff0",
+    "recorded_at": "2026-12-22T01:00:20Z"
   },
   {
     "id": "login-state",
@@ -140,8 +140,32 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "281eaa2a10ebf6c2abbcb6cae6d030bdd884f3d419dda8a38773bb1ddedff92c",
-    "recorded_at": "2026-11-17T15:30:31Z"
+    "inputs_sha256": "c6a3c8196a84a95559cfda153ca20b110b8c8d7315eef9e59ed47520a935d593",
+    "recorded_at": "2026-12-22T01:01:07Z"
+  },
+  {
+    "id": "hardware-reply-redaction",
+    "gate": "test",
+    "baseline_exit": 0,
+    "mutated_exit": 1,
+    "restored_exit": 0,
+    "expected_diagnostic": "non-JSON 403 strips Proxy-Status and Content-Type parameters",
+    "observed_diagnostic": "non-JSON 403 strips Proxy-Status and Content-Type parameters: failed",
+    "path": "src/core/provision.cpp",
+    "before": "378424041d4e6571bd2aada2adf7b92f65c076f927e5458d2c135517cdbe33ba",
+    "mutated": "43d46e982ba9527803e8bcaa2e50f36f77ba8141ae969762374c6bcb77e49a1c",
+    "after": "378424041d4e6571bd2aada2adf7b92f65c076f927e5458d2c135517cdbe33ba",
+    "log": "reports/red/hardware-reply-redaction.txt",
+    "inputs": [
+      "src/core/provision.cpp",
+      "scripts/Invoke-Project.ps1",
+      "CMakeLists.txt",
+      "CMakePresets.json",
+      "dependencies.lock.json",
+      "tests"
+    ],
+    "inputs_sha256": "23158c2890e0f639c8e756a5968ca74451976e22cf82b707de78afbad8b8a675",
+    "recorded_at": "2026-12-22T01:01:54Z"
   },
   {
     "id": "module-metadata",
@@ -164,8 +188,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "6239710c413bc4b7e008e3e98b893dfb460b6779ad505c22b7ab16f309973512",
-    "recorded_at": "2026-11-17T15:31:16Z"
+    "inputs_sha256": "2b7b5e3147df39aa1f9551a206ac26ebf82a0b07c457302cc4848aa916633abe",
+    "recorded_at": "2026-12-22T01:02:35Z"
   },
   {
     "id": "probe-arguments",
@@ -188,8 +212,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "b26bbd7acb60d9a01d415ced2da76e6e2bfa4cedd31fe6a321469267faffd39d",
-    "recorded_at": "2026-11-17T15:32:17Z"
+    "inputs_sha256": "857d9937c45412547b6a2cb00448744d4573d606cd3c9ad155e667a2c19deba1",
+    "recorded_at": "2026-12-22T01:03:46Z"
   },
   {
     "id": "classic-connection-claim",
@@ -212,8 +236,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "d946a8ab3b02ae6f645f59339fa312c2c28f5658dbffd13ccaf2452cf8911bcc",
-    "recorded_at": "2026-11-17T15:33:30Z"
+    "inputs_sha256": "196fa0034196088ec73032083a7e4a1e1be72daa689fdcc50e613d5d7e95b825",
+    "recorded_at": "2026-12-22T01:05:02Z"
   },
   {
     "id": "private-address-validation",
@@ -236,8 +260,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "fc081c875f81c6412d5b7f0a12ae29da9bb3fb1f5eaa6a2cf3f4a1f5a14c6088",
-    "recorded_at": "2026-11-17T15:33:36Z"
+    "inputs_sha256": "cbd4fc0ee5d3da42a0020435f6b5956adef202f101b2570ea89f081fc6f568aa",
+    "recorded_at": "2026-12-22T01:05:07Z"
   },
   {
     "id": "uncached-query-loop",
@@ -260,8 +284,8 @@
       "dependencies.lock.json",
       "tests/live.Tests.ps1"
     ],
-    "inputs_sha256": "03521ff7c1fc5a2a3e6e07b7c707d166dc8d4d123e85be1f6c16afbe833de740",
-    "recorded_at": "2026-11-02T06:01:59Z"
+    "inputs_sha256": "970590427e8f89d5ac36aa7a5b317f9394bd740f2287ea7832d373ed9cd6695e",
+    "recorded_at": "2026-12-22T01:06:58Z"
   },
   {
     "id": "format",
@@ -281,8 +305,8 @@
       "scripts/Invoke-Project.ps1",
       ".clang-format"
     ],
-    "inputs_sha256": "72d652f93f6b2fa47b338a5b2b6e0880ed2ffdba33e0ee5d4e27263ed98db21a",
-    "recorded_at": "2026-11-02T06:02:04Z"
+    "inputs_sha256": "2b3aee28b0d0cff39df81b7b2697c1f95400076a36219835735411ae34d614dd",
+    "recorded_at": "2026-12-22T01:07:03Z"
   },
   {
     "id": "owned-header",
@@ -305,8 +329,8 @@
       "dependencies.lock.json",
       ".clang-tidy"
     ],
-    "inputs_sha256": "6fb22d7093c16b2f18f7bcb19db9fefaf956dbea057055682b0a3991cce80cef",
-    "recorded_at": "2026-11-02T06:12:31Z"
+    "inputs_sha256": "e4fcbc7f4c7d745e307853043e99a457964a2d03168f8adec9508160b6a56dfa",
+    "recorded_at": "2026-12-22T01:21:22Z"
   },
   {
     "id": "compiler-types",
@@ -328,8 +352,8 @@
       "CMakePresets.json",
       "dependencies.lock.json"
     ],
-    "inputs_sha256": "1e17740b7011f881f413a83fe6093752f164aae69516ea5f589c521c4a2169ef",
-    "recorded_at": "2026-11-02T06:12:52Z"
+    "inputs_sha256": "7a4cbb67cb6d657c97b650db21e02309acafc118f0619aa12abca3ddb696e3aa",
+    "recorded_at": "2026-12-22T01:21:44Z"
   },
   {
     "id": "unused-code",
@@ -352,8 +376,8 @@
       "dependencies.lock.json",
       ".cppcheck-obs.cfg"
     ],
-    "inputs_sha256": "8ba81dababe82fcd5cb9be75925a58a48f8365e2311a7995328468d1ae42f351",
-    "recorded_at": "2026-11-02T06:13:19Z"
+    "inputs_sha256": "962714c7e529320ff1991093f44c1b085f2f193bed63794cc1d14cd593e23d09",
+    "recorded_at": "2026-12-22T01:22:14Z"
   },
   {
     "id": "script-analysis",
@@ -362,18 +386,18 @@
     "mutated_exit": 1,
     "restored_exit": 0,
     "expected_diagnostic": "PSUseApprovedVerbs",
-    "observed_diagnostic": "PSUseApprovedVerbs Warning  Invoke-Project.ps1 746  The cmdlet 'Badverb-RedDrill' uses an unapproved verb.",
+    "observed_diagnostic": "PSUseApprovedVerbs Warning  Invoke-Project.ps1 754  The cmdlet 'Badverb-RedDrill' uses an unapproved verb.",
     "path": "scripts/Invoke-Project.ps1",
-    "before": "f5b4b2f38c1bb6e046795b0a7f3018870bfa12d4e8512c9a87fdb21ba8009e9b",
-    "mutated": "2141a6215ba38d77d6e9e76ad3441f3f060dfbb86a2a876ee41f6808ae60f6b7",
-    "after": "f5b4b2f38c1bb6e046795b0a7f3018870bfa12d4e8512c9a87fdb21ba8009e9b",
+    "before": "70d1424d137e62095cea9422216292582778859b8f2acdb64089dc7b075f5b4b",
+    "mutated": "8c5bcd25f23f15803dc98605dc9e61507956191bb49f40a3d39ec2be1505fafc",
+    "after": "70d1424d137e62095cea9422216292582778859b8f2acdb64089dc7b075f5b4b",
     "log": "reports/red/script-analysis.txt",
     "inputs": [
       "scripts/Invoke-Project.ps1",
       "PSScriptAnalyzerSettings.psd1"
     ],
-    "inputs_sha256": "0799799e409deb5d2d94d50ccbd89673fade120e8d776ba284cb5a9e5c504d20",
-    "recorded_at": "2026-11-02T06:13:34Z"
+    "inputs_sha256": "c344fcf674fe128149c536f8f16f4e7bec9bbec7f398bd672feb98d665e25904",
+    "recorded_at": "2026-12-22T01:22:33Z"
   },
   {
     "id": "workflow-security",
@@ -393,8 +417,8 @@
       "scripts/Invoke-Project.ps1",
       ".github/workflows"
     ],
-    "inputs_sha256": "0f8988f974b95c802eb4e2adadc4efb311c11e3f076e09f36304a3b6fa6a892f",
-    "recorded_at": "2026-11-02T06:13:36Z"
+    "inputs_sha256": "69185059a4a2f18d01a1ff768cb4cdcc4182445af5747efa8e961d4f67013b7e",
+    "recorded_at": "2026-12-22T01:22:34Z"
   },
   {
     "id": "secret-scanner",
@@ -403,10 +427,10 @@
     "mutated_exit": 1,
     "restored_exit": 0,
     "expected_diagnostic": "leaks found",
-    "observed_diagnostic": "10:13PM WRN leaks found: 1",
+    "observed_diagnostic": "5:22PM WRN leaks found: 1",
     "path": "src/protocol/sdu.cpp",
     "before": "53d659868e94a518e5fb184fdc191d4906d230a224e9639d3704f0c7468ebf47",
-    "mutated": "a7cf18b76520af957382ddff1d83c58e2e888cbd443349f315e2f55f95a2dcbb",
+    "mutated": "d58865ca69cb95d8ca6368471257a81ba77c49c233822de8fdafea9b02885b4b",
     "after": "53d659868e94a518e5fb184fdc191d4906d230a224e9639d3704f0c7468ebf47",
     "log": "reports/red/secret-scanner.txt",
     "inputs": [
@@ -414,8 +438,8 @@
       "scripts/Invoke-Project.ps1",
       ".gitleaks.toml"
     ],
-    "inputs_sha256": "49e92a5787eca867fef504eb1cbec54e4873cbe56c8f788ce2f59e9c07e289a1",
-    "recorded_at": "2026-11-02T06:13:39Z"
+    "inputs_sha256": "beb5b7171d6a61453cc22382aff0a2a71e9bc59d57a6531c30ec8587c7bf9d39",
+    "recorded_at": "2026-12-22T01:22:40Z"
   },
   {
     "id": "unsafe-copy",
@@ -435,8 +459,8 @@
       "scripts/Invoke-Project.ps1",
       ".semgrep.yml"
     ],
-    "inputs_sha256": "e55acabd4081af9c672c5fe79e5dcaebd3ae6c9b295f7a54f7a9f18b6fece05a",
-    "recorded_at": "2026-11-02T06:13:56Z"
+    "inputs_sha256": "96026d8eec45725b3e0c31e28a29f3dcff7d095419add7fd101a4395796b045b",
+    "recorded_at": "2026-12-22T01:23:04Z"
   },
   {
     "id": "duplicated-code",
@@ -458,8 +482,8 @@
       "package-lock.json",
       ".jscpd.json"
     ],
-    "inputs_sha256": "7249a43288c06f6cc96f9e94a2b87bbc746581f7852794eaa3a93ff589658dd2",
-    "recorded_at": "2026-11-02T06:13:59Z"
+    "inputs_sha256": "3c0d1e8d764482087496cab840b4f360e63fb43498223fca9f86ce03abae5df6",
+    "recorded_at": "2026-12-22T01:23:08Z"
   },
   {
     "id": "address-sanitizer",
@@ -468,7 +492,7 @@
     "mutated_exit": 1,
     "restored_exit": 0,
     "expected_diagnostic": "AddressSanitizer: heap-buffer-overflow",
-    "observed_diagnostic": "==45484==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x11d9dfca0034 at pc 0x7ff755b153de bp 0x0055719dfb90 sp 0x0055719dfb98",
+    "observed_diagnostic": "==21304==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x11d3efca0034 at pc 0x7ff6e92553de bp 0x0037d091f8e0 sp 0x0037d091f8e8",
     "path": "tests/sdu_tests.cpp",
     "before": "ecebacb95369954308e0431df4fd8fbfed85275b09e7b1b0be13556494df32fd",
     "mutated": "f0b8a6f71a8f96f071d86024029c536756dd654d9beaea73b9a22d9535147d2e",
@@ -482,8 +506,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "ad198a7258347bdedc5c6bb7f9468261b870b35340a3c4c1af2433e423d2c9b9",
-    "recorded_at": "2026-11-17T15:33:59Z"
+    "inputs_sha256": "d8e3c64edfc1ef171a96005b30bc13e1015aa68686bc2116d7d1550df822009a",
+    "recorded_at": "2026-12-22T01:23:44Z"
   },
   {
     "id": "dependency-npm",
@@ -495,7 +519,7 @@
     "observed_diagnostic": "Command Injection in lodash - https://github.com/advisories/GHSA-35jh-r3h4-6jhm",
     "path": "package-lock.json",
     "before": "4deb7e5248da52fcdb7385dc9c96f915f841e3509466222990bd7a751770dd16",
-    "mutated": "55a94e0ca609f9c43263164d98163a9057daf13c65dd980eccc570ad31f8c11f",
+    "mutated": "cffc443780f81a017c9ba63e30aa60c4f7b683a5847ead10586558815c1c7d48",
     "after": "4deb7e5248da52fcdb7385dc9c96f915f841e3509466222990bd7a751770dd16",
     "log": "reports/red/dependency-npm.txt",
     "inputs": [
@@ -503,8 +527,8 @@
       "scripts/Invoke-Project.ps1",
       "package.json"
     ],
-    "inputs_sha256": "baba6df4eba55450e6dc50a51a7f4c79daf2941e1fe8dd4e75317f152a98f078",
-    "recorded_at": "2026-11-02T06:14:33Z"
+    "inputs_sha256": "22d112ecf99f0e1e00d8e6373a5224f8cac2eba7f0d9f7838c61d81f02943a7f",
+    "recorded_at": "2026-12-22T01:23:48Z"
   },
   {
     "id": "dependency-osv",
@@ -516,7 +540,7 @@
     "observed_diagnostic": "| https://osv.dev/GHSA-35jh-r3h4-6jhm | 7.2  | npm       | lodash (dev) | 4.17.20 | 4.17.21       | package-lock.json |",
     "path": "package-lock.json",
     "before": "4deb7e5248da52fcdb7385dc9c96f915f841e3509466222990bd7a751770dd16",
-    "mutated": "55a94e0ca609f9c43263164d98163a9057daf13c65dd980eccc570ad31f8c11f",
+    "mutated": "cffc443780f81a017c9ba63e30aa60c4f7b683a5847ead10586558815c1c7d48",
     "after": "4deb7e5248da52fcdb7385dc9c96f915f841e3509466222990bd7a751770dd16",
     "log": "reports/red/dependency-osv.txt",
     "inputs": [
@@ -524,8 +548,8 @@
       "scripts/Invoke-Project.ps1",
       "package.json"
     ],
-    "inputs_sha256": "baba6df4eba55450e6dc50a51a7f4c79daf2941e1fe8dd4e75317f152a98f078",
-    "recorded_at": "2026-11-02T06:14:36Z"
+    "inputs_sha256": "22d112ecf99f0e1e00d8e6373a5224f8cac2eba7f0d9f7838c61d81f02943a7f",
+    "recorded_at": "2026-12-22T01:23:52Z"
   },
   {
     "id": "whatif-guard",
@@ -536,16 +560,16 @@
     "expected_diagnostic": "Expected strings to be the same",
     "observed_diagnostic": "Expected strings to be the same, but they were different.",
     "path": "scripts/Invoke-Project.ps1",
-    "before": "f5b4b2f38c1bb6e046795b0a7f3018870bfa12d4e8512c9a87fdb21ba8009e9b",
-    "mutated": "720401816c3b26074017e99ae71d5db0ea750f108bad45e44d7a94001f7129cc",
-    "after": "f5b4b2f38c1bb6e046795b0a7f3018870bfa12d4e8512c9a87fdb21ba8009e9b",
+    "before": "70d1424d137e62095cea9422216292582778859b8f2acdb64089dc7b075f5b4b",
+    "mutated": "a5e366ecd685bf8eb653b94a4f67957da6fa80cb53ac160666f73bdc6b5f3661",
+    "after": "70d1424d137e62095cea9422216292582778859b8f2acdb64089dc7b075f5b4b",
     "log": "reports/red/whatif-guard.txt",
     "inputs": [
       "scripts/Invoke-Project.ps1",
       "tests/runner.Tests.ps1"
     ],
-    "inputs_sha256": "1410d7cf24d084dedc94c9fc2f93c7f377fa12e08425a17e0a21d851ff950e70",
-    "recorded_at": "2026-11-02T06:14:48Z"
+    "inputs_sha256": "c7df6e3e542bcaaedcac240406d6fe3284ec602741218fe96ec4886b1b0bd01d",
+    "recorded_at": "2026-12-22T01:24:03Z"
   },
   {
     "id": "native-exit-propagation",
@@ -556,16 +580,16 @@
     "expected_diagnostic": "Expected 0 to be different from the actual value",
     "observed_diagnostic": "Expected 0 to be different from the actual value, but got the same value.",
     "path": "scripts/Invoke-Project.ps1",
-    "before": "f5b4b2f38c1bb6e046795b0a7f3018870bfa12d4e8512c9a87fdb21ba8009e9b",
-    "mutated": "3747c28148799b7a07f60b998f147cc2f20100fde9cedaef11437263aeaedcd3",
-    "after": "f5b4b2f38c1bb6e046795b0a7f3018870bfa12d4e8512c9a87fdb21ba8009e9b",
+    "before": "70d1424d137e62095cea9422216292582778859b8f2acdb64089dc7b075f5b4b",
+    "mutated": "d5a36ce6b33d4e9677670854f53a51e627ef7af0991c93e3429517fe45d1518b",
+    "after": "70d1424d137e62095cea9422216292582778859b8f2acdb64089dc7b075f5b4b",
     "log": "reports/red/native-exit-propagation.txt",
     "inputs": [
       "scripts/Invoke-Project.ps1",
       "tests/runner.Tests.ps1"
     ],
-    "inputs_sha256": "1410d7cf24d084dedc94c9fc2f93c7f377fa12e08425a17e0a21d851ff950e70",
-    "recorded_at": "2026-11-02T06:14:58Z"
+    "inputs_sha256": "c7df6e3e542bcaaedcac240406d6fe3284ec602741218fe96ec4886b1b0bd01d",
+    "recorded_at": "2026-12-22T01:24:14Z"
   },
   {
     "id": "installer-drive-letter",
@@ -585,8 +609,8 @@
       "scripts/Invoke-Project.ps1",
       "tests/installer.Tests.ps1"
     ],
-    "inputs_sha256": "e607e1b43a56ece365cfe42bf31117f2920cbfe21069a769872ba2835b894436",
-    "recorded_at": "2026-11-02T06:15:03Z"
+    "inputs_sha256": "f58d2803a053253ed763ef1947727695b7bfb34930e4878d7d53f7a146975f34",
+    "recorded_at": "2026-12-22T01:24:21Z"
   },
   {
     "id": "drill-reuse",
@@ -597,15 +621,15 @@
     "expected_diagnostic": "because a drill whose inputs changed must run again",
     "observed_diagnostic": "Expected $null or empty, because a drill whose inputs changed must run again, but got @{id=passing; baseline_exit=0; mutated_exit=1; restored_exit=0; inputs_sha256=abc}.",
     "path": "scripts/Invoke-Project.ps1",
-    "before": "f5b4b2f38c1bb6e046795b0a7f3018870bfa12d4e8512c9a87fdb21ba8009e9b",
-    "mutated": "6e55893d39bccc4651a164f0a488457cb0b4336ac2d2b8d915b6ebc59683b2cd",
-    "after": "f5b4b2f38c1bb6e046795b0a7f3018870bfa12d4e8512c9a87fdb21ba8009e9b",
+    "before": "70d1424d137e62095cea9422216292582778859b8f2acdb64089dc7b075f5b4b",
+    "mutated": "9c5847eb9ce6c23db353fcc106346671fd54ae5804564f68769a6077c543cf26",
+    "after": "70d1424d137e62095cea9422216292582778859b8f2acdb64089dc7b075f5b4b",
     "log": "reports/red/drill-reuse.txt",
     "inputs": [
       "scripts/Invoke-Project.ps1",
       "tests/runner.Tests.ps1"
     ],
-    "inputs_sha256": "1410d7cf24d084dedc94c9fc2f93c7f377fa12e08425a17e0a21d851ff950e70",
-    "recorded_at": "2026-11-02T06:15:13Z"
+    "inputs_sha256": "c7df6e3e542bcaaedcac240406d6fe3284ec602741218fe96ec4886b1b0bd01d",
+    "recorded_at": "2026-12-22T01:24:33Z"
   }
 ]

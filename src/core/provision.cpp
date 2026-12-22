@@ -16,8 +16,10 @@
 #include <algorithm>
 #include <array>
 #include <chrono>
+#include <cstddef>
 #include <cstdint>
 #include <cstdio>
+#include <format>
 #include <optional>
 #include <string>
 #include <string_view>
@@ -40,8 +42,13 @@ constexpr std::string_view UserAgent =
 constexpr std::string_view FormUrlEncoded = "application/x-www-form-urlencoded";
 constexpr unsigned HttpErrorStatus = 400;
 constexpr unsigned HttpServerError = 500;
+constexpr std::size_t MaxHeaderDetailLength = 64;
+constexpr std::size_t MaxErrorDetailLength = 120;
+constexpr unsigned PrintableAsciiLow = 0x20;
+constexpr unsigned PrintableAsciiHigh = 0x7E;
 
 constexpr std::uint16_t IdentityService = 36;
+constexpr std::uint16_t StatusInvalidUserId = 0x1042;
 constexpr std::uint16_t MtIdentityRequest = 0x3000;
 constexpr std::uint16_t MtIdentityResponse = 0x3001;
 constexpr std::uint16_t MtSkipChallenge = 0x2000;
@@ -51,19 +58,113 @@ constexpr std::uint16_t MtStartChangeOwnerResp = 0x2003;
 constexpr std::uint16_t MtFinishChangeOwnerReq = 0x2004;
 constexpr std::uint16_t MtFinishChangeOwnerResp = 0x2005;
 constexpr auto StepTimeout = 20s;
+// Some glasses ack SkipChallenge and still wait for a capture-button press on StartChangeOwner.
+constexpr auto StartChangeOwnerTimeout = 90s;
 
 ByteView view(std::string_view text) {
     // NOLINTNEXTLINE(cppcoreguidelines-pro-type-reinterpret-cast) — byte view of the form text.
     return {reinterpret_cast<const std::uint8_t*>(text.data()), text.size()};
 }
 
+ByteView viewOf(const Bytes& bytes) { return {bytes.data(), bytes.size()}; }
+
 bool httpDebug() { return platform::environmentFlag("MGL_HTTP_DEBUG"); }
 
 std::string toString(ByteView data) { return {data.begin(), data.end()}; }
 
-// Debug traces name request fields and reply keys but never print values: request bodies carry
-// the app and user tokens, and replies carry ownership receipts and account ids. Trace writes are
-// best effort; a failed stderr write does not affect the request.
+// Sanitises a response header or error field for logs and user-facing errors: trims whitespace,
+// optionally stops before ';' or ',' (stripping media parameters and Proxy-Status tokens such as
+// e_clientaddr), keeps printable ASCII only, and bounds the length.
+std::string cleanText(std::string_view raw, bool first_token, std::size_t max_length) {
+    if (first_token) {
+        const auto cut = raw.find_first_of(";,");
+        if (cut != std::string_view::npos) {
+            raw = raw.substr(0, cut);
+        }
+    }
+    while (!raw.empty() && (raw.front() == ' ' || raw.front() == '\t' || raw.front() == '\r' ||
+                            raw.front() == '\n')) {
+        raw.remove_prefix(1);
+    }
+    while (!raw.empty() &&
+           (raw.back() == ' ' || raw.back() == '\t' || raw.back() == '\r' || raw.back() == '\n')) {
+        raw.remove_suffix(1);
+    }
+    std::string out;
+    out.reserve(std::min(raw.size(), max_length));
+    for (const char ch : raw) {
+        const auto byte = static_cast<unsigned char>(ch);
+        if (byte >= PrintableAsciiLow && byte <= PrintableAsciiHigh) {
+            out.push_back(ch);
+            if (out.size() >= max_length) {
+                break;
+            }
+        }
+    }
+    return out;
+}
+
+// Formats the safe response metadata of a non-JSON reply: status, byte size, media type, server
+// name and Proxy-Status error token (parameters stripped).
+std::string describeNonJsonReply(const http::Reply& reply) {
+    std::string out = "HTTP " + std::to_string(reply.status);
+    if (reply.body.empty()) {
+        out += ", empty body";
+    } else {
+        out += ", " + std::to_string(reply.body.size()) + " bytes";
+    }
+    if (const auto ct = cleanText(reply.content_type, true, MaxHeaderDetailLength); !ct.empty()) {
+        out += ", content-type " + ct;
+    }
+    if (const auto srv = cleanText(reply.server, false, MaxHeaderDetailLength); !srv.empty()) {
+        out += ", server " + srv;
+    }
+    if (const auto ps = cleanText(reply.proxy_status, true, MaxHeaderDetailLength); !ps.empty()) {
+        out += ", proxy-status " + ps;
+    }
+    return out;
+}
+
+// Formats Meta's JSON error object: its message plus code, subcode and user text when present.
+std::string describeMetaError(const json::Value& err, unsigned status) {
+    std::string out = err.stringAt("message").value_or("Meta HTTP " + std::to_string(status));
+    constexpr std::array<std::string_view, 4> ExtraKeys{
+        "code",
+        "error_subcode",
+        "error_user_title",
+        "error_user_msg",
+    };
+    std::string extras;
+    for (const auto key : ExtraKeys) {
+        const auto* field = err.at(key);
+        if (field == nullptr ||
+            (field->kind() != json::Kind::String && field->kind() != json::Kind::Number &&
+             field->kind() != json::Kind::Bool)) {
+            continue;
+        }
+        const auto value = cleanText(field->string(), false, MaxErrorDetailLength);
+        if (value.empty()) {
+            continue;
+        }
+        if (!extras.empty()) {
+            extras += ", ";
+        }
+        extras += std::string(key) + " " + value;
+    }
+    if (!extras.empty()) {
+        out += " (" + extras + ")";
+    }
+    return out;
+}
+
+void debugLine(const std::string& line) {
+    (void)std::fputs(line.c_str(), stderr);
+    (void)std::fputc('\n', stderr);
+}
+
+// Debug traces name request fields and reply keys/headers but never print values: request bodies
+// carry app and user tokens, and replies carry ownership receipts and account ids. Trace writes
+// are best effort; a failed stderr write does not affect the request.
 void debugRequest(std::string_view url,
                   const std::vector<std::pair<std::string, std::string>>& fields) {
     std::string line = "[post] " + std::string(url) + " fields:";
@@ -71,13 +172,12 @@ void debugRequest(std::string_view url,
         line += ' ';
         line += field.first;
     }
-    line += '\n';
-    (void)std::fputs(line.c_str(), stderr);
+    debugLine(line);
 }
 
-void debugReply(std::string_view label, unsigned status, ByteView body) {
-    std::string line = std::string(label) + " HTTP " + std::to_string(status);
-    const auto parsed = json::parse(toString(body));
+void debugReply(std::string_view label, const http::Reply& reply) {
+    std::string line = std::string(label) + " " + describeNonJsonReply(reply);
+    const auto parsed = json::parse(toString(reply.body));
     if (parsed && parsed->kind() == json::Kind::Object) {
         line += " keys:";
         for (const auto& member : parsed->object()) {
@@ -85,11 +185,10 @@ void debugReply(std::string_view label, unsigned status, ByteView body) {
             line += member.first;
         }
         if (const auto* err = parsed->at("error")) {
-            line += " error: " + err->stringAt("message").value_or("(no message)");
+            line += " error: " + describeMetaError(*err, reply.status);
         }
     }
-    line += '\n';
-    (void)std::fputs(line.c_str(), stderr);
+    debugLine(line);
 }
 
 std::string randomState() {
@@ -177,7 +276,7 @@ http::Reply sendForm(std::string_view url,
     }
     auto reply = http::post(url, headers, body, UserAgent);
     if (httpDebug()) {
-        debugReply("[reply]", reply.status, reply.body);
+        debugReply("[reply]", reply);
     }
     return reply;
 }
@@ -206,18 +305,11 @@ std::optional<json::Value> readJsonReply(unsigned status, std::string_view body,
     return parsed;
 }
 
-std::optional<json::Value> postForm(std::string_view url,
-                                    const std::vector<std::pair<std::string, std::string>>& fields,
-                                    bool gzip_body, std::string& error) {
-    const auto reply = sendForm(url, fields, gzip_body);
-    return readJsonReply(reply.status, toString(reply.body), error);
-}
-
 // Await one svc36 message of the given type; fills payload. Returns false on timeout or a status
 // frame (which sets glasses_status).
-bool awaitType(GlassesSession& session, std::uint16_t type, Bytes& payload,
-               std::uint16_t& glasses_status, std::string& error) {
-    const auto deadline = std::chrono::steady_clock::now() + StepTimeout;
+bool awaitType(GlassesSession& session, std::uint16_t type, std::chrono::seconds timeout,
+               Bytes& payload, std::uint16_t& glasses_status, std::string& error) {
+    const auto deadline = std::chrono::steady_clock::now() + timeout;
     while (std::chrono::steady_clock::now() < deadline) {
         const auto remaining = std::chrono::duration_cast<std::chrono::milliseconds>(
             deadline - std::chrono::steady_clock::now());
@@ -232,7 +324,10 @@ bool awaitType(GlassesSession& session, std::uint16_t type, Bytes& payload,
         if (message->has_error) {
             glasses_status = message->error;
             if (message->error != datax::StatusSuccess) {
-                error = "the glasses rejected the step";
+                error = message->error == StatusInvalidUserId
+                            ? "these glasses belong to another Meta account (status 0x1042)"
+                            : std::format("the glasses rejected the step (status 0x{:04x})",
+                                          message->error);
                 return false;
             }
             continue;
@@ -250,9 +345,9 @@ bool awaitType(GlassesSession& session, std::uint16_t type, Bytes& payload,
 // glasses' or transport's reason, or fallback_error when neither gave one.
 bool identityStep(GlassesSession& session, std::uint16_t request_type, ByteView request,
                   std::uint16_t reply_type, Bytes& payload, ProvisionResult& result,
-                  std::string_view fallback_error) {
+                  std::string_view fallback_error, std::chrono::seconds timeout = StepTimeout) {
     if (session.sendOnService(IdentityService, request_type, request) &&
-        awaitType(session, reply_type, payload, result.glasses_status, result.error)) {
+        awaitType(session, reply_type, timeout, payload, result.glasses_status, result.error)) {
         return true;
     }
     if (result.error.empty()) {
@@ -300,6 +395,68 @@ ExchangeReply readTokenExchange(unsigned status, std::string_view body) {
     return result;
 }
 
+std::optional<DeviceIdentity> parseDeviceIdentity(ByteView payload, std::string& error) {
+    const auto parsed = proto::Message::parse(payload);
+    if (!parsed) {
+        error = "unreadable identity response";
+        return std::nullopt;
+    }
+    DeviceIdentity out;
+    if (const auto reg = parsed->bytes(3)) {
+        out.registration.assign(reg->begin(), reg->end());
+    }
+    if (const auto secondary = parsed->bytes(5)) {
+        out.secondary_cert.assign(secondary->begin(), secondary->end());
+    }
+    const auto cert = parsed->bytes(1);
+    if (!cert || cert->empty()) {
+        error = out.registration.empty()
+                    ? "identity response missing certificate"
+                    : std::format("the glasses sent no device certificate (registration package "
+                                  "{} bytes); set them up once in the Meta AI app first",
+                                  out.registration.size());
+        return std::nullopt;
+    }
+    const auto serial_bytes = parsed->bytes(2);
+    if (!serial_bytes || serial_bytes->empty()) {
+        error = "identity response missing serial";
+        return std::nullopt;
+    }
+    out.cert.assign(cert->begin(), cert->end());
+    out.serial = toString(*serial_bytes);
+    return out;
+}
+
+std::optional<json::Value> readHardwareReply(std::string_view endpoint, const http::Reply& reply,
+                                             std::string_view sent_summary, std::string& error) {
+    const std::string prefix = std::string(endpoint) + ": ";
+    const std::string suffix =
+        sent_summary.empty() ? std::string() : "; " + std::string(sent_summary);
+    if (reply.status == 0) {
+        error = prefix + "network error contacting Meta";
+        if (!reply.transport_error.empty()) {
+            error += " (" + cleanText(reply.transport_error, false, MaxErrorDetailLength) + ")";
+        }
+        error += suffix;
+        return std::nullopt;
+    }
+    auto parsed = json::parse(toString(reply.body));
+    if (!parsed) {
+        error =
+            prefix + "Meta returned a non-JSON body (" + describeNonJsonReply(reply) + ")" + suffix;
+        return std::nullopt;
+    }
+    if (const auto* err = parsed->at("error")) {
+        error = prefix + describeMetaError(*err, reply.status) + suffix;
+        return std::nullopt;
+    }
+    if (reply.status >= HttpErrorStatus) {
+        error = prefix + "Meta HTTP " + std::to_string(reply.status) + suffix;
+        return std::nullopt;
+    }
+    return parsed;
+}
+
 namespace {
 std::optional<std::string> exchangeCode(const std::string& code, std::string& error) {
     const std::vector<std::pair<std::string, std::string>> fields{
@@ -331,7 +488,7 @@ std::optional<std::string> arLogin(const std::string& frla, const std::string& a
     };
     const auto reply = http::post(ArLoginUrl, headers, view(encoded), UserAgent);
     if (httpDebug()) {
-        debugReply("[ar-login]", reply.status, reply.body);
+        debugReply("[ar-login]", reply);
     }
     if (reply.status == 0) {
         error = "network error contacting ar.graph";
@@ -393,18 +550,16 @@ ProvisionResult runChangeOwner(GlassesSession& session, const crypto::OwnerKey& 
                       "could not ask the glasses who they are")) {
         return result;
     }
-    const auto identity = proto::Message::parse(payload);
+    const auto identity = parseDeviceIdentity(viewOf(payload), result.error);
     if (!identity) {
-        result.error = "unreadable identity response";
         return result;
     }
-    const auto cert = identity->bytes(1);
-    const auto serial_bytes = identity->bytes(2);
-    if (!cert || !serial_bytes) {
-        result.error = "identity response missing certificate or serial";
-        return result;
+    if (httpDebug()) {
+        debugLine(std::format(
+            "[provision] identity: cert={} B, serial={} chars, reg={} B, secondary_cert={} B",
+            identity->cert.size(), identity->serial.size(), identity->registration.size(),
+            identity->secondary_cert.size()));
     }
-    const std::string serial = toString(*serial_bytes);
 
     result.stage = ProvisionStage::SkipChallenge;
     if (!identityStep(session, MtSkipChallenge, {}, MtSkipChallengeAck, payload, result,
@@ -417,6 +572,9 @@ ProvisionResult runChangeOwner(GlassesSession& session, const crypto::OwnerKey& 
         result.error = "skip-challenge ack had no nonce";
         return result;
     }
+    if (httpDebug()) {
+        debugLine(std::format("[provision] skip_challenge: nonce={} B", nonce->size()));
+    }
 
     result.stage = ProvisionStage::PairRequest;
     json::Object additional;
@@ -425,14 +583,24 @@ ProvisionResult runChangeOwner(GlassesSession& session, const crypto::OwnerKey& 
     additional.emplace_back("app_pubkey",
                             json::Value::makeString(encoding::base64Encode(
                                 ByteView(owner.publicKey().data(), owner.publicKey().size()))));
-    additional.emplace_back("secondary_cert", json::Value::makeString(""));
+    additional.emplace_back(
+        "secondary_cert",
+        json::Value::makeString(identity->secondary_cert.empty()
+                                    ? std::string()
+                                    : encoding::base64Encode(viewOf(identity->secondary_cert))));
     auto pair_fields = commonFields(hw_token, user_token);
-    pair_fields.emplace_back("device_cert", encoding::base64Encode(*cert));
-    pair_fields.emplace_back("serial_number", serial);
+    pair_fields.emplace_back("device_cert", encoding::base64Encode(viewOf(identity->cert)));
+    pair_fields.emplace_back("serial_number", identity->serial);
     pair_fields.emplace_back("additional_data",
                              json::pythonDumps(json::Value::makeObject(std::move(additional))));
+    const auto pair_request_sent =
+        std::format("sent cert {} B, serial {} chars, nonce {} B, key {} B, secondary_cert {} B",
+                    identity->cert.size(), identity->serial.size(), nonce->size(),
+                    owner.publicKey().size(), identity->secondary_cert.size());
+    const auto pending_http =
+        sendForm(GraphBase.data() + std::string("/pair_request"), pair_fields, false);
     auto pending_reply =
-        postForm(GraphBase.data() + std::string("/pair_request"), pair_fields, false, result.error);
+        readHardwareReply("pair_request", pending_http, pair_request_sent, result.error);
     if (!pending_reply) {
         return result;
     }
@@ -443,7 +611,8 @@ ProvisionResult runChangeOwner(GlassesSession& session, const crypto::OwnerKey& 
 
     result.stage = ProvisionStage::StartChangeOwner;
     if (!identityStep(session, MtStartChangeOwnerReq, pending->encode(), MtStartChangeOwnerResp,
-                      payload, result, "the glasses did not accept the pending receipt")) {
+                      payload, result, "the glasses did not accept the pending receipt",
+                      StartChangeOwnerTimeout)) {
         return result;
     }
     const auto device_pending = proto::Message::parse(payload);
@@ -453,14 +622,20 @@ ProvisionResult runChangeOwner(GlassesSession& session, const crypto::OwnerKey& 
         result.error = "device pending receipt was malformed";
         return result;
     }
+    if (httpDebug()) {
+        debugLine(std::format("[provision] start_change_owner: receipt={} B, sig={} B",
+                              device_body->size(), device_sig->size()));
+    }
 
     result.stage = ProvisionStage::Pair;
     auto final_fields = commonFields(hw_token, user_token);
     final_fields.emplace_back("device_pending_ownership_receipt", toString(*device_body));
     final_fields.emplace_back("device_pending_ownership_receipt_signature",
                               encoding::base64Encode(*device_sig));
-    auto final_reply =
-        postForm(GraphBase.data() + std::string("/pair"), final_fields, false, result.error);
+    const auto pair_sent =
+        std::format("sent receipt {} B, sig {} B", device_body->size(), device_sig->size());
+    const auto final_http = sendForm(GraphBase.data() + std::string("/pair"), final_fields, false);
+    auto final_reply = readHardwareReply("pair", final_http, pair_sent, result.error);
     if (!final_reply) {
         return result;
     }
@@ -478,10 +653,10 @@ ProvisionResult runChangeOwner(GlassesSession& session, const crypto::OwnerKey& 
 
     // The final receipt body names the serial and user id.
     if (const auto body = json::parse(toString(final_receipt->body_json))) {
-        result.serial = body->stringAt("serial").value_or(serial);
+        result.serial = body->stringAt("serial").value_or(identity->serial);
         result.user_id = body->stringAt("user_id").value_or("");
     } else {
-        result.serial = serial;
+        result.serial = identity->serial;
     }
     result.stage = ProvisionStage::Done;
     result.ok = true;

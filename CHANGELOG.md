@@ -4,8 +4,17 @@ All notable changes are recorded here. The project follows [semantic versioning]
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-21 (beta)
+
+### Fixed
+
+- **Meta ownership transfer (`POST https://graph.facebook-hardware.com/pair`) failed with an empty HTTP 403 (`text/plain`, `Server: proxygen-bolt`)** ([#4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4)). Meta's edge started rejecting WinHTTP's default TLS 1.2 / mixed ClientHello on `/pair`, even while `/pair_request` and the `meta.com` login calls still succeeded. Both the Windows (`WinHTTP`) and POSIX (`libcurl`) HTTP clients now require TLS 1.3 for Meta setup calls. Reproduced on Windows 11 with Ray-Ban Meta Gen 2 before the fix (`HTTP 403`, empty `text/plain`, `proxygen-bolt`) and verified after (`HTTP 200`, `final_ownership_receipt`, `SETUP_EXIT=0`, authenticated `--link` ready).
+- **The Windows build script now asks `vswhere` for a Visual Studio installation that includes AddressSanitizer (`Microsoft.VisualStudio.Component.VC.ASAN`)**, so installing newer Build Tools without ASan does not break `test:asan`.
+
 ### Changed
 
+- **Ownership-change failures now name the exact step and safe response metadata** ([#4](https://github.com/RandyNorthrup/meta-g-link-direct/issues/4)). Failures from Meta's hardware service now state whether they stopped at `pair_request` or `pair`, the HTTP status, body length, media type, `Server` header, leading `Proxy-Status` token (parameters such as `e_clientaddr` stripped), Meta's error code and subcode when JSON is returned, and the byte sizes of what the glasses sent (no keys, tokens, serials or raw bodies). A new red drill (`hardware-reply-redaction`, 28 in total) guards the `Proxy-Status` redaction.
+- **Ownership-change parity with upstream Visor**: forwards `IdentityResponse` field 5 (`secondary_cert`) when present, reports an empty device certificate with its field 3 registration package size before calling Meta, explains svc36 `0x1042` as glasses owned by another Meta account, and waits up to 90 s on `StartChangeOwner` for glasses that still require a button press.
 - **Setup explains Meta's HTTP 500 at login** ([#7](https://github.com/RandyNorthrup/meta-g-link-direct/issues/7)). When Meta refuses the login code, it answers HTTP 500 with no reason, and setup said *Meta returned a non-JSON body (HTTP 500)*. It now says Meta refused the login before the glasses were contacted, and what to try. Meta gives this answer to a code sent twice, to a code sent 10 minutes after the login and to a made-up one; a real code still worked 2 minutes after the login.
 - **The paste-the-address screen asks for the address within a minute or two**, because Meta refuses a login code that has waited too long. This screen appears only when the login cannot be shown inside the setup window.
 

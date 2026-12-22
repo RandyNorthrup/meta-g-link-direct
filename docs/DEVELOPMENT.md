@@ -49,7 +49,7 @@ The runner enters the Visual Studio developer environment only when needed. Ever
 | `test` | CTest (frame prefix, private address, protocol, transport buffer, crypto provider, setup login, OBS module ABI) and Pester (runner, CLI and installer contracts) |
 | `test:asan` | All CTest suites in a separate AddressSanitizer build |
 | `test:live` | A live uncached Bluetooth service query (needs a Bluetooth radio) |
-| `test:red` | All 27 green → red → exact-restoration → green drills over the gates; `-Drill changed` runs only the drills whose inputs changed, `-Drill <id>` one drill |
+| `test:red` | All 28 green → red → exact-restoration → green drills over the gates; `-Drill changed` runs only the drills whose inputs changed, `-Drill <id>` one drill |
 | `quality` | `configure`, `build`, `format:check`, `lint`, `deadcode`, `security:audit`, `test`, `test:live`, then the drills whose inputs changed |
 | `package` | `quality` with every drill, then `dist/meta-g-link-direct-<version>-windows-x64.zip` and its `.sha256` file |
 
@@ -144,7 +144,7 @@ The message numbers and fields for step 2 come from the Meta AI app's `com.oculu
 | `--handshake` | AirShield handshake only, without the owner key or any ownership change |
 | `--discover`, `--discover-classic`, `--connect-classic`, `--discover-classic-live`, `--connect-classic-live`, `--pair-classic`, `--direct-classic-uuid`, `--direct-classic-channel7` | Bluetooth radio diagnostics; they make no Meta login and record no identifiers |
 
-Setting `MGL_HTTP_DEBUG` (to any value) traces the Meta setup requests by URL, field names, reply status, reply keys and Meta's error message; it never prints tokens or receipts.
+Setting `MGL_HTTP_DEBUG` (to any value) traces the Meta setup requests by URL, field names, reply status, body size, safe headers (`Content-Type`, `Server` and the leading `Proxy-Status` token), reply keys, Meta's error details and the byte sizes of what the glasses supplied; it never prints tokens, serials, receipts or raw bodies.
 
 ## Analysis decisions
 

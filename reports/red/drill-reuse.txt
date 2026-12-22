@@ -2,41 +2,41 @@ BASELINE EXIT 0
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 5 tests in 132ms.
+Discovery found 5 tests in 192ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1'
 Describing Project task runner
-  [+] does not modify files with WhatIf 509ms (485ms|23ms)
-  [+] formats a disposable source when effects are requested 414ms (413ms|2ms)
-  [+] propagates native formatter errors 582ms (581ms|1ms)
+  [+] does not modify files with WhatIf 532ms (497ms|34ms)
+  [+] formats a disposable source when effects are requested 506ms (505ms|2ms)
+  [+] propagates native formatter errors 625ms (624ms|2ms)
 
 Describing Red-drill reuse
-  [+] changes the fingerprint when an input file or folder changes 83ms (81ms|2ms)
-  [+] reuses only a passing result recorded with the same inputs 20ms (20ms|1ms)
-Tests completed in 2.1s
+  [+] changes the fingerprint when an input file or folder changes 115ms (112ms|3ms)
+  [+] reuses only a passing result recorded with the same inputs 24ms (23ms|1ms)
+Tests completed in 2.42s
 Tests Passed: 5, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
 
 MUTATED EXIT 1
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 5 tests in 132ms.
+Discovery found 5 tests in 171ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1'
 Describing Project task runner
-  [+] does not modify files with WhatIf 447ms (424ms|23ms)
-  [+] formats a disposable source when effects are requested 449ms (447ms|2ms)
-  [+] propagates native formatter errors 512ms (511ms|1ms)
+  [+] does not modify files with WhatIf 603ms (574ms|28ms)
+  [+] formats a disposable source when effects are requested 578ms (576ms|2ms)
+  [+] propagates native formatter errors 622ms (621ms|1ms)
 
 Describing Red-drill reuse
-  [+] changes the fingerprint when an input file or folder changes 85ms (83ms|2ms)
-  [-] reuses only a passing result recorded with the same inputs 45ms (44ms|1ms)
+  [+] changes the fingerprint when an input file or folder changes 109ms (104ms|5ms)
+  [-] reuses only a passing result recorded with the same inputs 52ms (51ms|2ms)
    Expected $null or empty, because a drill whose inputs changed must run again, but got @{id=passing; baseline_exit=0; mutated_exit=1; restored_exit=0; inputs_sha256=abc}.
    at Should -BeNullOrEmpty -Because 'a drill whose inputs changed must run again', C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1:92
    at <ScriptBlock>, C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1:91
-Tests completed in 2.07s
+Tests completed in 2.64s
 Tests Passed: 4, Failed: 1, Skipped: 0, Inconclusive: 0, NotRun: 0
 Write-Error: Pester runner tests failed or discovery count changed
 
@@ -44,19 +44,19 @@ RESTORED EXIT 0
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 5 tests in 134ms.
+Discovery found 5 tests in 221ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1'
 Describing Project task runner
-  [+] does not modify files with WhatIf 461ms (438ms|23ms)
-  [+] formats a disposable source when effects are requested 481ms (479ms|2ms)
-  [+] propagates native formatter errors 539ms (539ms|1ms)
+  [+] does not modify files with WhatIf 735ms (692ms|43ms)
+  [+] formats a disposable source when effects are requested 563ms (561ms|2ms)
+  [+] propagates native formatter errors 551ms (550ms|1ms)
 
 Describing Red-drill reuse
-  [+] changes the fingerprint when an input file or folder changes 83ms (81ms|2ms)
-  [+] reuses only a passing result recorded with the same inputs 19ms (19ms|1ms)
-Tests completed in 2.07s
+  [+] changes the fingerprint when an input file or folder changes 94ms (91ms|2ms)
+  [+] reuses only a passing result recorded with the same inputs 26ms (25ms|1ms)
+Tests completed in 2.64s
 Tests Passed: 5, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
 
-RESTORATION SHA256 f5b4b2f38c1bb6e046795b0a7f3018870bfa12d4e8512c9a87fdb21ba8009e9b
+RESTORATION SHA256 70d1424d137e62095cea9422216292582778859b8f2acdb64089dc7b075f5b4b

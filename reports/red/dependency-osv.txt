@@ -2,7 +2,7 @@ BASELINE EXIT 0
 Scanning dir .
 Starting filesystem walk for root: C:\
 Scanned C:\Users\Randy\Coding\meta_g_link_direct\package-lock.json file and found 9 packages
-End status: 288 dirs visited, 1425 inodes visited, 1 Extract calls, 80.2386ms elapsed, 80.2386ms wall time
+End status: 291 dirs visited, 1501 inodes visited, 1 Extract calls, 125.044ms elapsed, 125.044ms wall time
 
 No issues found
 
@@ -10,17 +10,16 @@ MUTATED EXIT 1
 Scanning dir .
 Starting filesystem walk for root: C:\
 Scanned C:\Users\Randy\Coding\meta_g_link_direct\package-lock.json file and found 10 packages
-End status: 288 dirs visited, 1425 inodes visited, 1 Extract calls, 37.8087ms elapsed, 37.8087ms wall time
+End status: 291 dirs visited, 1501 inodes visited, 1 Extract calls, 42.357ms elapsed, 42.357ms wall time
 
-Total 1 package affected by 5 known vulnerabilities (0 Critical, 2 High, 3 Medium, 0 Low, 0 Unknown) from 1 ecosystem.
-5 vulnerabilities can be fixed.
+Total 1 package affected by 4 known vulnerabilities (0 Critical, 2 High, 2 Medium, 0 Low, 0 Unknown) from 1 ecosystem.
+4 vulnerabilities can be fixed.
 
 +-------------------------------------+------+-----------+--------------+---------+---------------+-------------------+
 | OSV URL                             | CVSS | ECOSYSTEM | PACKAGE      | VERSION | FIXED VERSION | SOURCE            |
 +-------------------------------------+------+-----------+--------------+---------+---------------+-------------------+
 | https://osv.dev/GHSA-29mw-wpgm-hmr9 | 5.3  | npm       | lodash (dev) | 4.17.20 | 4.17.21       | package-lock.json |
 | https://osv.dev/GHSA-35jh-r3h4-6jhm | 7.2  | npm       | lodash (dev) | 4.17.20 | 4.17.21       | package-lock.json |
-| https://osv.dev/GHSA-f23m-r3pf-42rh | 6.5  | npm       | lodash (dev) | 4.17.20 | 4.18.0        | package-lock.json |
 | https://osv.dev/GHSA-r5fr-rjxr-66jc | 8.1  | npm       | lodash (dev) | 4.17.20 | 4.18.0        | package-lock.json |
 | https://osv.dev/GHSA-xxjr-mmjv-4gpg | 6.9  | npm       | lodash (dev) | 4.17.20 | 4.17.23       | package-lock.json |
 +-------------------------------------+------+-----------+--------------+---------+---------------+-------------------+
@@ -30,7 +29,7 @@ RESTORED EXIT 0
 Scanning dir .
 Starting filesystem walk for root: C:\
 Scanned C:\Users\Randy\Coding\meta_g_link_direct\package-lock.json file and found 9 packages
-End status: 288 dirs visited, 1425 inodes visited, 1 Extract calls, 38.2094ms elapsed, 38.2094ms wall time
+End status: 291 dirs visited, 1501 inodes visited, 1 Extract calls, 44.4297ms elapsed, 44.4297ms wall time
 
 No issues found
 

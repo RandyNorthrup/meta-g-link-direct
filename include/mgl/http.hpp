@@ -16,6 +16,9 @@ struct Reply {
     unsigned status = 0; // 0 means the request did not complete
     Bytes body;
     std::string transport_error; // populated when status is 0
+    std::string content_type;    // response Content-Type header, if present
+    std::string server;          // response Server header, if present
+    std::string proxy_status;    // response Proxy-Status header, if present
 };
 
 // POST body to an https:// url with the given headers (name,value). The caller sets Content-Type

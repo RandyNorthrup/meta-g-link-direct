@@ -15,7 +15,7 @@ param(
         'whatif-guard', 'native-exit-propagation', 'probe-arguments', 'classic-connection-claim',
         'private-address-validation', 'uncached-query-loop', 'installer-drive-letter', 'drill-reuse',
         'playout-cadence', 'datax-frame-boundary', 'battery-change', 'buffered-partial-read',
-        'login-state')]
+        'login-state', 'hardware-reply-redaction')]
     [string]$Drill = 'all'
 )
 
@@ -72,9 +72,10 @@ function Initialize-BuildEnvironment {
         throw 'Visual Studio 2022 C++ build tools are required'
     }
     $installation = & $vswhere -latest -products '*' `
-        -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+        -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 `
+        Microsoft.VisualStudio.Component.VC.ASAN -property installationPath
     if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($installation)) {
-        throw 'No usable Visual Studio C++ installation found'
+        throw 'No usable Visual Studio C++ installation with AddressSanitizer found'
     }
     if ($env:VSCMD_ARG_TGT_ARCH -ne 'x64' -or $env:VCToolsVersion -ne '14.44.35207') {
         $env:PATH = (Split-Path -Parent $vswhere) + [IO.Path]::PathSeparator + $env:PATH
@@ -450,6 +451,13 @@ function Invoke-RedDrillSet {
         $text.Replace('if (state && *state != expected_state) {', 'if (state && state->empty() && *state != expected_state) {')
     } -Gate test -ExpectedDiagnostic 'another login.s address gives no code'
 
+    # Proxy-Status carries client-address tokens such as e_clientaddr; failing to strip parameters
+    # would leak them into setup errors and debug traces.
+    Invoke-RestoredDrill -Id hardware-reply-redaction -Path (Join-Path $projectRoot 'src/core/provision.cpp') -Mutate {
+        param($text)
+        $text.Replace('raw = raw.substr(0, cut);', 'raw = raw.substr(0, raw.size());')
+    } -Gate test -ExpectedDiagnostic 'non-JSON 403 strips Proxy-Status and Content-Type parameters'
+
     Invoke-RestoredDrill -Id module-metadata -Path (Join-Path $projectRoot 'src/plugin/module.c') -Mutate {
         param($text)
         $text.Replace('return "Meta G Link Direct";', 'return "Broken module name";')
@@ -579,7 +587,7 @@ function Invoke-RedDrillSet {
         param($text)
         $text.Replace('$passed -and $previous.inputs_sha256 -eq $Fingerprint', '$passed')
     } -Gate 'test:runner' -ExpectedDiagnostic 'because a drill whose inputs changed must run again'
-    $expectedDrillCount = if ($script:DrillSelection -in @('all', 'changed')) { 27 } else { 1 }
+    $expectedDrillCount = if ($script:DrillSelection -in @('all', 'changed')) { 28 } else { 1 }
     if ($script:DrillEvidence.Count -ne $expectedDrillCount) {
         throw 'Red-drill discovery did not match the requested scope'
     }
