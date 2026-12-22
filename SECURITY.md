@@ -36,18 +36,29 @@ Reports affecting the Bluetooth or Wi-Fi AirShield session encryption, the Meta 
 
 ## Verifying Official Releases
 
-Every release publishes a `.sha256` checksum file alongside each platform bundle (`windows-x64.zip`, `linux-x86_64.tar.gz`, `macos-x86_64.tar.gz`, `macos-arm64.tar.gz`). Verify downloads before installing:
+Every release publishes `.sha256` checksums, a unified `SHA256SUMS` file, keyless **Sigstore `cosign` signature bundles** (`*.sigstore.json`), and **GitHub SLSA build-provenance attestations** via [`.github/workflows/release-sign.yml`](.github/workflows/release-sign.yml). Verify downloads before installing:
 
-- **Windows (PowerShell):**
+- **Checksum (Windows PowerShell):**
   ```powershell
   Get-FileHash .\meta-g-link-direct-<version>-windows-x64.zip -Algorithm SHA256
   ```
-- **Linux / macOS:**
+- **Checksum (Linux / macOS):**
   ```bash
   shasum -a 256 --check meta-g-link-direct-<version>-<platform>.tar.gz.sha256
   ```
+- **GitHub Sigstore attestation:**
+  ```bash
+  gh attestation verify meta-g-link-direct-<version>-windows-x64.zip --repo RandyNorthrup/meta-g-link-direct
+  ```
+- **Sigstore `cosign` bundle:**
+  ```bash
+  cosign verify-blob --bundle meta-g-link-direct-<version>-windows-x64.zip.sigstore.json \
+    --certificate-identity-regexp '^https://github\.com/RandyNorthrup/meta-g-link-direct/\.github/workflows/release-sign\.yml@refs/heads/main$' \
+    --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+    meta-g-link-direct-<version>-windows-x64.zip
+  ```
 
-Release binaries are not yet code-signed or Apple-notarized; `.sha256` files verify download integrity against the GitHub release, not code-signing publisher identity.
+While release archives are cryptographically signed via Sigstore, individual executables are not yet Windows Authenticode-signed or Apple-notarized (Windows SmartScreen or macOS Gatekeeper may warn on first run).
 
 ## Security Architecture and Scope
 

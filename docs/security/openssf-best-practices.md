@@ -15,7 +15,7 @@ Published continuously via [`.github/workflows/scorecard.yml`](../../.github/wor
 | `Binary-Artifacts` | Pass | Zero compiled binaries tracked in git; all binaries and platform bundles are built from source |
 | `Branch-Protection` | Active | `Protect main` ruleset (`deletion`, `non_fast_forward`, pull request review + `CODEOWNERS` + dismiss stale reviews + last-push approval + conversation resolution, required CI status checks, CodeQL scanning rule) + `Protect release tags` (`refs/tags/v*`) |
 | `CI-Tests` | Pass | Continuous CI across [`.github/workflows/quality.yml`](../../.github/workflows/quality.yml), [`.github/workflows/platforms.yml`](../../.github/workflows/platforms.yml), [`.github/workflows/fuzz.yml`](../../.github/workflows/fuzz.yml), and [`.github/workflows/coverage.yml`](../../.github/workflows/coverage.yml) |
-| `CII-Best-Practices` | Tracked | OpenSSF Best Practices registration linked from `README.md` |
+| `CII-Best-Practices` | Live | Registered as [project #18502](https://www.bestpractices.dev/projects/18502) and linked from [`README.md`](../../README.md) |
 | `Code-Review` | Enforced | PR review workflow, [`.github/CODEOWNERS`](../../.github/CODEOWNERS), and checklist in [`CONTRIBUTING.md`](../../CONTRIBUTING.md#pull-request-and-code-review-standards) |
 | `Dangerous-Workflow` | Pass | Zero findings under `actionlint` and `zizmor --no-progress --pedantic` in CI and local `lint:workflow` (with `workflow-security` fault-injection red drill) |
 | `Dependency-Update-Tool` | Pass | [`.github/dependabot.yml`](../../.github/dependabot.yml) covering `npm` and `github-actions` weekly with 7-day cooldown |
@@ -26,7 +26,7 @@ Published continuously via [`.github/workflows/scorecard.yml`](../../.github/wor
 | `Pinned-Dependencies` | Pass | 40-char commit SHAs on all GitHub Actions, `@sha256:` pinned containers, SHA-256 verified downloads (`dependencies.lock.json`, `gitleaks`, `actionlint`, `zizmor`, `osv-scanner`, OBS macOS DMGs), and `package-lock.json` |
 | `SAST` | Pass | Explicit pinned [`.github/workflows/codeql.yml`](../../.github/workflows/codeql.yml) (`actions` + `c-cpp`, `security-extended`, zero open alerts), plus local `clang-tidy`, `Cppcheck`, `Semgrep`, `PSScriptAnalyzer`, and CI `zizmor`/`actionlint` |
 | `Security-Policy` | Pass | [`SECURITY.md`](../../SECURITY.md) with active GitHub Private Vulnerability Reporting and 48h/7d/30–90d response SLAs |
-| `Signed-Releases` | Partial | Release bundles ship with `.sha256` checksum files; release binaries are not yet Authenticode/notarization signed |
+| `Signed-Releases` | Active | Keyless Sigstore `cosign` bundles (`*.sigstore.json`), `SHA256SUMS`, and GitHub SLSA provenance attestations via [`.github/workflows/release-sign.yml`](../../.github/workflows/release-sign.yml) |
 | `Token-Permissions` | Pass | Top-level `permissions: {}` on every workflow with minimal documented per-job permissions |
 | `Vulnerabilities` | Pass | `osv-scanner` and `npm audit --audit-level=moderate` clean in CI and local `security:audit` (with `dependency-npm` and `dependency-osv` fault-injection red drills) |
 
@@ -54,7 +54,7 @@ Published continuously via [`.github/workflows/scorecard.yml`](../../.github/wor
 
 | Gold Criterion | Status | Evidence / Honest Gap |
 | :--- | :---: | :--- |
-| `achieve_silver` | **Target** | OpenSSF Best Practices Silver badge earned once form is submitted |
+| `achieve_silver` | **Met** | OpenSSF Best Practices Silver badge (`100%`) earned on [project #18502](https://www.bestpractices.dev/projects/18502) |
 | `copyright_per_file` | **Met** | `SPDX-FileCopyrightText` header in 100% of owned source, header, script, and workflow files (verified in CI `quality.yml`) |
 | `license_per_file` | **Met** | `SPDX-License-Identifier: AGPL-3.0-only` header in 100% of owned source, header, script, and workflow files (verified in CI `quality.yml`) |
 | `repo_distributed` | **Met** | Distributed Git repository hosted on GitHub |

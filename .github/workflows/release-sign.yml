@@ -1,0 +1,78 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+# SPDX-License-Identifier: AGPL-3.0-only
+# Signs published release bundles with keyless Sigstore cosign bundles and GitHub SLSA provenance
+# attestations so users can verify release integrity and publisher OIDC identity cryptographically.
+name: Release signing and provenance
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to sign (e.g. v0.5.2)"
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: release-sign-${{ github.event.inputs.tag || github.event.release.tag_name || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  sign-release:
+    name: Keyless Sigstore signing and provenance
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    if: github.repository == 'RandyNorthrup/meta-g-link-direct'
+    permissions:
+      attestations: write # Publish SLSA build-provenance attestations to GitHub.
+      contents: write # Upload .sigstore.json signature bundles and SHA256SUMS to the release.
+      id-token: write # Obtain GitHub OIDC token for keyless Sigstore signing and attestations.
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Download and verify release bundles
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event.inputs.tag || github.event.release.tag_name }}
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "Invalid release tag format: $RELEASE_TAG" >&2
+            exit 1
+          fi
+          mkdir -p dist
+          gh release download "$RELEASE_TAG" --dir dist --pattern '*.zip' --pattern '*.tar.gz' --pattern '*.sha256'
+          (
+            cd dist
+            for check in *.sha256; do
+              sha256sum --check "$check"
+            done
+            sha256sum *.zip *.tar.gz > SHA256SUMS
+          )
+
+      - name: Attest release bundles with GitHub Sigstore provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: "dist/*.zip, dist/*.tar.gz, dist/SHA256SUMS"
+
+      - name: Install Sigstore cosign
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+
+      - name: Sign release artifacts with keyless Sigstore bundles
+        run: |
+          for artifact in dist/SHA256SUMS dist/*.zip dist/*.tar.gz; do
+            [ -f "$artifact" ] || continue
+            cosign sign-blob --yes --bundle "${artifact}.sigstore.json" "$artifact"
+          done
+
+      - name: Upload signature bundles and SHA256SUMS to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.event.inputs.tag || github.event.release.tag_name }}
+        run: |
+          gh release upload "$RELEASE_TAG" dist/SHA256SUMS dist/*.sigstore.json --clobber
