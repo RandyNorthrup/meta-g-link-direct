@@ -7,6 +7,7 @@
   <a href="https://github.com/RandyNorthrup/meta-g-link-direct/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/RandyNorthrup/meta-g-link-direct/total?label=downloads&color=34d399"></a>
   <a href="https://github.com/RandyNorthrup/meta-g-link-direct/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/RandyNorthrup/meta-g-link-direct?style=flat&label=stars&color=fbbf24"></a>
   <a href="https://github.com/RandyNorthrup/meta-g-link-direct/actions/workflows/quality.yml"><img alt="Checks" src="https://img.shields.io/github/actions/workflow/status/RandyNorthrup/meta-g-link-direct/quality.yml?branch=main&label=checks"></a>
+  <a href="https://scorecard.dev/viewer/?uri=github.com/RandyNorthrup/meta-g-link-direct"><img alt="OpenSSF Scorecard" src="https://api.scorecard.dev/projects/github.com/RandyNorthrup/meta-g-link-direct/badge"></a>
   <img alt="Windows, Linux and macOS" src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-0078D4">
   <img alt="OBS Studio 32 and 33" src="https://img.shields.io/badge/OBS%20Studio-32%20%7C%2033-302E31">
   <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-a78bfa"></a>
