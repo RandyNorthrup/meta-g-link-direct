@@ -1,0 +1,105 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 Randy Northrup
+# SPDX-License-Identifier: AGPL-3.0-only
+# Proves bit-for-bit reproducible Linux native OBS plugin, probe, setup, and packaged tarball
+# across two independent source/build directory paths and different file modification times.
+name: Reproducible build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    paths:
+      - CMakeLists.txt
+      - dependencies.lock.json
+      - scripts/package-unix.sh
+      - .github/workflows/reproducible.yml
+  schedule:
+    - cron: "41 3 * * 1"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: reproducible-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  reproducible-linux:
+    name: Linux bit-for-bit reproducibility
+    runs-on: ubuntu-24.04
+    container: ubuntu:26.04@sha256:6a06111c3b0a8600feadb270aec771dc239bf407b25625f93f44ab00e11f4d3c
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Install build tools and OBS from archive
+        run: |
+          apt-get update
+          apt-get install --yes --no-install-recommends \
+            ca-certificates cmake curl g++ git gpg ninja-build pkg-config python3 software-properties-common
+          add-apt-repository --yes ppa:obsproject/obs-studio
+          apt-get install --yes --no-install-recommends \
+            obs-studio libavcodec-dev libavutil-dev libbluetooth-dev libcurl4-openssl-dev \
+            libglib2.0-dev libgtk-3-dev libsecret-1-dev libsimde-dev libwebkit2gtk-4.1-dev
+
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build and package twice in distinct paths with different timestamps
+        run: |
+          epoch=$(git log -1 --format=%ct)
+          export SOURCE_DATE_EPOCH="$epoch"
+          export TZ=UTC
+          export LC_ALL=C
+          echo "SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH"
+
+          dir_a="/tmp/repro-a/src"
+          dir_b="/tmp/repro-b/nested/longer/path/src"
+          mkdir -p "$dir_a" "$dir_b"
+          git archive HEAD | tar -x -C "$dir_a"
+          git archive HEAD | tar -x -C "$dir_b"
+          find "$dir_b" -exec touch -h -d '2001-02-03 04:05:06 UTC' {} +
+
+          build_one() {
+            local src="$1"
+            local out="$2"
+            cmake -S "$src" -B "$out" -G Ninja \
+              -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+              -DMGL_BUILD_LINK=ON \
+              -DMGL_BUILD_OBS_PLUGIN=ON
+            cmake --build "$out"
+            bash "$src/scripts/package-unix.sh" "$out" -
+          }
+
+          build_one "$dir_a" "/tmp/repro-a/build"
+          build_one "$dir_b" "/tmp/repro-b/nested/longer/path/build"
+
+          {
+            echo "## Reproducible Build Verification"
+            echo ""
+            echo "Verified bit-for-bit identical outputs across two independent source/build paths and timestamps (\`SOURCE_DATE_EPOCH=$SOURCE_DATE_EPOCH\`):"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          for artifact in meta-g-link-direct.so meta-g-link-probe meta-g-link-setup; do
+            sha_a=$(sha256sum "/tmp/repro-a/build/$artifact" | awk '{print $1}')
+            sha_b=$(sha256sum "/tmp/repro-b/nested/longer/path/build/$artifact" | awk '{print $1}')
+            echo "$artifact: A=$sha_a B=$sha_b"
+            if [ "$sha_a" != "$sha_b" ]; then
+              echo "ERROR: $artifact differed between independent builds" >&2
+              exit 1
+            fi
+            echo "- \`$artifact\`: \`$sha_a\`" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+          tar_a=$(find "$dir_a/dist" -maxdepth 1 -name '*.tar.gz' -print -quit)
+          tar_b=$(find "$dir_b/dist" -maxdepth 1 -name '*.tar.gz' -print -quit)
+          sha_tar_a=$(sha256sum "$tar_a" | awk '{print $1}')
+          sha_tar_b=$(sha256sum "$tar_b" | awk '{print $1}')
+          echo "tarball: A=$sha_tar_a B=$sha_tar_b"
+          if [ "$sha_tar_a" != "$sha_tar_b" ]; then
+            echo "ERROR: packaged tarball differed between independent builds" >&2
+            exit 1
+          fi
+          echo "- \`$(basename "$tar_a")\`: \`$sha_tar_a\`" >> "$GITHUB_STEP_SUMMARY"

@@ -13,6 +13,12 @@ set(CMAKE_C_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # The static libraries end up inside the OBS plugin, a shared module.
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)
+if(NOT MSVC)
+  # Strip source and build directory paths from __FILE__ and debug info for reproducible builds.
+  add_compile_options(
+    "-ffile-prefix-map=${CMAKE_SOURCE_DIR}=."
+    "-ffile-prefix-map=${CMAKE_BINARY_DIR}=build")
+endif()
 
 option(MGL_BUILD_OBS_PLUGIN "Build the OBS module" ${WIN32})
 option(MGL_BUILD_LINK "Build the glasses link and the probe on a POSIX platform" OFF)
@@ -48,7 +54,8 @@ function(mgl_owned_target target)
   else()
     target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic -Werror -fstack-protector-strong)
     if(UNIX AND NOT APPLE AND NOT target_type STREQUAL "STATIC_LIBRARY")
-      target_link_options(${target} PRIVATE "LINKER:-z,relro" "LINKER:-z,now" "LINKER:-z,noexecstack")
+      target_link_options(${target} PRIVATE "LINKER:-z,relro" "LINKER:-z,now" "LINKER:-z,noexecstack"
+        "LINKER:--build-id=none")
     endif()
   endif()
   if(MGL_SANITIZERS)

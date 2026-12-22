@@ -30,7 +30,16 @@ stage_linux_build() { # build folder, target folder
 
 pack() { # bundle name
     local dist="$root/dist" archive="$1.tar.gz"
-    tar -czf "$dist/$archive" -C "$dist" "$1"
+    if [ "$(uname -s)" = "Linux" ]; then
+        local epoch="${SOURCE_DATE_EPOCH:-}"
+        if [ -z "$epoch" ]; then
+            epoch=$(git -C "$root" log -1 --format=%ct 2>/dev/null || echo 0)
+        fi
+        TZ=UTC LC_ALL=C tar --sort=name --mtime="@$epoch" --owner=0 --group=0 --numeric-owner \
+            -cf - -C "$dist" "$1" | gzip -n >"$dist/$archive"
+    else
+        tar -czf "$dist/$archive" -C "$dist" "$1"
+    fi
     # sha256sum on Linux, shasum on macOS: both write the same checkable line.
     (cd "$dist" && { sha256sum "$archive" 2>/dev/null || shasum -a 256 "$archive"; } >"$archive.sha256")
     echo "Release bundle: $dist/$archive"
