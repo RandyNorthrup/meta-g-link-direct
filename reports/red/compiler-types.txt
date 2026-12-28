@@ -46,8 +46,8 @@ BASELINE EXIT 0
 [45/51] Linking CXX shared module meta-g-link-direct.dll
 [46/51] Linking CXX executable mgl-sdu-tests.exe
 [47/51] Linking CXX executable mgl-address-tests.exe
-[48/51] Linking CXX executable mgl-transport-tests.exe
-[49/51] Linking CXX executable mgl-protocol-tests.exe
+[48/51] Linking CXX executable mgl-protocol-tests.exe
+[49/51] Linking CXX executable mgl-transport-tests.exe
 [50/51] Linking CXX executable mgl-crypto-tests.exe
 [51/51] Linking CXX executable mgl-setup-tests.exe
 

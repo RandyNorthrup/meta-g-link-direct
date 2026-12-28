@@ -11,7 +11,7 @@ No duplicates found.
 │ Total: │ 69             │ 15069       │ 110972       │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 61.431ms
+time: 48.480ms
 
 MUTATED EXIT 1
 Using config from .jscpd.json
@@ -26,10 +26,10 @@ Clone found (cpp)
 │ cpp    │ 65             │ 14333       │ 107016       │ 1            │ 22 (0.15%)       │ 213 (0.20%)       │
 ├────────┼────────────────┼─────────────┼──────────────┼──────────────┼──────────────────┼───────────────────┤
 │ Total: │ 69             │ 15095       │ 111217       │ 1            │ 22 (0.15%)       │ 213 (0.19%)       │
-ERROR: jscpd found too many duplicates (0.1%) over threshold (0.0%)
 └────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 1 clones.
-time: 43.084ms
+ERROR: jscpd found too many duplicates (0.1%) over threshold (0.0%)
+time: 32.979ms
 Write-Error: Native command failed (1): npx
 
 RESTORED EXIT 0
@@ -45,6 +45,6 @@ No duplicates found.
 │ Total: │ 69             │ 15069       │ 110972       │ 0            │ 0 (0.00%)        │ 0 (0.00%)         │
 └────────┴────────────────┴─────────────┴──────────────┴──────────────┴──────────────────┴───────────────────┘
 Found 0 clones.
-time: 35.847ms
+time: 38.363ms
 
 RESTORATION SHA256 f76e0765909906490d0ffcb94ed9b3efe9489e71ab5ea87bfebe6db605ca704c

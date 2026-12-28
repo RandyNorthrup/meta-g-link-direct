@@ -2,41 +2,41 @@ BASELINE EXIT 0
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 5 tests in 161ms.
+Discovery found 5 tests in 131ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1'
 Describing Project task runner
-  [+] does not modify files with WhatIf 429ms (405ms|24ms)
-  [+] formats a disposable source when effects are requested 445ms (444ms|2ms)
-  [+] propagates native formatter errors 471ms (471ms|1ms)
+  [+] does not modify files with WhatIf 482ms (456ms|26ms)
+  [+] formats a disposable source when effects are requested 427ms (426ms|2ms)
+  [+] propagates native formatter errors 508ms (508ms|1ms)
 
 Describing Red-drill reuse
-  [+] changes the fingerprint when an input file or folder changes 79ms (75ms|4ms)
-  [+] reuses only a passing result recorded with the same inputs 26ms (25ms|1ms)
-Tests completed in 1.99s
+  [+] changes the fingerprint when an input file or folder changes 94ms (92ms|2ms)
+  [+] reuses only a passing result recorded with the same inputs 24ms (23ms|1ms)
+Tests completed in 2.01s
 Tests Passed: 5, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
 
 MUTATED EXIT 1
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 5 tests in 149ms.
+Discovery found 5 tests in 134ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1'
 Describing Project task runner
-  [+] does not modify files with WhatIf 419ms (394ms|25ms)
-  [+] formats a disposable source when effects are requested 476ms (474ms|2ms)
-  [+] propagates native formatter errors 495ms (494ms|1ms)
+  [+] does not modify files with WhatIf 484ms (461ms|23ms)
+  [+] formats a disposable source when effects are requested 419ms (417ms|2ms)
+  [+] propagates native formatter errors 486ms (485ms|1ms)
 
 Describing Red-drill reuse
-  [+] changes the fingerprint when an input file or folder changes 78ms (76ms|3ms)
-  [-] reuses only a passing result recorded with the same inputs 50ms (49ms|1ms)
+  [+] changes the fingerprint when an input file or folder changes 87ms (85ms|2ms)
+  [-] reuses only a passing result recorded with the same inputs 46ms (45ms|1ms)
    Expected $null or empty, because a drill whose inputs changed must run again, but got @{id=passing; baseline_exit=0; mutated_exit=1; restored_exit=0; inputs_sha256=abc}.
    at Should -BeNullOrEmpty -Because 'a drill whose inputs changed must run again', C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1:94
    at <ScriptBlock>, C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1:93
-Tests completed in 2.08s
+Tests completed in 2.07s
 Tests Passed: 4, Failed: 1, Skipped: 0, Inconclusive: 0, NotRun: 0
 Write-Error: Pester runner tests failed or discovery count changed
 
@@ -44,19 +44,19 @@ RESTORED EXIT 0
 Pester v5.7.1
 
 Starting discovery in 1 files.
-Discovery found 5 tests in 162ms.
+Discovery found 5 tests in 146ms.
 Running tests.
 
 Running tests from 'C:\Users\Randy\Coding\meta_g_link_direct\tests\runner.Tests.ps1'
 Describing Project task runner
-  [+] does not modify files with WhatIf 442ms (415ms|26ms)
-  [+] formats a disposable source when effects are requested 526ms (524ms|2ms)
-  [+] propagates native formatter errors 519ms (518ms|1ms)
+  [+] does not modify files with WhatIf 445ms (421ms|23ms)
+  [+] formats a disposable source when effects are requested 413ms (412ms|1ms)
+  [+] propagates native formatter errors 477ms (476ms|1ms)
 
 Describing Red-drill reuse
-  [+] changes the fingerprint when an input file or folder changes 79ms (76ms|3ms)
-  [+] reuses only a passing result recorded with the same inputs 29ms (28ms|1ms)
-Tests completed in 2.13s
+  [+] changes the fingerprint when an input file or folder changes 91ms (89ms|2ms)
+  [+] reuses only a passing result recorded with the same inputs 26ms (25ms|1ms)
+Tests completed in 1.94s
 Tests Passed: 5, Failed: 0, Skipped: 0, Inconclusive: 0, NotRun: 0
 
 RESTORATION SHA256 a394fd82b9ea65606766bb4a8d74fc26b1d8bcbba5b14af677c1289262b0ead1

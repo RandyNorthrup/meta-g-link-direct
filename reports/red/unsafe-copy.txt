@@ -4,7 +4,7 @@ BASELINE EXIT 0
 ┌─────────────┐
 │ Scan Status │
 └─────────────┘
-  Scanning 122 files tracked by git with 3 Code rules:
+  Scanning 123 files tracked by git with 3 Code rules:
                                                                                                                         
   Language   Rules   Files          Origin   Rules                                                                      
  ──────────────────────────        ────────────────                                                                     
@@ -31,7 +31,7 @@ MUTATED EXIT 1
 ┌─────────────┐
 │ Scan Status │
 └─────────────┘
-  Scanning 122 files tracked by git with 3 Code rules:
+  Scanning 123 files tracked by git with 3 Code rules:
                                                                                                                         
   Language   Rules   Files          Origin   Rules                                                                      
  ──────────────────────────        ────────────────                                                                     
@@ -72,7 +72,7 @@ RESTORED EXIT 0
 ┌─────────────┐
 │ Scan Status │
 └─────────────┘
-  Scanning 122 files tracked by git with 3 Code rules:
+  Scanning 123 files tracked by git with 3 Code rules:
                                                                                                                         
   Language   Rules   Files          Origin   Rules                                                                      
  ──────────────────────────        ────────────────                                                                     

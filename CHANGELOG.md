@@ -2,7 +2,7 @@
 
 All notable changes are recorded here. The project follows [semantic versioning](https://semver.org/); versions below 1.0 are beta releases.
 
-## [Unreleased]
+## [0.5.3] - 2026-12-28 (beta)
 
 ### Fixed
 
@@ -262,7 +262,8 @@ First public build. Tested on one Windows 11 PC (OBS 32.2.2) with one pair of Ra
 - Keyboard, Narrator, theme and scaling checks of the source properties have not been done.
 - The binaries are not code-signed, so SmartScreen may warn.
 
-[Unreleased]: https://github.com/RandyNorthrup/meta-g-link-direct/compare/v0.5.2...HEAD
+[Unreleased]: https://github.com/RandyNorthrup/meta-g-link-direct/compare/v0.5.3...HEAD
+[0.5.3]: https://github.com/RandyNorthrup/meta-g-link-direct/releases/tag/v0.5.3
 [0.5.2]: https://github.com/RandyNorthrup/meta-g-link-direct/releases/tag/v0.5.2
 [0.5.1]: https://github.com/RandyNorthrup/meta-g-link-direct/releases/tag/v0.5.1
 [0.5.0]: https://github.com/RandyNorthrup/meta-g-link-direct/releases/tag/v0.5.0

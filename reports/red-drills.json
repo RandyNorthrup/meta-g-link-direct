@@ -20,8 +20,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "fa1c28bd9060fce081473be394f98160944c9e404d504c3a29a0c6241504d966",
-    "recorded_at": "2026-12-28T22:08:28Z"
+    "inputs_sha256": "8c1e95111294ccb63f2f0dabfcef77a356903f8121a10bdb390b680f6f4e6e04",
+    "recorded_at": "2026-12-28T22:39:14Z"
   },
   {
     "id": "playout-cadence",
@@ -44,8 +44,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "3b8e8209ebb00ef2689e777382903ee020ba5d1371ae1bec06d74277999db630",
-    "recorded_at": "2026-12-28T22:09:12Z"
+    "inputs_sha256": "00d223dfc98fca3b39f3a37d111a690c7c0f6217cebbe963a84ff460586f54ba",
+    "recorded_at": "2026-12-28T22:39:57Z"
   },
   {
     "id": "datax-frame-boundary",
@@ -68,8 +68,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "a87377de0c340c16c7a318a203401058416f9434d39ffd9d6d382dee32d972ec",
-    "recorded_at": "2026-12-28T22:09:55Z"
+    "inputs_sha256": "35a2468eaa0730b78bed4fbf2e322201d6b0bd334f2dad95eaec49c3a7dd4163",
+    "recorded_at": "2026-12-28T22:40:41Z"
   },
   {
     "id": "battery-change",
@@ -92,8 +92,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "3cbb6c8404ed195ab2ccb22e13be747bd3a477eb6ae2943637ce57405caf2af0",
-    "recorded_at": "2026-12-28T22:10:40Z"
+    "inputs_sha256": "4e0afd4ff793a7b2fd4a17140e6479d3ad6036cc52ce7491f7ca7f4f4d198ac5",
+    "recorded_at": "2026-12-28T22:41:26Z"
   },
   {
     "id": "buffered-partial-read",
@@ -116,8 +116,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "a45be85d6d7b557f1e5015b170f66099e8630d4897be60720786925e80c1e62f",
-    "recorded_at": "2026-12-28T22:11:25Z"
+    "inputs_sha256": "b636894d8833f4cf52cbfdcb713ce3fc5ad0f650e427a4dd58c488cbbf20023c",
+    "recorded_at": "2026-12-28T22:42:11Z"
   },
   {
     "id": "login-state",
@@ -140,8 +140,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "1aff2304563040fcf64246b04b5b070750aabee2918a6ba3395dbc57376f5bb9",
-    "recorded_at": "2026-12-28T22:12:11Z"
+    "inputs_sha256": "1e6d1a060bb8f9da7e7ac46b2c4a504ebf06842d239417e555a930314c5e1052",
+    "recorded_at": "2026-12-28T22:42:56Z"
   },
   {
     "id": "hardware-reply-redaction",
@@ -164,8 +164,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "a89c4f70da4896ad38839d7568b8a2483a7ef2f117264671fedab5c0a5f2ba08",
-    "recorded_at": "2026-12-28T22:12:58Z"
+    "inputs_sha256": "e42b91e8abf4cead1c8c274756d3ad9c007586e2ff8ad2164f37cfa1e39811b1",
+    "recorded_at": "2026-12-28T22:43:43Z"
   },
   {
     "id": "module-metadata",
@@ -188,8 +188,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "aec9910d7d0bf5b50f1c0e934294e53baa70ff7f9c115cebb79fe8e14fad423b",
-    "recorded_at": "2026-12-28T22:13:40Z"
+    "inputs_sha256": "36869643b15b7aaabb0362e437b16311719db5f371b5be9752c4fe4541d9ece6",
+    "recorded_at": "2026-12-28T22:44:26Z"
   },
   {
     "id": "probe-arguments",
@@ -212,8 +212,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "5448a0bc7b2fb32463096045e37c43ef7b6d984bccec58112805dbc5e8be047d",
-    "recorded_at": "2026-12-28T22:14:42Z"
+    "inputs_sha256": "038bc142e535266831dce6924851b029682ac7ea0fe4471fb8d1fe9fe4288f80",
+    "recorded_at": "2026-12-28T22:45:28Z"
   },
   {
     "id": "classic-connection-claim",
@@ -236,8 +236,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "f2457927748872617a916709bd351941e8dea6f19f713b40fc68cb430fd94128",
-    "recorded_at": "2026-12-28T22:15:50Z"
+    "inputs_sha256": "df5a684e61a36b6aee9043ab38e75246a6ab8b4298561b954b78dce95f2eb82f",
+    "recorded_at": "2026-12-28T22:46:35Z"
   },
   {
     "id": "private-address-validation",
@@ -260,8 +260,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "b59b1f8cf98c70ef57f7ea1abc152a7685e79d0ddd8bcf1c076ca4b31fdc3cf1",
-    "recorded_at": "2026-12-28T22:15:53Z"
+    "inputs_sha256": "5891b996a0ba0a21aad4a3340420e6b9871874b53c643f577402b88b01e483d3",
+    "recorded_at": "2026-12-28T22:46:39Z"
   },
   {
     "id": "uncached-query-loop",
@@ -284,8 +284,8 @@
       "dependencies.lock.json",
       "tests/live.Tests.ps1"
     ],
-    "inputs_sha256": "971aef84e77f5a23e09b1ddb84a11b07497109c43c6f9173c1b755910d219e8b",
-    "recorded_at": "2026-12-28T22:17:30Z"
+    "inputs_sha256": "03a392cd0a7da6af172ae1501243adcf441efe7e4c9f133a2fbfc5ab1901a2e8",
+    "recorded_at": "2026-12-28T22:48:15Z"
   },
   {
     "id": "format",
@@ -306,7 +306,7 @@
       ".clang-format"
     ],
     "inputs_sha256": "63b372b06aff6207d606606628563df2939fef66a716b30b566c180953858b30",
-    "recorded_at": "2026-12-22T04:57:09Z"
+    "recorded_at": "2026-12-28T22:48:17Z"
   },
   {
     "id": "owned-header",
@@ -329,8 +329,8 @@
       "dependencies.lock.json",
       ".clang-tidy"
     ],
-    "inputs_sha256": "af0b64cad5553f717fad39bfd783ce8e8c56a9d1971dcaebcb6354a0c5a78c0c",
-    "recorded_at": "2026-12-28T22:26:54Z"
+    "inputs_sha256": "5b3816c2319ee8f57e212620d686762c2675e29b97dc3e84e9fa9b0d70361a6d",
+    "recorded_at": "2026-12-28T22:57:10Z"
   },
   {
     "id": "compiler-types",
@@ -352,8 +352,8 @@
       "CMakePresets.json",
       "dependencies.lock.json"
     ],
-    "inputs_sha256": "4b05a3b8c51044e8c54c54a09656ab97af5bb61bd8a48d4ef61cafac046a427e",
-    "recorded_at": "2026-12-28T22:27:15Z"
+    "inputs_sha256": "2547cb0a7412c912aa4bba3ee059c1bef7601eacaf8a26a073275e61791fed23",
+    "recorded_at": "2026-12-28T22:57:29Z"
   },
   {
     "id": "unused-code",
@@ -376,8 +376,8 @@
       "dependencies.lock.json",
       ".cppcheck-obs.cfg"
     ],
-    "inputs_sha256": "c5f37426d1d47cfab21f921bb61acf4a13d674e1c65eed4269d49e345713798a",
-    "recorded_at": "2026-12-28T22:27:34Z"
+    "inputs_sha256": "1e39952ea4b4386dc875ad2d5e1cb79fca0c8e87e3932807e241e2ef7f7a7668",
+    "recorded_at": "2026-12-28T22:57:48Z"
   },
   {
     "id": "script-analysis",
@@ -397,7 +397,7 @@
       "PSScriptAnalyzerSettings.psd1"
     ],
     "inputs_sha256": "24f84e0f73dae5007cfc50ebe9b0a8718b1b7d16741910e657f933a309b4923f",
-    "recorded_at": "2026-12-22T05:10:01Z"
+    "recorded_at": "2026-12-28T22:57:59Z"
   },
   {
     "id": "workflow-security",
@@ -418,7 +418,7 @@
       ".github/workflows"
     ],
     "inputs_sha256": "0aa13625d92987a4578fed4cfec637ea5973819734b4f82091f98160fff73ebd",
-    "recorded_at": "2026-12-22T05:10:05Z"
+    "recorded_at": "2026-12-28T22:58:02Z"
   },
   {
     "id": "secret-scanner",
@@ -427,10 +427,10 @@
     "mutated_exit": 1,
     "restored_exit": 0,
     "expected_diagnostic": "leaks found",
-    "observed_diagnostic": "9:10PM WRN leaks found: 1",
+    "observed_diagnostic": "2:58PM WRN leaks found: 1",
     "path": "src/protocol/sdu.cpp",
     "before": "f76e0765909906490d0ffcb94ed9b3efe9489e71ab5ea87bfebe6db605ca704c",
-    "mutated": "b23682ec63ee83dc49220770efd6cb4abc618b777192a568b0441bfb19ad56a6",
+    "mutated": "0e83af01475624f8603d5f5d0a75e2961ccf3856fbd4d7355fa3e985a0fa9054",
     "after": "f76e0765909906490d0ffcb94ed9b3efe9489e71ab5ea87bfebe6db605ca704c",
     "log": "reports/red/secret-scanner.txt",
     "inputs": [
@@ -439,7 +439,7 @@
       ".gitleaks.toml"
     ],
     "inputs_sha256": "6644718565e6179ec4a2619e31dcfc9e311da7e201095a475b22f35cd1e3e047",
-    "recorded_at": "2026-12-22T05:10:10Z"
+    "recorded_at": "2026-12-28T22:58:05Z"
   },
   {
     "id": "unsafe-copy",
@@ -460,7 +460,7 @@
       ".semgrep.yml"
     ],
     "inputs_sha256": "2d6365e8c13a95ed9bd429bb56d057d226b4095f33bf74172c535f97d6cba00f",
-    "recorded_at": "2026-12-22T05:10:26Z"
+    "recorded_at": "2026-12-28T22:58:20Z"
   },
   {
     "id": "duplicated-code",
@@ -469,7 +469,7 @@
     "mutated_exit": 1,
     "restored_exit": 0,
     "expected_diagnostic": "Found [1-9][0-9]* clones|threshold",
-    "observed_diagnostic": "ERROR: jscpd found too many duplicates (0.1%) over threshold (0.0%)",
+    "observed_diagnostic": "Found 1 clones.",
     "path": "src/protocol/sdu.cpp",
     "before": "f76e0765909906490d0ffcb94ed9b3efe9489e71ab5ea87bfebe6db605ca704c",
     "mutated": "784e7eeb7038681a482be0bcc3347f881d9626adeb0b06c3f38caf8bf863628c",
@@ -483,7 +483,7 @@
       ".jscpd.json"
     ],
     "inputs_sha256": "49eccb1633c8f750bcb4aecf62910830d9f830c3a12297b2fdf05ee3d9da60d2",
-    "recorded_at": "2026-12-28T22:27:37Z"
+    "recorded_at": "2026-12-28T22:58:23Z"
   },
   {
     "id": "address-sanitizer",
@@ -492,7 +492,7 @@
     "mutated_exit": 1,
     "restored_exit": 0,
     "expected_diagnostic": "AddressSanitizer: heap-buffer-overflow",
-    "observed_diagnostic": "==30124==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x1185575a0034 at pc 0x7ff796ed53de bp 0x0058052ffc80 sp 0x0058052ffc88",
+    "observed_diagnostic": "==44012==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x123e05aa0034 at pc 0x7ff6a76e53de bp 0x0049b6affa10 sp 0x0049b6affa18",
     "path": "tests/sdu_tests.cpp",
     "before": "12740d46ba8fa9b2f77bdb51cc703d31b2735f1e6092b7bb12223451afaa6e43",
     "mutated": "15431647416ac67a36c679e5c245c4bf46d76e0c04a1351beda0cc010d381c75",
@@ -506,8 +506,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "88c93c7d71e42cefce7d947fcb6ca90d975063f2824f0b445213130117df3d07",
-    "recorded_at": "2026-12-28T22:28:05Z"
+    "inputs_sha256": "7a034af9bd24a5925a78d5e234f27caab6ccfe7294fc62334dc36b299514054f",
+    "recorded_at": "2026-12-28T22:58:53Z"
   },
   {
     "id": "dependency-npm",
@@ -528,7 +528,7 @@
       "package.json"
     ],
     "inputs_sha256": "6b882113bcbac0a478558c43fc88a495274de67dfb2b1f36a0cdc29a7b245afd",
-    "recorded_at": "2026-12-28T22:28:08Z"
+    "recorded_at": "2026-12-28T22:58:56Z"
   },
   {
     "id": "dependency-osv",
@@ -549,7 +549,7 @@
       "package.json"
     ],
     "inputs_sha256": "6b882113bcbac0a478558c43fc88a495274de67dfb2b1f36a0cdc29a7b245afd",
-    "recorded_at": "2026-12-28T22:28:11Z"
+    "recorded_at": "2026-12-28T22:59:00Z"
   },
   {
     "id": "whatif-guard",
@@ -569,7 +569,7 @@
       "tests/runner.Tests.ps1"
     ],
     "inputs_sha256": "beb6d8e297f12fed5c176dfd215d51207f4166448355c0f04863e6343f96a7e4",
-    "recorded_at": "2026-12-22T05:11:18Z"
+    "recorded_at": "2026-12-28T22:59:09Z"
   },
   {
     "id": "native-exit-propagation",
@@ -589,7 +589,7 @@
       "tests/runner.Tests.ps1"
     ],
     "inputs_sha256": "beb6d8e297f12fed5c176dfd215d51207f4166448355c0f04863e6343f96a7e4",
-    "recorded_at": "2026-12-22T05:11:28Z"
+    "recorded_at": "2026-12-28T22:59:19Z"
   },
   {
     "id": "installer-drive-letter",
@@ -610,7 +610,7 @@
       "tests/installer.Tests.ps1"
     ],
     "inputs_sha256": "27b31b4cb98f0cbd02e5a0894bc45fad50876a219f166ba61af4105b4987e2c6",
-    "recorded_at": "2026-12-22T05:11:34Z"
+    "recorded_at": "2026-12-28T22:59:24Z"
   },
   {
     "id": "drill-reuse",
@@ -630,6 +630,6 @@
       "tests/runner.Tests.ps1"
     ],
     "inputs_sha256": "beb6d8e297f12fed5c176dfd215d51207f4166448355c0f04863e6343f96a7e4",
-    "recorded_at": "2026-12-22T05:11:43Z"
+    "recorded_at": "2026-12-28T22:59:34Z"
   }
 ]

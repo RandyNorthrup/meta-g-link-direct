@@ -21,7 +21,7 @@ Published continuously via [`.github/workflows/scorecard.yml`](../../.github/wor
 | `Dependency-Update-Tool` | `10/10` | [`.github/dependabot.yml`](../../.github/dependabot.yml) covering `npm` and `github-actions` weekly with 7-day cooldown |
 | `Fuzzing` | `10/10` | Four `libFuzzer` harnesses (`LLVMFuzzerTestOneInput`) in [`tests/fuzz/`](../../tests/fuzz/) executed with ASan + UBSan via [`.github/workflows/fuzz.yml`](../../.github/workflows/fuzz.yml) |
 | `License` | `10/10` | Standard OSI-approved GNU AGPL-3.0 [`LICENSE`](../../LICENSE) |
-| `Maintained` | `0/10` (< 90d repo) | Active development and releases (`0.1.0`–`0.5.2`); Scorecard requires repository age `>= 90` days |
+| `Maintained` | `0/10` (< 90d repo) | Active development and releases (`0.1.0`–`0.5.3`); Scorecard requires repository age `>= 90` days |
 | `Packaging` | `-1` (N/A) | Cross-platform release bundles packaged via `scripts/Invoke-Project.ps1 package`, `scripts/package-unix.sh`, and [`.github/workflows/platforms.yml`](../../.github/workflows/platforms.yml) |
 | `Pinned-Dependencies` | `10/10` | 40-char commit SHAs on all GitHub Actions, `@sha256:` pinned containers, SHA-256 verified downloads (`dependencies.lock.json`, `gitleaks`, `actionlint`, `zizmor`, `osv-scanner`, OBS macOS DMGs), and `package-lock.json` |
 | `SAST` | `7/10` (`0` alerts) | Explicit pinned [`.github/workflows/codeql.yml`](../../.github/workflows/codeql.yml) (`actions` + `c-cpp`, `security-extended`, `0` open alerts), plus local `clang-tidy`, `Cppcheck`, `Semgrep`, `PSScriptAnalyzer`, and CI `zizmor`/`actionlint` |
