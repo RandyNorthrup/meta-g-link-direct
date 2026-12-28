@@ -73,9 +73,9 @@ flowchart TB
 
     subgraph Backends["Platform Backends"]
         Win["Windows (src/windows/)<br/>CNG · DPAPI · WinHTTP (TLS 1.3)<br/>WinRT/Winsock RFCOMM · Native Wi-Fi"]
-        Posix["Shared POSIX (src/posix/)<br/>Pinned Mbed TLS 3.6.7 (hidden symbols)<br/>libcurl (TLS 1.3) · FdTransport · TCP"]
-        Lin["Linux (src/linux/)<br/>BlueZ RFCOMM · NetworkManager<br/>Secret Service / Flatpak Portal"]
-        Mac["macOS (src/macos/)<br/>Meta G Link Helper (CoreBluetooth + CoreWLAN)<br/>Private Local Socket · Login Keychain"]
+        Posix["Shared POSIX (src/posix/)<br/>Pinned Mbed TLS 3.6.7 (hidden symbols)<br/>FdTransport · TCP"]
+        Lin["Linux (src/linux/ + src/posix/)<br/>BlueZ RFCOMM · NetworkManager<br/>Secret Service / Flatpak Portal · libcurl (TLS 1.3)"]
+        Mac["macOS (src/macos/)<br/>NSURLSession (TLS 1.3) · Login Keychain<br/>Meta G Link Helper (CoreBluetooth + CoreWLAN)"]
     end
 
     Link --> Session

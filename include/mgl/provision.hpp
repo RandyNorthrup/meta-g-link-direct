@@ -46,7 +46,8 @@ struct ExchangeReply {
     std::optional<std::string> frla;
     std::string error;
 };
-[[nodiscard]] ExchangeReply readTokenExchange(unsigned status, std::string_view body);
+[[nodiscard]] ExchangeReply readTokenExchange(unsigned status, std::string_view body,
+                                              std::string_view transport_error = {});
 
 // Decoded svc36 IdentityResponse: {1: certificate, 2: serial, 3: registration challenge,
 // 5: secondary certificate}.

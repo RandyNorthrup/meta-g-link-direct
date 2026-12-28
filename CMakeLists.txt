@@ -138,34 +138,35 @@ elseif(MGL_BUILD_LINK)
   add_library(mgl_link STATIC ${mgl_core_sources}
     src/posix/crypto_mbedtls.cpp
     src/posix/fd_transport.cpp
-    src/posix/http_curl.cpp
     src/posix/interface_address.cpp
     src/posix/platform.cpp
     src/posix/tcp_transport.cpp)
   target_include_directories(mgl_link PUBLIC include PRIVATE src/core src/posix)
-  find_package(CURL REQUIRED)
-  target_link_libraries(mgl_link PUBLIC mgl_protocol PRIVATE MbedTLS::mbedcrypto CURL::libcurl)
+  target_link_libraries(mgl_link PUBLIC mgl_protocol PRIVATE MbedTLS::mbedcrypto)
   if(APPLE)
     enable_language(OBJCXX)
     target_sources(mgl_link PRIVATE
+      src/macos/http_nsurlsession.mm
       src/macos/identity_keychain.mm
       src/macos/helper_client.cpp
       src/macos/region.mm
       src/macos/rfcomm_helper_client.cpp
       src/macos/wifi_corewlan.mm)
-    set_source_files_properties(src/macos/identity_keychain.mm src/macos/region.mm
-      src/macos/wifi_corewlan.mm PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
+    set_source_files_properties(src/macos/http_nsurlsession.mm src/macos/identity_keychain.mm
+      src/macos/region.mm src/macos/wifi_corewlan.mm PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
     target_link_libraries(mgl_link PRIVATE "-framework Foundation" "-framework CoreWLAN"
       "-framework Security")
   else()
+    find_package(CURL REQUIRED)
     find_package(PkgConfig REQUIRED)
     pkg_check_modules(MGL_LINUX REQUIRED IMPORTED_TARGET gio-2.0 libsecret-1 bluez)
     target_sources(mgl_link PRIVATE
+      src/posix/http_curl.cpp
       src/linux/identity_secret_service.cpp
       src/linux/rfcomm_bluez.cpp
       src/linux/wifi_networkmanager.cpp)
     target_include_directories(mgl_link PRIVATE src/linux)
-    target_link_libraries(mgl_link PRIVATE PkgConfig::MGL_LINUX)
+    target_link_libraries(mgl_link PRIVATE CURL::libcurl PkgConfig::MGL_LINUX)
   endif()
   mgl_owned_target(mgl_link)
 

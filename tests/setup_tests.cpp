@@ -74,6 +74,17 @@ void testTokenExchangeReply() {
 
     const auto offline = readTokenExchange(0, "");
     check(offline.error.find("network error") != std::string::npos, "no answer says so");
+
+    const auto offline_detail = readTokenExchange(0, "", "TLS handshake failed\r\n");
+    check(offline_detail.error.find("TLS handshake failed") != std::string::npos &&
+              offline_detail.error.find('\r') == std::string::npos,
+          "token-exchange transport error is surfaced and sanitized");
+}
+
+void testHttpRejectsPlaintext() {
+    const auto reply = mgl::http::post("http://example.com", {}, {}, "mgl-test");
+    check(reply.status == 0 && reply.transport_error == "not https",
+          "HTTP client rejects non-HTTPS URLs before opening a connection");
 }
 
 void testDeviceIdentity() {
@@ -223,6 +234,7 @@ int main() {
     try {
         testLoginAddress();
         testTokenExchangeReply();
+        testHttpRejectsPlaintext();
         testDeviceIdentity();
         testHardwareReply();
         testAdapterPresence();

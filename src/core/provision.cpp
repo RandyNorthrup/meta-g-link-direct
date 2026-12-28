@@ -179,6 +179,10 @@ void debugRequest(std::string_view url,
 
 void debugReply(std::string_view label, const http::Reply& reply) {
     std::string line = std::string(label) + " " + describeNonJsonReply(reply);
+    if (!reply.transport_error.empty()) {
+        line +=
+            " transport_error: " + cleanText(reply.transport_error, false, MaxErrorDetailLength);
+    }
     const auto parsed = json::parse(toString(reply.body));
     if (parsed && parsed->kind() == json::Kind::Object) {
         line += " keys:";
@@ -286,9 +290,13 @@ http::Reply sendForm(std::string_view url,
 // A Meta form reply as JSON, or nullopt with the reason: no answer, a body that is not JSON, or an
 // HTTP error status (with Meta's own message when the body carries one).
 std::optional<json::Value> readJsonReply(unsigned status, std::string_view body,
-                                         std::string& error) {
+                                         std::string_view transport_error, std::string& error) {
     if (status == 0) {
         error = "network error contacting Meta";
+        if (const auto detail = cleanText(transport_error, false, MaxErrorDetailLength);
+            !detail.empty()) {
+            error += " (" + detail + ")";
+        }
         return std::nullopt;
     }
     auto parsed = json::parse(body);
@@ -374,7 +382,8 @@ Authorize authorizeRequest() {
     };
 }
 
-ExchangeReply readTokenExchange(unsigned status, std::string_view body) {
+ExchangeReply readTokenExchange(unsigned status, std::string_view body,
+                                std::string_view transport_error) {
     ExchangeReply result;
     // Meta answers a code it will not exchange with HTTP 500 and the plain text "Internal Server
     // Error", not a JSON error. A code already exchanged once gets exactly this answer, and so
@@ -383,7 +392,7 @@ ExchangeReply readTokenExchange(unsigned status, std::string_view body) {
         result.error = std::string(RefusedLoginCode);
         return result;
     }
-    const auto parsed = readJsonReply(status, body, result.error);
+    const auto parsed = readJsonReply(status, body, transport_error, result.error);
     if (!parsed) {
         return result;
     }
@@ -467,7 +476,7 @@ std::optional<std::string> exchangeCode(const std::string& code, std::string& er
         {"redirect_uri", std::string(LoginRedirectUri)},
     };
     const auto reply = sendForm(ExchangeUrl, fields, false);
-    auto exchanged = readTokenExchange(reply.status, toString(reply.body));
+    auto exchanged = readTokenExchange(reply.status, toString(reply.body), reply.transport_error);
     if (!exchanged.frla) {
         error = std::move(exchanged.error);
     }
@@ -494,6 +503,10 @@ std::optional<std::string> arLogin(const std::string& frla, const std::string& a
     }
     if (reply.status == 0) {
         error = "network error contacting ar.graph";
+        if (const auto detail = cleanText(reply.transport_error, false, MaxErrorDetailLength);
+            !detail.empty()) {
+            error += " (" + detail + ")";
+        }
         return std::nullopt;
     }
     const auto parsed = json::parse(toString(reply.body));

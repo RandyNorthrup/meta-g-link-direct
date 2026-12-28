@@ -47,7 +47,7 @@ flowchart LR
 
 | Purpose | Algorithm / Standard | Provider |
 | :--- | :--- | :--- |
-| Meta setup HTTPS | **TLS 1.3 minimum** (`WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_3` / `CURL_SSLVERSION_TLSv1_3`) | Windows WinHTTP / system libcurl + OpenSSL |
+| Meta setup HTTPS | **TLS 1.3 minimum** (`WINHTTP_FLAG_SECURE_PROTOCOL_TLS1_3` / `CURL_SSLVERSION_TLSv1_3` / `tls_protocol_version_TLSv13`) | Windows WinHTTP / Linux libcurl + OpenSSL / macOS `NSURLSession` |
 | AirShield key agreement | **ECDH P-256** (`secp256r1`) | Windows CNG (`bcrypt`) / Mbed TLS 3.6.7 LTS |
 | AirShield key derivation | **HKDF-SHA256** | Windows CNG / Mbed TLS 3.6.7 LTS |
 | AirShield frame protection | **AES-256-CBC + HMAC-SHA256** (Encrypt-then-MAC, constant-time verify) | Windows CNG / Mbed TLS 3.6.7 LTS |

@@ -54,7 +54,7 @@ Windows APIs (WinRT Bluetooth, Native Wi-Fi, IP Helper, CNG, DPAPI, WinHTTP, Win
 
 ## Libraries of the Linux and macOS systems
 
-The Linux builds use the system's or the OBS Flatpak runtime's BlueZ (`libbluetooth`), GLib, libsecret, libcurl, GTK and, where present, WebKitGTK; the macOS builds use the system's frameworks and libcurl. These are linked dynamically and not included in the release bundles, which also leave out OBS and FFmpeg.
+The Linux builds use the system's or the OBS Flatpak runtime's BlueZ (`libbluetooth`), GLib, libsecret, libcurl, GTK and, where present, WebKitGTK; the macOS builds use Apple's system frameworks (`Foundation`, `Security`, `CoreWLAN`, `IOBluetooth`, `CoreBluetooth`, `CoreLocation`, `Cocoa`, `WebKit`). These are linked dynamically and not included in the release bundles, which also leave out OBS and FFmpeg.
 
 ## Microsoft Edge WebView2 SDK
 

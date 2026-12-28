@@ -4,6 +4,11 @@ All notable changes are recorded here. The project follows [semantic versioning]
 
 ## [Unreleased]
 
+### Fixed
+
+- **macOS Meta setup failed with `network error contacting Meta` on `0.5.2`** ([#13](https://github.com/RandyNorthrup/meta-g-link-direct/issues/13)). Apple's system `libcurl` links an older LibreSSL that rejects explicit TLS 1.3 (`CURLOPT_SSLVERSION = CURL_SSLVERSION_TLSv1_3`) with `CURLE_NOT_BUILT_IN` (`curl` error 4). macOS now uses Apple's native `NSURLSession` (`src/macos/http_nsurlsession.mm`, ephemeral session with `tls_protocol_version_TLSv13`) instead of system `libcurl`, keeping `libcurl` for Linux only (and checking `CURLOPT_SSLVERSION` return status there).
+- **macOS setup window (`Meta G Link Setup.app`) did not register mouse clicks on macOS Sonoma** ([#13](https://github.com/RandyNorthrup/meta-g-link-direct/issues/13)). Rebuilt the AppKit layout in `src/setup/main_macos.mm` without the nested spacer `NSStackView`, pinned the header stack top-aligned with required vertical hugging and clipped `_loginArea` on macOS 14+, pinned `WKWebView` with Auto Layout constraints, enabled consistent layer-backing, installed a standard App/Edit menu bar (`Cmd+Q/X/C/V/A`), and updated window activation to macOS 14+ `[NSApp activate]`.
+
 ### Added
 
 - **Full GitHub Wiki and documentation audit**: published the multi-page [GitHub Wiki](https://github.com/RandyNorthrup/meta-g-link-direct/wiki) (mirrored in `docs/wiki/`) with step-by-step platform setup guides, OBS source & overlay walkthroughs with screenshots, architecture/protocol diagrams, CLI diagnostics reference, troubleshooting, certification matrix, and security/OpenSSF documentation; audited and synchronized `README.md`, `PROJECT_BRIEF.md`, `PLAN.md`, `docs/DEVELOPMENT.md`, `reports/CERTIFICATION.md`, `PRIVACY.md`, `GOVERNANCE.md`, `CONTRIBUTING.md`, `SUPPORT.md`, `docs/security/assurance-case.md`, `packaging/README*.txt`, `.github/ISSUE_TEMPLATE/`, `assets/banner.svg`, and `dependencies.lock.json`.
@@ -21,7 +26,8 @@ All notable changes are recorded here. The project follows [semantic versioning]
 
 - **Compiler and linker hardening**: added `/GS`, `/guard:cf`, `/DYNAMICBASE`, `/NXCOMPAT`, and `/HIGHENTROPYVA` on Windows non-ASan targets, and `-fstack-protector-strong` plus Linux ELF `-z relro -z now -z noexecstack` on POSIX targets.
 - Tightened top-level `permissions: {}` with minimal documented per-job permissions across every GitHub Actions workflow.
-- Updated development tooling (`jscpd` `5.4.1` → `5.4.3`, `actions/setup-node` `7.1.0` → `7.2.0`).
+- **Transport-error diagnostics in Meta setup:** `readTokenExchange`, `arLogin`, and `MGL_HTTP_DEBUG` now surface sanitized `transport_error` details when `status == 0` instead of collapsing all transport failures into a generic *network error contacting Meta* message.
+- Updated development tooling (`jscpd` `5.4.1` → `5.4.4`, `actions/setup-node` `7.1.0` → `7.2.0`).
 
 ### Verified
 
@@ -256,6 +262,13 @@ First public build. Tested on one Windows 11 PC (OBS 32.2.2) with one pair of Ra
 - Keyboard, Narrator, theme and scaling checks of the source properties have not been done.
 - The binaries are not code-signed, so SmartScreen may warn.
 
-[Unreleased]: https://github.com/RandyNorthrup/meta-g-link-direct/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/RandyNorthrup/meta-g-link-direct/compare/v0.5.2...HEAD
+[0.5.2]: https://github.com/RandyNorthrup/meta-g-link-direct/releases/tag/v0.5.2
+[0.5.1]: https://github.com/RandyNorthrup/meta-g-link-direct/releases/tag/v0.5.1
+[0.5.0]: https://github.com/RandyNorthrup/meta-g-link-direct/releases/tag/v0.5.0
+[0.4.0]: https://github.com/RandyNorthrup/meta-g-link-direct/releases/tag/v0.4.0
+[0.3.2]: https://github.com/RandyNorthrup/meta-g-link-direct/releases/tag/v0.3.2
+[0.3.1]: https://github.com/RandyNorthrup/meta-g-link-direct/releases/tag/v0.3.1
+[0.3.0]: https://github.com/RandyNorthrup/meta-g-link-direct/releases/tag/v0.3.0
 [0.2.0]: https://github.com/RandyNorthrup/meta-g-link-direct/releases/tag/v0.2.0
 [0.1.0]: https://github.com/RandyNorthrup/meta-g-link-direct/releases/tag/v0.1.0

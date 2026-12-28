@@ -29,7 +29,40 @@ constexpr CGFloat MinimumHeight = 520;
 
 enum class Screen : std::uint8_t { Intro, Login, Paste, Working, Done, Failed };
 
-NSString* text(const std::string& value) { return [NSString stringWithUTF8String:value.c_str()]; }
+NSString* text(const std::string& value) {
+    NSString* const result = [NSString stringWithUTF8String:value.c_str()];
+    return result != nil ? result : @"";
+}
+
+std::string toStdString(NSString* value) {
+    return (value != nil && value.UTF8String != nullptr) ? std::string(value.UTF8String)
+                                                         : std::string();
+}
+
+// Minimal macOS menu bar so Quit (Cmd+Q) and clipboard shortcuts (Cut/Copy/Paste/Select All) work
+// inside WKWebView and the paste box.
+void installMainMenu() {
+    NSMenu* const bar = [NSMenu new];
+
+    NSMenuItem* const app_item = [NSMenuItem new];
+    NSMenu* const app_menu = [NSMenu new];
+    [app_menu addItemWithTitle:@"Quit Meta G Link Setup"
+                        action:@selector(terminate:)
+                 keyEquivalent:@"q"];
+    app_item.submenu = app_menu;
+    [bar addItem:app_item];
+
+    NSMenuItem* const edit_item = [NSMenuItem new];
+    NSMenu* const edit_menu = [[NSMenu alloc] initWithTitle:@"Edit"];
+    [edit_menu addItemWithTitle:@"Cut" action:@selector(cut:) keyEquivalent:@"x"];
+    [edit_menu addItemWithTitle:@"Copy" action:@selector(copy:) keyEquivalent:@"c"];
+    [edit_menu addItemWithTitle:@"Paste" action:@selector(paste:) keyEquivalent:@"v"];
+    [edit_menu addItemWithTitle:@"Select All" action:@selector(selectAll:) keyEquivalent:@"a"];
+    edit_item.submenu = edit_menu;
+    [bar addItem:edit_item];
+
+    NSApp.mainMenu = bar;
+}
 } // namespace
 
 @interface SetupController
@@ -49,21 +82,41 @@ NSString* text(const std::string& value) { return [NSString stringWithUTF8String
     WKWebView* _view;
     NSButton* _primary;
     NSButton* _secondary;
+    NSLayoutConstraint* _secondaryBeforePrimary;
+    NSLayoutConstraint* _secondaryTrailing;
     Screen _screen;
     int _exitCode;
     mgl::provision::Authorize _request;
 }
 
 - (NSTextField*)labelWithFont:(NSFont*)font {
-    NSTextField* label = [NSTextField wrappingLabelWithString:@""];
+    NSTextField* const label = [NSTextField wrappingLabelWithString:@""];
     label.font = font;
     label.selectable = YES;
+    [label setContentCompressionResistancePriority:NSLayoutPriorityDefaultLow
+                                    forOrientation:NSLayoutConstraintOrientationHorizontal];
+    [label setContentHuggingPriority:NSLayoutPriorityRequired
+                      forOrientation:NSLayoutConstraintOrientationVertical];
+    [label setContentCompressionResistancePriority:NSLayoutPriorityRequired
+                                    forOrientation:NSLayoutConstraintOrientationVertical];
     return label;
+}
+
+- (void)activateWindow {
+    [_window makeKeyAndOrderFront:nil];
+    [_window orderFrontRegardless];
+    if (@available(macOS 14.0, *)) {
+        [NSApp activate];
+    } else {
+        [NSApp activateIgnoringOtherApps:YES];
+    }
 }
 
 - (void)applicationDidFinishLaunching:(NSNotification*)notification {
     (void)notification;
     _exitCode = ExitCancelled;
+    installMainMenu();
+
     const NSWindowStyleMask style = NSWindowStyleMaskTitled | NSWindowStyleMaskClosable |
                                     NSWindowStyleMaskMiniaturizable | NSWindowStyleMaskResizable;
     _window = [[NSWindow alloc] initWithContentRect:NSMakeRect(0, 0, StartWidth, StartHeight)
@@ -73,6 +126,11 @@ NSString* text(const std::string& value) { return [NSString stringWithUTF8String
     _window.title = @"Set up Ray-Ban Meta glasses";
     _window.contentMinSize = NSMakeSize(MinimumWidth, MinimumHeight);
     _window.delegate = self;
+
+    NSView* const content = _window.contentView;
+    // Consistent layer-backing across content, stack, buttons and WKWebView avoids mixed-layer
+    // mouse hit-testing failures on macOS 14 Sonoma.
+    content.wantsLayer = YES;
 
     _heading = [self labelWithFont:[NSFont boldSystemFontOfSize:NSFont.systemFontSize * 1.35]];
     _body = [self labelWithFont:[NSFont systemFontOfSize:NSFont.systemFontSize]];
@@ -85,46 +143,95 @@ NSString* text(const std::string& value) { return [NSString stringWithUTF8String
     _progress = [[NSProgressIndicator alloc] init];
     _progress.style = NSProgressIndicatorStyleBar;
     _progress.indeterminate = YES;
+
     _loginArea = [[NSView alloc] init];
-    _primary = [NSButton buttonWithTitle:@"Continue" target:self action:@selector(primary:)];
-    _primary.keyEquivalent = @"\r";
-    _secondary = [NSButton buttonWithTitle:@"Cancel" target:self action:@selector(secondary:)];
-    _secondary.keyEquivalent = @"\033";
-
-    NSStackView* buttons = [NSStackView stackViewWithViews:@[ _secondary, _primary ]];
-    buttons.spacing = Gap;
-    NSStackView* row = [NSStackView stackViewWithViews:@[ [NSView new], buttons ]];
-    row.distribution = NSStackViewDistributionFill;
-
-    _column = [NSStackView stackViewWithViews:@[
-        _heading, _body, _browser, _addressLabel, _address, _progress, _loginArea, row
-    ]];
-    _column.orientation = NSUserInterfaceLayoutOrientationVertical;
-    _column.alignment = NSLayoutAttributeLeading;
-    _column.spacing = Gap;
-    _column.edgeInsets = NSEdgeInsetsMake(Margin, Margin, Margin, Margin);
-    _column.translatesAutoresizingMaskIntoConstraints = NO;
-    [_window.contentView addSubview:_column];
-    NSView* content = _window.contentView;
-    [NSLayoutConstraint activateConstraints:@[
-        [_column.topAnchor constraintEqualToAnchor:content.topAnchor],
-        [_column.bottomAnchor constraintEqualToAnchor:content.bottomAnchor],
-        [_column.leadingAnchor constraintEqualToAnchor:content.leadingAnchor],
-        [_column.trailingAnchor constraintEqualToAnchor:content.trailingAnchor],
-    ]];
-    const CGFloat inner = -2 * Margin;
-    for (NSView* wide in @[ _heading, _body, _address, _progress, _loginArea, row ]) {
-        [wide.widthAnchor constraintEqualToAnchor:_column.widthAnchor constant:inner].active = YES;
+    _loginArea.translatesAutoresizingMaskIntoConstraints = NO;
+    _loginArea.wantsLayer = YES;
+    if (@available(macOS 14.0, *)) {
+        _loginArea.clipsToBounds = YES;
     }
     [_loginArea setContentHuggingPriority:NSLayoutPriorityDefaultLow
                            forOrientation:NSLayoutConstraintOrientationVertical];
+
+    _primary = [NSButton buttonWithTitle:@"Continue" target:self action:@selector(primary:)];
+    _primary.translatesAutoresizingMaskIntoConstraints = NO;
+    _primary.keyEquivalent = @"\r";
+    [_primary setContentHuggingPriority:NSLayoutPriorityRequired
+                         forOrientation:NSLayoutConstraintOrientationHorizontal];
+    [_primary setContentHuggingPriority:NSLayoutPriorityRequired
+                         forOrientation:NSLayoutConstraintOrientationVertical];
+    [_primary setContentCompressionResistancePriority:NSLayoutPriorityRequired
+                                       forOrientation:NSLayoutConstraintOrientationHorizontal];
+
+    _secondary = [NSButton buttonWithTitle:@"Cancel" target:self action:@selector(secondary:)];
+    _secondary.translatesAutoresizingMaskIntoConstraints = NO;
+    _secondary.keyEquivalent = @"\033";
+    [_secondary setContentHuggingPriority:NSLayoutPriorityRequired
+                           forOrientation:NSLayoutConstraintOrientationHorizontal];
+    [_secondary setContentHuggingPriority:NSLayoutPriorityRequired
+                           forOrientation:NSLayoutConstraintOrientationVertical];
+    [_secondary setContentCompressionResistancePriority:NSLayoutPriorityRequired
+                                         forOrientation:NSLayoutConstraintOrientationHorizontal];
+
+    // Top-aligned header and controls: never stretched down to the window bottom, so selectable
+    // labels and hidden views cannot overlap the buttons or steal mouse clicks.
+    _column = [NSStackView
+        stackViewWithViews:@[ _heading, _body, _browser, _addressLabel, _address, _progress ]];
+    _column.orientation = NSUserInterfaceLayoutOrientationVertical;
+    _column.alignment = NSLayoutAttributeLeading;
+    _column.spacing = Gap;
+    _column.detachesHiddenViews = YES;
+    _column.translatesAutoresizingMaskIntoConstraints = NO;
+    [_column setHuggingPriority:NSLayoutPriorityRequired
+                 forOrientation:NSLayoutConstraintOrientationVertical];
+
+    [content addSubview:_column];
+    [content addSubview:_loginArea];
+    [content addSubview:_secondary];
+    [content addSubview:_primary];
+
+    _secondaryBeforePrimary =
+        [_secondary.trailingAnchor constraintEqualToAnchor:_primary.leadingAnchor constant:-Gap];
+    _secondaryTrailing = [_secondary.trailingAnchor constraintEqualToAnchor:content.trailingAnchor
+                                                                   constant:-Margin];
+
+    [NSLayoutConstraint activateConstraints:@[
+        [_column.topAnchor constraintEqualToAnchor:content.topAnchor constant:Margin],
+        [_column.leadingAnchor constraintEqualToAnchor:content.leadingAnchor constant:Margin],
+        [_column.trailingAnchor constraintEqualToAnchor:content.trailingAnchor constant:-Margin],
+        [_column.bottomAnchor constraintLessThanOrEqualToAnchor:_primary.topAnchor constant:-Gap],
+
+        [_heading.widthAnchor constraintEqualToAnchor:_column.widthAnchor],
+        [_body.widthAnchor constraintEqualToAnchor:_column.widthAnchor],
+        [_address.widthAnchor constraintEqualToAnchor:_column.widthAnchor],
+        [_progress.widthAnchor constraintEqualToAnchor:_column.widthAnchor],
+
+        [_loginArea.topAnchor constraintEqualToAnchor:_column.bottomAnchor constant:Gap],
+        [_loginArea.leadingAnchor constraintEqualToAnchor:content.leadingAnchor constant:Margin],
+        [_loginArea.trailingAnchor constraintEqualToAnchor:content.trailingAnchor constant:-Margin],
+        [_loginArea.bottomAnchor constraintEqualToAnchor:_primary.topAnchor constant:-Gap],
+
+        [_primary.trailingAnchor constraintEqualToAnchor:content.trailingAnchor constant:-Margin],
+        [_primary.bottomAnchor constraintEqualToAnchor:content.bottomAnchor constant:-Margin],
+        [_secondary.bottomAnchor constraintEqualToAnchor:content.bottomAnchor constant:-Margin],
+        _secondaryBeforePrimary,
+    ]];
 
     // Tab follows the screen from top to bottom.
     _window.autorecalculatesKeyViewLoop = YES;
     [self showScreen:Screen::Intro detail:""];
     [_window center];
-    [_window makeKeyAndOrderFront:nil];
-    [NSApp activateIgnoringOtherApps:YES];
+    [self activateWindow];
+    dispatch_async(dispatch_get_main_queue(), ^{
+      [self activateWindow];
+    });
+}
+
+- (void)applicationDidBecomeActive:(NSNotification*)notification {
+    (void)notification;
+    if (_window != nil) {
+        [_window makeKeyAndOrderFront:nil];
+    }
 }
 
 - (void)setPrimary:(NSString*)primary secondary:(NSString*)secondary {
@@ -136,6 +243,9 @@ NSString* text(const std::string& value) { return [NSString stringWithUTF8String
     if (secondary != nil) {
         _secondary.title = secondary;
     }
+    const BOOL secondary_alone = (primary == nil && secondary != nil);
+    _secondaryBeforePrimary.active = !secondary_alone;
+    _secondaryTrailing.active = secondary_alone;
 }
 
 - (void)showScreen:(Screen)screen detail:(const std::string&)detail {
@@ -156,8 +266,8 @@ NSString* text(const std::string& value) { return [NSString stringWithUTF8String
         _heading.stringValue = @"Set up your Ray-Ban Meta glasses";
         _body.stringValue =
             @"This makes THIS computer the owner of your glasses. The Meta AI phone app, or "
-            @"another "
-            @"computer, loses them until they are removed and added again there.\n\n"
+            @"another computer, loses them until they are returned to the phone or added again "
+            @"there.\n\n"
             @"Before you continue:\n"
             @"•  Pair the glasses with this Mac in System Settings > Bluetooth.\n"
             @"•  Turn off Bluetooth on your phone.\n"
@@ -203,6 +313,7 @@ NSString* text(const std::string& value) { return [NSString stringWithUTF8String
         [self setPrimary:@"Try again" secondary:@"Close"];
         break;
     }
+    [_window.contentView layoutSubtreeIfNeeded];
     [_window recalculateKeyViewLoop];
     [_window makeFirstResponder:paste ? _browser : (_primary.hidden ? _secondary : _primary)];
 }
@@ -220,7 +331,7 @@ NSString* text(const std::string& value) { return [NSString stringWithUTF8String
         [self startLogin];
         break;
     case Screen::Paste:
-        [self useAddress:std::string(_address.stringValue.UTF8String)];
+        [self useAddress:toStdString(_address.stringValue)];
         break;
     case Screen::Done:
         _exitCode = ExitDone;
@@ -250,13 +361,26 @@ NSString* text(const std::string& value) { return [NSString stringWithUTF8String
 - (void)startLogin {
     _request = mgl::provision::authorizeRequest();
     [self showScreen:Screen::Login detail:""];
-    WKWebViewConfiguration* configuration = [WKWebViewConfiguration new];
+    if (_view != nil) {
+        [_view removeFromSuperview];
+        _view = nil;
+    }
+    WKWebViewConfiguration* const configuration = [WKWebViewConfiguration new];
     configuration.websiteDataStore = WKWebsiteDataStore.nonPersistentDataStore;
-    _view = [[WKWebView alloc] initWithFrame:_loginArea.bounds configuration:configuration];
-    _view.autoresizingMask = NSViewWidthSizable | NSViewHeightSizable;
+    _view = [[WKWebView alloc] initWithFrame:NSZeroRect configuration:configuration];
+    _view.translatesAutoresizingMaskIntoConstraints = NO;
+    _view.wantsLayer = YES;
     _view.navigationDelegate = self;
     _view.UIDelegate = self;
     [_loginArea addSubview:_view];
+    [NSLayoutConstraint activateConstraints:@[
+        [_view.topAnchor constraintEqualToAnchor:_loginArea.topAnchor],
+        [_view.bottomAnchor constraintEqualToAnchor:_loginArea.bottomAnchor],
+        [_view.leadingAnchor constraintEqualToAnchor:_loginArea.leadingAnchor],
+        [_view.trailingAnchor constraintEqualToAnchor:_loginArea.trailingAnchor],
+    ]];
+    [_window.contentView layoutSubtreeIfNeeded];
+    [_window invalidateCursorRectsForView:_view];
     [_view loadRequest:[NSURLRequest requestWithURL:[NSURL URLWithString:text(_request.url)]]];
     [_window makeFirstResponder:_view];
 }
@@ -266,7 +390,7 @@ NSString* text(const std::string& value) { return [NSString stringWithUTF8String
     decidePolicyForNavigationAction:(WKNavigationAction*)action
                     decisionHandler:(void (^)(WKNavigationActionPolicy))handler {
     (void)webView;
-    const std::string address(action.request.URL.absoluteString.UTF8String);
+    const std::string address = toStdString(action.request.URL.absoluteString);
     if (address.starts_with(mgl::provision::LoginRedirectUri)) {
         handler(WKNavigationActionPolicyCancel);
         [_view removeFromSuperview];
@@ -341,8 +465,8 @@ NSString* text(const std::string& value) { return [NSString stringWithUTF8String
 
 int main() {
     @autoreleasepool {
-        NSApplication* application = NSApplication.sharedApplication;
-        SetupController* controller = [SetupController new];
+        NSApplication* const application = NSApplication.sharedApplication;
+        SetupController* const controller = [SetupController new];
         application.delegate = controller;
         [application setActivationPolicy:NSApplicationActivationPolicyRegular];
         [application run];

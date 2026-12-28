@@ -117,8 +117,14 @@ Reply post(std::string_view url, const std::vector<std::pair<std::string, std::s
     curl_easy_setopt(easy.get(), CURLOPT_POSTFIELDS, body.data());
     curl_easy_setopt(easy.get(), CURLOPT_POSTFIELDSIZE_LARGE, static_cast<curl_off_t>(body.size()));
     curl_easy_setopt(easy.get(), CURLOPT_PROTOCOLS_STR, "https");
-    // Require TLS 1.3, matching Windows: Meta's edge rejects TLS 1.2 / mixed handshakes on /pair.
-    curl_easy_setopt(easy.get(), CURLOPT_SSLVERSION, CURL_SSLVERSION_TLSv1_3);
+    // Require TLS 1.3, matching Windows and macOS: Meta's edge rejects TLS 1.2 / mixed handshakes
+    // on /pair.
+    if (const CURLcode ssl_opt =
+            curl_easy_setopt(easy.get(), CURLOPT_SSLVERSION, CURL_SSLVERSION_TLSv1_3);
+        ssl_opt != CURLE_OK) {
+        reply.transport_error = curl_easy_strerror(ssl_opt);
+        return reply;
+    }
     curl_easy_setopt(easy.get(), CURLOPT_SSL_VERIFYPEER, 1L);
     curl_easy_setopt(easy.get(), CURLOPT_SSL_VERIFYHOST, 2L);
     curl_easy_setopt(easy.get(), CURLOPT_TIMEOUT, RequestTimeoutSeconds);

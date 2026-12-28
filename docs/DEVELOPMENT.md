@@ -15,7 +15,7 @@ The task runner below is for Windows; see [Linux and macOS](#linux-and-macos) fo
 | PowerShell | 7.6.6 (the installer itself runs on Windows PowerShell 5.1) |
 | Python, tar | Python 3.14.0 and the Windows `tar` (used by `bootstrap`) |
 | Pester / PSScriptAnalyzer | 5.7.1 / 1.25.0 |
-| Node / npm / jscpd | 24.20.0 / 11.19.0 / 5.4.3 (development tools only; nothing ships) |
+| Node / npm / jscpd | 24.20.0 / 11.19.0 / 5.4.4 (development tools only; nothing ships) |
 | Gitleaks, Semgrep, actionlint, zizmor, OSV-Scanner, pre-commit | 8.30.1, 1.177.0, 1.7.12, 1.25.2, 2.6.0 (CI uses 2.8.0), 4.5.1 |
 | OBS Studio (runtime for the module test) | 33.0.1 (also checked: 32.2.2, 33.0.0-rc2) |
 
@@ -99,9 +99,9 @@ To test a rebuilt plugin on a Mac, copy it into the OBS plugin folder and sign i
 | `include/mgl/`, `src/protocol/` | Protocol: SDU framing, the transport buffer, protobuf, DataX, stream and Wi-Fi link messages, HEVC helpers, JSON, encodings and the playout clock that times bursty media (portable, built on Linux in CI), and AirShield (`airshield.cpp`, built with the link library because it uses the crypto provider) |
 | `src/core/` | Portable session logic: the glasses session, Meta provisioning, the ownership change shared by the setup programs (`setup.cpp`), the identity format over a platform's sealed store, the demand-driven media session |
 | `src/windows/` | CNG crypto, DPAPI storage, WinHTTP, RFCOMM and TCP transports, the Wi-Fi client connection, UTF-8/UTF-16 conversion (`win_text.cpp`), radio diagnostics |
-| `src/posix/` | Shared by Linux and macOS: mbedTLS crypto, libcurl HTTP, the socket transport and TCP |
+| `src/posix/` | Shared by Linux and macOS: mbedTLS crypto, the socket transport and TCP; Linux also uses `http_curl.cpp` (libcurl, TLS 1.3) |
 | `src/linux/` | BlueZ RFCOMM, NetworkManager Wi-Fi, Secret Service storage |
-| `src/macos/` | Meta G Link Helper (`rfcomm_helper.mm`, `wifi_helper.mm`) and its caller's side (`helper_client.cpp`, `rfcomm_helper_client.cpp`, `wifi_corewlan.mm`), keychain storage |
+| `src/macos/` | Native `NSURLSession` HTTP (`http_nsurlsession.mm`, TLS 1.3), Meta G Link Helper (`rfcomm_helper.mm`, `wifi_helper.mm`) and its caller's side (`helper_client.cpp`, `rfcomm_helper_client.cpp`, `wifi_corewlan.mm`), keychain storage |
 | `src/plugin/` | OBS glue in C17 (`module.c` with the Tools menu entry, `source.c` with the camera and microphone sources, `link_settings.c` for the settings shared by all glasses sources, `battery_status.c` for the battery file and the obs-websocket vendor), the C++20 process-wide glasses link (`glasses_link.cpp`, `glasses_link.h`), the video pacer that decodes and presents each picture on time (`video_pacer.cpp`), and the FFmpeg HEVC and AAC decoders (`hevc_decoder.cpp`, `aac_decoder.cpp`, with shared handles in `ffmpeg_handles.hpp`) |
 | `src/setup/` | The setup window: `main.cpp` (Win32 and WebView2), `main_gtk.cpp` (GTK and WebKitGTK), `main_macos.mm` (AppKit and WebKit) |
 | `src/probe/` | `meta-g-link-probe.exe`: `--provision`, stream check and diagnostics |

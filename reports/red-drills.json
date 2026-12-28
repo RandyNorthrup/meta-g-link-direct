@@ -20,8 +20,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "f1db418b03f7ecb76c11da36b22413c185c87f7d0925d015903a6877f8ac2a53",
-    "recorded_at": "2026-12-22T04:44:39Z"
+    "inputs_sha256": "fa1c28bd9060fce081473be394f98160944c9e404d504c3a29a0c6241504d966",
+    "recorded_at": "2026-12-28T22:08:28Z"
   },
   {
     "id": "playout-cadence",
@@ -44,8 +44,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "7832f722d13179994d8bad190d287bb318d9116fe364eec61a7e684e31bbeb0e",
-    "recorded_at": "2026-12-22T04:45:31Z"
+    "inputs_sha256": "3b8e8209ebb00ef2689e777382903ee020ba5d1371ae1bec06d74277999db630",
+    "recorded_at": "2026-12-28T22:09:12Z"
   },
   {
     "id": "datax-frame-boundary",
@@ -68,8 +68,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "67480f5a158dbb77155214509db2e20e8eb13f429444d3ca66d11b881659c949",
-    "recorded_at": "2026-12-22T04:46:24Z"
+    "inputs_sha256": "a87377de0c340c16c7a318a203401058416f9434d39ffd9d6d382dee32d972ec",
+    "recorded_at": "2026-12-28T22:09:55Z"
   },
   {
     "id": "battery-change",
@@ -92,8 +92,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "855e7d55fb801b0d0a2cfd3bee70dee443ca4f5ea40a202310c8e817988ac8e5",
-    "recorded_at": "2026-12-22T04:49:19Z"
+    "inputs_sha256": "3cbb6c8404ed195ab2ccb22e13be747bd3a477eb6ae2943637ce57405caf2af0",
+    "recorded_at": "2026-12-28T22:10:40Z"
   },
   {
     "id": "buffered-partial-read",
@@ -116,8 +116,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "dd288890bf789f854baa597525b2ec7f3e0ed9f28a8e2ed57a813e3bbb04d991",
-    "recorded_at": "2026-12-22T04:50:11Z"
+    "inputs_sha256": "a45be85d6d7b557f1e5015b170f66099e8630d4897be60720786925e80c1e62f",
+    "recorded_at": "2026-12-28T22:11:25Z"
   },
   {
     "id": "login-state",
@@ -140,8 +140,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "3b009a911d04da931850b59fc31fe4cb2c5829f66338a87b4b5ad2c22c84eeef",
-    "recorded_at": "2026-12-22T04:51:06Z"
+    "inputs_sha256": "1aff2304563040fcf64246b04b5b070750aabee2918a6ba3395dbc57376f5bb9",
+    "recorded_at": "2026-12-28T22:12:11Z"
   },
   {
     "id": "hardware-reply-redaction",
@@ -152,9 +152,9 @@
     "expected_diagnostic": "non-JSON 403 strips Proxy-Status and Content-Type parameters",
     "observed_diagnostic": "non-JSON 403 strips Proxy-Status and Content-Type parameters: failed",
     "path": "src/core/provision.cpp",
-    "before": "335c50e512ba5b39fedbc2d17dfeb1650874a2839784ac079cc2c1e82df3184d",
-    "mutated": "e1e6ff34f1a65186c3ec8e74c666d4b482d899aa17f0197e1c0cf2ecb6130f60",
-    "after": "335c50e512ba5b39fedbc2d17dfeb1650874a2839784ac079cc2c1e82df3184d",
+    "before": "b91b3c25efee98920e48793bec94526484a099ebfb10235f7cbade3926e77230",
+    "mutated": "7fb900a08c7cda7bbbd8aa9d8a42d273b3912f84a4a9c474a7c9b03ec84e5009",
+    "after": "b91b3c25efee98920e48793bec94526484a099ebfb10235f7cbade3926e77230",
     "log": "reports/red/hardware-reply-redaction.txt",
     "inputs": [
       "src/core/provision.cpp",
@@ -164,8 +164,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "4ef4cf78a0fd0b76bfada3dbf4dbfefdb86e987f14ecbe2f9d43d5f30582a8d7",
-    "recorded_at": "2026-12-22T04:52:01Z"
+    "inputs_sha256": "a89c4f70da4896ad38839d7568b8a2483a7ef2f117264671fedab5c0a5f2ba08",
+    "recorded_at": "2026-12-28T22:12:58Z"
   },
   {
     "id": "module-metadata",
@@ -188,8 +188,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "fef08e3a5d85a0b6de52a7df5465efc246d1a211dcb184327eb60291c2cc7154",
-    "recorded_at": "2026-12-22T15:33:44Z"
+    "inputs_sha256": "aec9910d7d0bf5b50f1c0e934294e53baa70ff7f9c115cebb79fe8e14fad423b",
+    "recorded_at": "2026-12-28T22:13:40Z"
   },
   {
     "id": "probe-arguments",
@@ -212,8 +212,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "5f7a61b5f07eb1fa5a1061e68f7b3ddc2dfce7dfe39c3863a59a07b16013b278",
-    "recorded_at": "2026-12-22T04:54:04Z"
+    "inputs_sha256": "5448a0bc7b2fb32463096045e37c43ef7b6d984bccec58112805dbc5e8be047d",
+    "recorded_at": "2026-12-28T22:14:42Z"
   },
   {
     "id": "classic-connection-claim",
@@ -236,8 +236,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "aa5d602686f147b0382e3ed18be6f189b079f68afb6f125340eb9f57f844e3f4",
-    "recorded_at": "2026-12-22T04:55:21Z"
+    "inputs_sha256": "f2457927748872617a916709bd351941e8dea6f19f713b40fc68cb430fd94128",
+    "recorded_at": "2026-12-28T22:15:50Z"
   },
   {
     "id": "private-address-validation",
@@ -260,8 +260,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "85511ebd4c4d862b0588c85952563bd1be62f437c7df7e467013dfb62c899df6",
-    "recorded_at": "2026-12-22T04:55:32Z"
+    "inputs_sha256": "b59b1f8cf98c70ef57f7ea1abc152a7685e79d0ddd8bcf1c076ca4b31fdc3cf1",
+    "recorded_at": "2026-12-28T22:15:53Z"
   },
   {
     "id": "uncached-query-loop",
@@ -284,8 +284,8 @@
       "dependencies.lock.json",
       "tests/live.Tests.ps1"
     ],
-    "inputs_sha256": "711e3697fd2ecb0826106052303ac23566fa665ca2f8d68ea05ef69df1d6299f",
-    "recorded_at": "2026-12-22T04:57:06Z"
+    "inputs_sha256": "971aef84e77f5a23e09b1ddb84a11b07497109c43c6f9173c1b755910d219e8b",
+    "recorded_at": "2026-12-28T22:17:30Z"
   },
   {
     "id": "format",
@@ -329,8 +329,8 @@
       "dependencies.lock.json",
       ".clang-tidy"
     ],
-    "inputs_sha256": "7aabd16e59a235ef23046f30f43d8f9816455f3000122270d71aac75a079db9a",
-    "recorded_at": "2026-12-22T05:08:51Z"
+    "inputs_sha256": "af0b64cad5553f717fad39bfd783ce8e8c56a9d1971dcaebcb6354a0c5a78c0c",
+    "recorded_at": "2026-12-28T22:26:54Z"
   },
   {
     "id": "compiler-types",
@@ -352,8 +352,8 @@
       "CMakePresets.json",
       "dependencies.lock.json"
     ],
-    "inputs_sha256": "de9bf0687bc7fd5ccb74e95cb8657c7194986e844cec9f4a6b868bcb95fcddb5",
-    "recorded_at": "2026-12-22T05:09:18Z"
+    "inputs_sha256": "4b05a3b8c51044e8c54c54a09656ab97af5bb61bd8a48d4ef61cafac046a427e",
+    "recorded_at": "2026-12-28T22:27:15Z"
   },
   {
     "id": "unused-code",
@@ -376,8 +376,8 @@
       "dependencies.lock.json",
       ".cppcheck-obs.cfg"
     ],
-    "inputs_sha256": "aa0b68cfa8d4ac5affa172c0bf2c4d5766f45cd707cdff1ccbe71df76369c86b",
-    "recorded_at": "2026-12-22T05:09:47Z"
+    "inputs_sha256": "c5f37426d1d47cfab21f921bb61acf4a13d674e1c65eed4269d49e345713798a",
+    "recorded_at": "2026-12-28T22:27:34Z"
   },
   {
     "id": "script-analysis",
@@ -469,7 +469,7 @@
     "mutated_exit": 1,
     "restored_exit": 0,
     "expected_diagnostic": "Found [1-9][0-9]* clones|threshold",
-    "observed_diagnostic": "\u001b[90mFound 1 clones.\u001b[39m",
+    "observed_diagnostic": "ERROR: jscpd found too many duplicates (0.1%) over threshold (0.0%)",
     "path": "src/protocol/sdu.cpp",
     "before": "f76e0765909906490d0ffcb94ed9b3efe9489e71ab5ea87bfebe6db605ca704c",
     "mutated": "784e7eeb7038681a482be0bcc3347f881d9626adeb0b06c3f38caf8bf863628c",
@@ -482,8 +482,8 @@
       "package-lock.json",
       ".jscpd.json"
     ],
-    "inputs_sha256": "bd9a0d54a20b6e2f3d776bb8d6aaf987472aa3f92fb25d4f87986b596654b6d0",
-    "recorded_at": "2026-12-22T05:10:30Z"
+    "inputs_sha256": "49eccb1633c8f750bcb4aecf62910830d9f830c3a12297b2fdf05ee3d9da60d2",
+    "recorded_at": "2026-12-28T22:27:37Z"
   },
   {
     "id": "address-sanitizer",
@@ -492,7 +492,7 @@
     "mutated_exit": 1,
     "restored_exit": 0,
     "expected_diagnostic": "AddressSanitizer: heap-buffer-overflow",
-    "observed_diagnostic": "==3500==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x11d437fa0034 at pc 0x7ff6502253de bp 0x00ceb64ffd80 sp 0x00ceb64ffd88",
+    "observed_diagnostic": "==30124==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x1185575a0034 at pc 0x7ff796ed53de bp 0x0058052ffc80 sp 0x0058052ffc88",
     "path": "tests/sdu_tests.cpp",
     "before": "12740d46ba8fa9b2f77bdb51cc703d31b2735f1e6092b7bb12223451afaa6e43",
     "mutated": "15431647416ac67a36c679e5c245c4bf46d76e0c04a1351beda0cc010d381c75",
@@ -506,8 +506,8 @@
       "dependencies.lock.json",
       "tests"
     ],
-    "inputs_sha256": "f564954e8d7eb73191d910756580bc8dbaced9d96c09aa615d297643c2602445",
-    "recorded_at": "2026-12-22T05:11:01Z"
+    "inputs_sha256": "88c93c7d71e42cefce7d947fcb6ca90d975063f2824f0b445213130117df3d07",
+    "recorded_at": "2026-12-28T22:28:05Z"
   },
   {
     "id": "dependency-npm",
@@ -518,17 +518,17 @@
     "expected_diagnostic": "GHSA-35jh-r3h4-6jhm",
     "observed_diagnostic": "Command Injection in lodash - https://github.com/advisories/GHSA-35jh-r3h4-6jhm",
     "path": "package-lock.json",
-    "before": "b2587c06f2caefa98f28bdbdb2acf48dccf6c5cb4dfc3869a17d9560de218c03",
-    "mutated": "22553bc93007ff9ed5b27379d3eaee8ae9770f5639d548a04749764919a3ed2b",
-    "after": "b2587c06f2caefa98f28bdbdb2acf48dccf6c5cb4dfc3869a17d9560de218c03",
+    "before": "14cd2006719834d9e06c4e54dc8212f55dfe94ebb00ff6e0463960b6f39b06ea",
+    "mutated": "760c81e1ef0438e4efe3bf17373f94f79b8ef844d02129ae6f3db0282d5f38fe",
+    "after": "14cd2006719834d9e06c4e54dc8212f55dfe94ebb00ff6e0463960b6f39b06ea",
     "log": "reports/red/dependency-npm.txt",
     "inputs": [
       "package-lock.json",
       "scripts/Invoke-Project.ps1",
       "package.json"
     ],
-    "inputs_sha256": "229124ad92d3a9a92540a1b676d0a362a22ea2492d68112f29bd62c8d2102cb4",
-    "recorded_at": "2026-12-22T05:11:05Z"
+    "inputs_sha256": "6b882113bcbac0a478558c43fc88a495274de67dfb2b1f36a0cdc29a7b245afd",
+    "recorded_at": "2026-12-28T22:28:08Z"
   },
   {
     "id": "dependency-osv",
@@ -539,17 +539,17 @@
     "expected_diagnostic": "GHSA-35jh-r3h4-6jhm",
     "observed_diagnostic": "| https://osv.dev/GHSA-35jh-r3h4-6jhm | 7.2  | npm       | lodash (dev) | 4.17.20 | 4.17.21       | package-lock.json |",
     "path": "package-lock.json",
-    "before": "b2587c06f2caefa98f28bdbdb2acf48dccf6c5cb4dfc3869a17d9560de218c03",
-    "mutated": "22553bc93007ff9ed5b27379d3eaee8ae9770f5639d548a04749764919a3ed2b",
-    "after": "b2587c06f2caefa98f28bdbdb2acf48dccf6c5cb4dfc3869a17d9560de218c03",
+    "before": "14cd2006719834d9e06c4e54dc8212f55dfe94ebb00ff6e0463960b6f39b06ea",
+    "mutated": "760c81e1ef0438e4efe3bf17373f94f79b8ef844d02129ae6f3db0282d5f38fe",
+    "after": "14cd2006719834d9e06c4e54dc8212f55dfe94ebb00ff6e0463960b6f39b06ea",
     "log": "reports/red/dependency-osv.txt",
     "inputs": [
       "package-lock.json",
       "scripts/Invoke-Project.ps1",
       "package.json"
     ],
-    "inputs_sha256": "229124ad92d3a9a92540a1b676d0a362a22ea2492d68112f29bd62c8d2102cb4",
-    "recorded_at": "2026-12-22T05:11:08Z"
+    "inputs_sha256": "6b882113bcbac0a478558c43fc88a495274de67dfb2b1f36a0cdc29a7b245afd",
+    "recorded_at": "2026-12-28T22:28:11Z"
   },
   {
     "id": "whatif-guard",
